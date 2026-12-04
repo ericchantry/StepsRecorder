@@ -5,7 +5,8 @@ namespace OpenSteps.Core.Services;
 
 /// <summary>
 /// Writes short, plain step titles in the style of a how-to guide: <c>Click "Save"</c>, <c>Open the "File" menu</c>,
-/// <c>Type "invoice 1042" in "Search"</c>, <c>Press Ctrl+S to save</c>, <c>Click in Excel</c>.
+/// <c>Type "invoice 1042" in "Search"</c>, <c>Press Ctrl+S to save</c>, <c>Click in Excel</c>. When an app does not say
+/// what a control is called, the text read off the screen under the pointer names it instead of the app.
 /// Labels are cleaned (shortcut hints, trailing "…" and extra whitespace removed) and long ones are shortened, and
 /// window titles are reduced to the app name, so a title stays readable at a glance.
 /// </summary>
@@ -163,6 +164,11 @@ public sealed partial class StepTitleGenerator
         if (label is not null && !IsGenericName(label, step.ControlType))
         {
             return ElementTitle(step, verb, label);
+        }
+
+        if (CleanLabel(step.ScreenText) is { } text)
+        {
+            return new StepTitleResult($"{verb} {Quote(text)}", "text under the pointer");
         }
 
         if (GetAppName(step.ProcessName, step.WindowTitle) is { } app)
