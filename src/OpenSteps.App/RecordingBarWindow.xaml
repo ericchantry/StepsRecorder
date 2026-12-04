@@ -11,7 +11,7 @@
             <Setter Property="Height" Value="34" />
             <Setter Property="Padding" Value="12,0" />
             <Setter Property="Margin" Value="6,0,0,0" />
-            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontSize" Value="{DynamicResource Text.12.5}" />
             <Setter Property="Focusable" Value="False" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
@@ -95,13 +95,13 @@
 
             <TextBlock x:Name="StatusText"
                        Text="Recording"
-                       FontSize="12.5"
+                       FontSize="{DynamicResource Text.12.5}"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource TextPrimaryBrush}"
                        VerticalAlignment="Center"
                        MinWidth="62" />
             <TextBlock x:Name="DetailText"
-                       FontSize="12.5"
+                       FontSize="{DynamicResource Text.12.5}"
                        FontFamily="Segoe UI"
                        Foreground="{DynamicResource TextSecondaryBrush}"
                        VerticalAlignment="Center"

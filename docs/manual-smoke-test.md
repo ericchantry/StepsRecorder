@@ -119,32 +119,32 @@ Use this checklist before demoing OpenSteps.
 
 ## Capture Area (multiple monitors)
 
-1. Open the **Capture** list and confirm it shows **All monitors**, one entry per monitor named by position, e.g. **Left monitor · 1920×1200** (the main one marked), and **Active window**.
+1. Click **Capture** and confirm the menu shows **All monitors**, one entry per monitor named by position, e.g. **Left monitor · 1920×1200** (the main one marked), **Region…** and **Window**, with a tick on the current choice.
 2. Pick one monitor. Record a click on that monitor, and a click and some typing on another monitor. Stop.
 3. Confirm only the click on the chosen monitor became a step, its screenshot shows only that monitor, the timeline has nothing from the other monitor, and the video shows only the chosen monitor.
-4. Pick **Active window**. Record clicks in a window on one monitor, then a window on another. Confirm each screenshot shows only the clicked window and the video switches to the second monitor when focus moves there.
-5. Unplug or disable the chosen monitor (or change display settings), reopen the Capture list, and confirm it falls back to the main monitor.
+4. Point at **Window** and pick **Active window** from the list that slides out. Record clicks in a window on one monitor, then a window on another. Confirm each screenshot shows only the clicked window and the video switches to the second monitor when focus moves there.
+5. Unplug or disable the chosen monitor (or change display settings), reopen the Capture menu, and confirm it falls back to the main monitor.
 
 ## Single Window
 
-1. Open Excel (or Notepad) and another app. Open the **Capture** list and confirm open windows appear as **Window · <title>**, most recently used first, and that OpenSteps' own windows are not listed.
-2. Choose the Excel window. Confirm it is briefly outlined in blue when recording starts.
+1. Open Excel (or Notepad) and another app. Click **Capture**, point at **Window**, and confirm the list slides out with **Active window**, the open windows by title (most recently used first, long titles ending in "…", OpenSteps' own windows not listed) and **Pick a window by clicking it…**. Confirm clicking **Window** opens the list too, and the arrow keys move through both menus.
+2. Choose the Excel window. Confirm the Capture button shows **Window · <title>** and the window is briefly outlined in blue when recording starts.
 3. Record a few clicks and some typing in Excel, move and resize the window, open a right-click menu, then click into another app.
 4. Stop. Confirm every screenshot shows only the Excel window (including the step from the other app), and the video follows the window as it moves.
 5. Minimize Excel while recording; confirm the video holds the last frame instead of showing what's behind it.
-6. Choose **Pick a window by clicking it…**, click a window's title bar, and confirm the banner disappears, the window is outlined and it is selected in the list. Try again and click **Cancel**; confirm the previous choice stays.
+6. Choose **Pick a window by clicking it…**, click a window's title bar, and confirm the banner disappears, the window is outlined and it is ticked in the Window list. Try again and click **Cancel**; confirm the previous choice stays.
 7. Close the chosen window and press Record; confirm OpenSteps says the window is no longer open and does not start.
 8. Restart OpenSteps with the same window still open; confirm it is still selected.
 
 ## Screen Region
 
-1. Open the **Capture** list and choose **Select a region…**. Confirm the recorder bar hides, the screen dims with a banner at the top, and the cursor is a crosshair.
+1. Click **Capture** and choose **Region…**. Confirm the recorder bar hides, the screen dims with a banner at the top, and the cursor is a crosshair.
 2. Press Esc; confirm nothing changes and the previous choice is back in the list. Right-click does the same.
-3. Choose it again and drag a rectangle (try dragging up and to the left). Confirm the size label follows the drag, the area is outlined in blue after release, and the list shows **Region · W×H**.
+3. Choose it again and drag a rectangle (try dragging up and to the left). Confirm the size label follows the drag, the area is outlined in blue after release, and the Capture button shows **Region · W×H**.
 4. Try a tiny drag (a click); confirm it is ignored and you can drag again.
 5. Press Record. Confirm a dashed red outline surrounds the region and does not appear in screenshots or the video.
 6. Click inside the region, outside it, and type in a window that doesn't overlap it. Stop. Confirm only the click inside became a step, screenshots and video show only the region, and the timeline has nothing from outside it.
-7. Choose **Select a new region…** and press Enter; confirm the current region is kept.
+7. Choose **Region · W×H…** and press Enter; confirm the current region is kept.
 8. Draw a region on a second monitor, disconnect that monitor, and press Record; confirm OpenSteps asks for a new region instead of starting.
 
 ## Click Markers And Cursor Highlight
@@ -212,6 +212,12 @@ Use this checklist before demoing OpenSteps.
 1. Start recording, capture a few steps, then end the process from Task Manager.
 2. Start OpenSteps again; confirm it offers the recovered guide and the steps are there. If a video run was interrupted, confirm the review window explains the video could not be finished.
 3. Start OpenSteps while it is already running; confirm the running window comes to the front and no second copy appears.
+
+## Bar Size And Text Size
+
+1. Drag the grip in the recorder bar's bottom-right corner outwards and back. Confirm the whole bar (text, icons, spacing) grows and shrinks smoothly, stops at about three-quarters and twice its normal size, stays on screen, and keeps its size after a restart.
+2. Click the settings cog and choose each text size. Confirm the text in the bar, the Capture menu, tooltips and every other OpenSteps window (editor, recording review, saved guides, export, update) changes at once, nothing is cut off at **Largest**, icons stay the same size, and the choice survives a restart.
+3. Click outside the settings panel; confirm it closes.
 
 ## Themes And Screen Readers
 

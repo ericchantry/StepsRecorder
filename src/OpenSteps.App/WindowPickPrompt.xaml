@@ -24,11 +24,11 @@
                        Margin="0,0,12,0" />
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="Click the window you want to record"
-                           FontSize="14"
+                           FontSize="{DynamicResource Text.14}"
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
                 <TextBlock Text="Click its title bar to avoid pressing anything inside it."
-                           FontSize="12"
+                           FontSize="{DynamicResource Text.12}"
                            Foreground="{DynamicResource TextSecondaryBrush}"
                            Margin="0,2,0,0" />
             </StackPanel>

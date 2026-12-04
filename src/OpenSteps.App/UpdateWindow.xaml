@@ -38,14 +38,14 @@
         <Border x:Name="ErrorPanel" Grid.Row="3" Margin="0,16,0,0" Visibility="Collapsed"
                 Background="{DynamicResource NoticeBackgroundBrush}" BorderBrush="{DynamicResource NoticeBorderBrush}"
                 BorderThickness="1" CornerRadius="8" Padding="12,10">
-            <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontSize="12"
+            <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontSize="{DynamicResource Text.12}"
                        Foreground="{DynamicResource TextSecondaryBrush}" />
         </Border>
 
         <!--  Buttons  -->
         <DockPanel Grid.Row="4" Margin="0,18,0,0" LastChildFill="False">
             <CheckBox x:Name="AutoCheckBox" DockPanel.Dock="Left" VerticalAlignment="Center"
-                      Content="Check for updates daily" FontSize="12"
+                      Content="Check for updates daily" FontSize="{DynamicResource Text.12}"
                       Checked="AutoCheck_Changed" Unchecked="AutoCheck_Changed"
                       ToolTip="OpenSteps looks at its releases page once a day and tells you when a new version is out. Nothing is sent about you or your guides." />
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">

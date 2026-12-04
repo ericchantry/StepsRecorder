@@ -2,6 +2,16 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Scale the recorder bar.** Drag the grip in the bar's bottom-right corner to make the whole bar bigger or smaller (75% to 200%). The size is remembered.
+- **Text size.** A settings cog on the recorder bar opens a panel to choose the text size for every OpenSteps window: Small, Normal, Large, Larger or Largest (90% to 150%). It changes at once and is remembered.
+
+### Changed
+- **The Capture list is now a menu:** All monitors, each monitor, **Region…** and **Window**. Pointing at or clicking **Window** slides out a list with *Active window*, every open window and *Pick a window by clicking it…*. A tick marks the current choice. Choosing **Region…** draws a region; press Enter to keep the last one.
+- Menus, including the Cut / Copy / Paste menu in text boxes, follow the light, dark and high-contrast themes.
+
 ## [0.7.1] - 2026-12-04
 
 ### Fixed

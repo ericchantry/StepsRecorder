@@ -57,7 +57,7 @@
                                    VerticalAlignment="Center" />
                     </Border>
                     <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Export complete" Style="{StaticResource DisplayText}" FontSize="20" />
+                        <TextBlock Text="Export complete" Style="{StaticResource DisplayText}" FontSize="{DynamicResource Text.20}" />
                         <TextBlock Text="Your guide files are ready."
                                    Style="{StaticResource SubtleText}"
                                    Margin="0,2,0,0" />
@@ -88,7 +88,7 @@
                                  MinHeight="72"
                                  MaxHeight="100"
                                  FontFamily="Cascadia Mono, Consolas, monospace"
-                                 FontSize="12"
+                                 FontSize="{DynamicResource Text.12}"
                                  Background="Transparent"
                                  BorderThickness="0" />
                     </Border>
@@ -114,7 +114,7 @@
                                  VerticalScrollBarVisibility="Auto"
                                  MinHeight="100"
                                  FontFamily="Cascadia Mono, Consolas, monospace"
-                                 FontSize="12"
+                                 FontSize="{DynamicResource Text.12}"
                                  Background="Transparent"
                                  BorderThickness="0" />
                     </Border>

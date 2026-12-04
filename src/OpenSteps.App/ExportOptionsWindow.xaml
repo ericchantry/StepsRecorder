@@ -17,7 +17,7 @@
                 <StackPanel Grid.Row="0">
                     <TextBlock Text="Export guide"
                                Style="{StaticResource DisplayText}"
-                               FontSize="20" />
+                               FontSize="{DynamicResource Text.20}" />
                     <TextBlock Text="Choose which guide files to create. Screenshots are included alongside them in an /images folder."
                                Style="{StaticResource SubtleText}"
                                TextWrapping="Wrap"
@@ -36,7 +36,7 @@
                                     <TextBlock Text="Portable, version-controllable, renders in most docs tools."
                                                Style="{StaticResource SubtleText}"
                                                TextWrapping="Wrap"
-                                               FontSize="12"
+                                               FontSize="{DynamicResource Text.12}"
                                                Margin="0,2,0,0" />
                                 </StackPanel>
                             </CheckBox>
@@ -49,7 +49,7 @@
                                     <TextBlock Text="Opens in any browser. Includes the video player with a clickable keyboard and mouse timeline."
                                                Style="{StaticResource SubtleText}"
                                                TextWrapping="Wrap"
-                                               FontSize="12"
+                                               FontSize="{DynamicResource Text.12}"
                                                Margin="0,2,0,0" />
                                 </StackPanel>
                             </CheckBox>
@@ -64,7 +64,7 @@
                                                Text="Copied into a /videos folder. Steps link to their moment in the video."
                                                Style="{StaticResource SubtleText}"
                                                TextWrapping="Wrap"
-                                               FontSize="12"
+                                               FontSize="{DynamicResource Text.12}"
                                                Margin="0,2,0,0" />
                                 </StackPanel>
                             </CheckBox>
@@ -74,7 +74,7 @@
                                     <TextBlock Text="Every click, scroll, key, shortcut and typed text with timestamps. Sensitive fields stay masked."
                                                Style="{StaticResource SubtleText}"
                                                TextWrapping="Wrap"
-                                               FontSize="12"
+                                               FontSize="{DynamicResource Text.12}"
                                                Margin="0,2,0,0" />
                                 </StackPanel>
                             </CheckBox>
@@ -84,7 +84,7 @@
                                     <TextBlock Text="Windows version, displays and scaling, language and keyboard layout. No user or computer names."
                                                Style="{StaticResource SubtleText}"
                                                TextWrapping="Wrap"
-                                               FontSize="12"
+                                               FontSize="{DynamicResource Text.12}"
                                                Margin="0,2,0,0" />
                                 </StackPanel>
                             </CheckBox>
@@ -94,7 +94,7 @@
                                     <TextBlock Text="One file to attach to a ticket or email."
                                                Style="{StaticResource SubtleText}"
                                                TextWrapping="Wrap"
-                                               FontSize="12"
+                                               FontSize="{DynamicResource Text.12}"
                                                Margin="0,2,0,0" />
                                 </StackPanel>
                             </CheckBox>

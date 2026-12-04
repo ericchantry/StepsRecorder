@@ -42,7 +42,9 @@ public partial class App : System.Windows.Application
 
         base.OnStartup(e);
         Accessibility.Register();
-        ThemeManager.Apply(ReadThemePreference());
+        var settings = ReadSettings();
+        ThemeManager.Apply(settings.Theme);
+        TextSize.Apply(settings.TextScale);
 
         var window = new MainWindow();
         MainWindow = window;
@@ -60,16 +62,16 @@ public partial class App : System.Windows.Application
         base.OnExit(e);
     }
 
-    /// <summary>The saved theme choice, read before any window exists so the first window opens in the right colours.</summary>
-    private static AppThemePreference ReadThemePreference()
+    /// <summary>The saved settings, read before any window exists so the first window opens in the right colours and text size.</summary>
+    private static AppSettings ReadSettings()
     {
         try
         {
-            return Task.Run(() => new SettingsService().LoadAsync()).GetAwaiter().GetResult().Theme;
+            return Task.Run(() => new SettingsService().LoadAsync()).GetAwaiter().GetResult();
         }
         catch
         {
-            return AppThemePreference.System;
+            return new AppSettings();
         }
     }
 

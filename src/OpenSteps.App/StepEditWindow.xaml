@@ -90,13 +90,13 @@
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Top">
                     <TextBlock Text="Title" Style="{StaticResource CaptionText}" Margin="0,0,0,6" />
-                    <TextBox x:Name="TitleBox" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                    <TextBox x:Name="TitleBox" FontSize="{DynamicResource Text.15}" FontWeight="SemiBold" TextWrapping="Wrap"
                              TextChanged="Text_Changed" />
                     <Button x:Name="SuggestedTitleButton" Click="UseSuggestedTitle_Click"
                             HorizontalAlignment="Left" Margin="0,6,0,0" Padding="8,3"
                             Style="{StaticResource SubtleActionButton}"
                             ToolTip="Replace the title with the one OpenSteps suggests for this step">
-                        <TextBlock x:Name="SuggestedTitleText" TextTrimming="CharacterEllipsis" MaxWidth="290" FontSize="11.5" />
+                        <TextBlock x:Name="SuggestedTitleText" TextTrimming="CharacterEllipsis" MaxWidth="290" FontSize="{DynamicResource Text.11.5}" />
                     </Button>
 
                     <TextBlock Text="Description" Style="{StaticResource CaptionText}" Margin="0,18,0,6" />
@@ -105,10 +105,10 @@
                 <StackPanel DockPanel.Dock="Bottom">
                     <Border x:Name="LegacyNotice" Background="{DynamicResource NoticeBackgroundBrush}" BorderBrush="{DynamicResource NoticeBorderBrush}" BorderThickness="1"
                             CornerRadius="8" Padding="10,8" Margin="0,12,0,0" Visibility="Collapsed">
-                        <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                        <TextBlock TextWrapping="Wrap" FontSize="{DynamicResource Text.11.5}" Foreground="{DynamicResource TextSecondaryBrush}"
                                    Text="This screenshot was edited with an earlier version of OpenSteps, so its boxes and arrows can't be changed one by one. Changing the screenshot here starts again from the original capture." />
                     </Border>
-                    <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,12,0,0"
+                    <TextBlock TextWrapping="Wrap" FontSize="{DynamicResource Text.11.5}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,12,0,0"
                                Text="Use Select to move or resize an edit, or change its colour. Right-click an edit to remove it. Your edits are saved on a copy: the original capture is never changed, and Reset to original brings it back." />
                 </StackPanel>
 
@@ -121,7 +121,7 @@
         <!--  Footer  -->
         <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,12,0,0" LastChildFill="False">
             <TextBlock x:Name="ToolHintText" DockPanel.Dock="Left" VerticalAlignment="Center"
-                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource Text.12}" />
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button Content="Cancel" Click="Cancel_Click" Padding="18,7" Margin="0,0,8,0" IsCancel="False" />
                 <Button Content="Save" Click="Save_Click" Padding="22,7" Style="{StaticResource PrimaryActionButton}"

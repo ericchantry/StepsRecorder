@@ -1,4 +1,7 @@
 using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using OpenSteps.Capture;
 using OpenSteps.Core.Models;
 using OpenSteps.Core.Services;
@@ -6,9 +9,9 @@ using OpenSteps.Core.Services;
 namespace OpenSteps.App;
 
 /// <summary>
-/// The "Capture" choice on the recorder bar: all monitors, one monitor, the active window, one chosen window,
-/// or a region drawn on screen. It decides what screenshots and the video cover, and in single-monitor and
-/// region modes it also ignores clicks and typing outside that area.
+/// The "Capture" choice on the recorder bar: all monitors, one monitor, a region drawn on screen, the active window
+/// or one chosen window. It decides what screenshots and the video cover, and in single-monitor and region modes it
+/// also ignores clicks and typing outside that area. The choices are a menu; the windows are in a sub-menu.
 /// </summary>
 public partial class MainWindow
 {
@@ -69,6 +72,7 @@ public partial class MainWindow
             _settings.CaptureMonitorDeviceName = value.MonitorDeviceName;
             _screenshotService.SelectedMonitorDeviceName = value.MonitorDeviceName;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedCaptureOption)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CaptureButtonAccessibleName)));
 
             var modeChanged = ScreenshotMode != value.Mode;
             ScreenshotMode = value.Mode;
@@ -171,12 +175,68 @@ public partial class MainWindow
         SelectedCaptureOption = wanted;
     }
 
-    private void CaptureModeCombo_DropDownOpened(object? sender, EventArgs e)
+    /// <summary>What a screen reader says for the Capture button: its name and the current choice.</summary>
+    public string CaptureButtonAccessibleName => $"Capture: {_selectedCaptureOption?.DisplayName ?? "All monitors"}";
+
+    /// <summary>
+    /// Opens the capture menu: all monitors, each monitor, Region…, and Window, whose sub-menu (opened by pointing at
+    /// it or clicking it) lists the active window, every open window and picking a window by clicking it.
+    /// </summary>
+    private void CaptureButton_Click(object sender, RoutedEventArgs e)
     {
-        if (!_isRecording)
+        if (_isRecording || _pickingWindow)
         {
-            RefreshCaptureOptions();
+            return;
         }
+
+        RefreshCaptureOptions();
+        var menu = new ContextMenu { PlacementTarget = CaptureButton, Placement = PlacementMode.Bottom, VerticalOffset = 4 };
+        foreach (var option in ScreenshotModeOptions.Where(o => o.Mode is ScreenshotMode.FullDesktop or ScreenshotMode.Monitor))
+        {
+            menu.Items.Add(CreateCaptureMenuItem(option.DisplayName, option));
+        }
+
+        menu.Items.Add(new Separator());
+        var savedRegion = ScreenshotModeOptions.FirstOrDefault(o => o.Mode == ScreenshotMode.Region && !o.IsPicker);
+        var regionPicker = ScreenshotModeOptions.First(o => o.Mode == ScreenshotMode.Region && o.IsPicker);
+        var regionItem = CreateCaptureMenuItem(savedRegion is null ? "Region…" : $"{savedRegion.DisplayName}…", regionPicker);
+        regionItem.IsChecked = ScreenshotMode == ScreenshotMode.Region;
+        regionItem.ToolTip = savedRegion is null
+            ? "Draw the area of the screen to record."
+            : "Draw the area of the screen to record, or press Enter to keep this one.";
+        menu.Items.Add(regionItem);
+
+        var windowMenu = new MenuItem
+        {
+            Header = "Window",
+            IsChecked = ScreenshotMode is ScreenshotMode.Window or ScreenshotMode.ActiveWindow
+        };
+        windowMenu.Items.Add(CreateCaptureMenuItem("Active window", ScreenshotModeOptions.First(o => o.Mode == ScreenshotMode.ActiveWindow)));
+        windowMenu.Items.Add(new Separator());
+        var windows = ScreenshotModeOptions.Where(o => o.Mode == ScreenshotMode.Window && !o.IsPicker).ToList();
+        foreach (var option in windows)
+        {
+            windowMenu.Items.Add(CreateCaptureMenuItem(option.DisplayName[WindowOptionPrefix.Length..], option));
+        }
+
+        if (windows.Count == 0)
+        {
+            windowMenu.Items.Add(new MenuItem { Header = "No other windows are open", IsEnabled = false });
+        }
+
+        windowMenu.Items.Add(new Separator());
+        windowMenu.Items.Add(CreateCaptureMenuItem("Pick a window by clicking it…", ScreenshotModeOptions.First(o => o.Mode == ScreenshotMode.Window && o.IsPicker)));
+        menu.Items.Add(windowMenu);
+
+        menu.IsOpen = true;
+    }
+
+    private MenuItem CreateCaptureMenuItem(string header, ScreenshotModeOption option)
+    {
+        // An underscore in a menu header marks a keyboard shortcut; window titles keep theirs by doubling them.
+        var item = new MenuItem { Header = header.Replace("_", "__"), IsChecked = !option.IsPicker && Equals(option, _selectedCaptureOption) };
+        item.Click += (_, _) => SelectedCaptureOption = option;
+        return item;
     }
 
     private string GetCaptureAreaLabel()
@@ -197,6 +257,7 @@ public partial class MainWindow
         {
             _selectedCaptureOption = _optionBeforePick ?? ScreenshotModeOptions.FirstOrDefault();
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedCaptureOption)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CaptureButtonAccessibleName)));
         }
 
         _optionBeforePick = null;
@@ -369,7 +430,7 @@ public partial class MainWindow
         {
             System.Windows.MessageBox.Show(
                 this,
-                "The screen region chosen for recording is no longer on screen.\n\nUse \"Select a region…\" in the Capture list to draw a new one.",
+                "The screen region chosen for recording is no longer on screen.\n\nUse \"Region…\" in the Capture list to draw a new one.",
                 "OpenSteps",
                 System.Windows.MessageBoxButton.OK,
                 System.Windows.MessageBoxImage.Information);

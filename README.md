@@ -27,6 +27,13 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 0.8
+
+- **A tidier Capture menu.** All monitors, each monitor, **Region…** and **Window**. Point at (or click) **Window** and a list of your open windows slides out, with *Active window* and *Pick a window by clicking it…*.
+- **Make the recorder bar bigger or smaller.** Drag the grip in its bottom-right corner; the size is remembered.
+- **Text size.** The new settings cog (⚙) on the recorder bar sets the text size in every OpenSteps window, from Small (90%) to Largest (150%).
+- Menus, including the Cut / Copy / Paste menu in text boxes, follow the light, dark and high-contrast themes.
+
 ## What's new in 0.7
 
 Full release history: [CHANGELOG.md](CHANGELOG.md).
@@ -64,7 +71,7 @@ Full release history: [CHANGELOG.md](CHANGELOG.md).
 
 ## What's new in 0.3
 
-- **Record a screen region.** Choose **Select a region…** in the Capture list and drag a rectangle over the part of the screen you want. Screenshots and video show only that area; a dashed outline (which doesn't appear in the recording) marks it while you record.
+- **Record a screen region.** Choose **Region…** in the Capture menu and drag a rectangle over the part of the screen you want. Screenshots and video show only that area; a dashed outline (which doesn't appear in the recording) marks it while you record.
 - **Click markers that say what happened.** Every screenshot marks the click point with a ring and a label: red **Click**, blue **Right-click**, purple **Double-click**, green **Middle-click**. The video shows the same colours as an animated ring.
 - **Cursor highlight.** A soft yellow halo follows the mouse pointer in the video so viewers can see where it is. Turn it off with **Highlight cursor** on the recorder bar.
 - **Password and sensitive fields are covered at capture time.** Password fields, and fields named like PIN, CVV, card number, SSN or security code, are blacked out in screenshots and in every video frame before anything is saved. The original pixels are never written to disk.
@@ -100,12 +107,14 @@ OpenSteps is not code-signed yet. SmartScreen may warn on first launch, and secu
 ## Using it
 
 1. **Choose what to capture** on the recorder bar:
-   - **Capture** – what the screenshots and video cover:
+   - **Capture** – what the screenshots and video cover. Click it to open the menu:
      - *All monitors* – everything.
      - *Left / Middle / Right monitor* (or *Monitor 1, 2…* when they aren't side by side) – just that monitor. Clicks and typing on your other monitors are ignored, so nothing from them ends up in the guide or the timeline.
-     - *Active window* – screenshots show only the window you're working in, and the video follows whichever monitor that window is on.
-     - *Window · …* – one app window you choose, e.g. *Window · Q3 Budget.xlsx - Excel*. Screenshots and the video show only that window, following it if you move or resize it (pop-up menus and dialogs show where they overlap it). Clicks and typing in other apps still become steps, but their screenshots show the chosen window. Pick from the list of open windows, or choose **Pick a window by clicking it…** and click the one you want; it's outlined so you can confirm.
-     - *Region · 1280×720* – a rectangle you draw. Choose **Select a region…**, drag over the area (Esc cancels, Enter keeps the current one), and screenshots and the video show only that area. Clicks outside it, and typing in windows that don't overlap it, are ignored. The region is remembered until you draw a new one.
+     - *Region…* – a rectangle you draw: drag over the area (Esc cancels, Enter keeps the current one), and screenshots and the video show only that area. Clicks outside it, and typing in windows that don't overlap it, are ignored. The region is remembered (the menu shows its size, e.g. *Region · 1280×720…*) until you draw a new one.
+     - *Window* – point at it, or click it, and a list slides out:
+       - *Active window* – screenshots show only the window you're working in, and the video follows whichever monitor that window is on.
+       - Each open window, e.g. *Q3 Budget.xlsx - Excel* – screenshots and the video show only that window, following it if you move or resize it (pop-up menus and dialogs show where they overlap it). Clicks and typing in other apps still become steps, but their screenshots show the chosen window.
+       - *Pick a window by clicking it…* – click the window you want; it's outlined so you can confirm.
    - **Video** – record a video of the session.
    - **Keyboard** – record what you type, plus keys and shortcuts (password fields are always masked). When it is off, OpenSteps does not listen to the keyboard at all.
    - **Highlight cursor** – show a yellow halo around the pointer in the video. Clicks are always marked, in screenshots and video, with a colour and label for each kind of click.
