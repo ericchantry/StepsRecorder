@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [0.7.0] - 2026-12-04
 
 ### Changed
 - **Click steps are named after what you clicked, not the app.** "Click in Justice Portfolio" becomes `Click "Offenses"`, `Click "Save"`, `Click "Open case file"`.
