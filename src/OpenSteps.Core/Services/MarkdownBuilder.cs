@@ -20,6 +20,7 @@ public sealed class MarkdownBuilder
         markdown.AppendLine();
         markdown.AppendLine("Created with OpenSteps.");
         markdown.AppendLine();
+        AppendRecordingSection(markdown, session, options, videoLinks);
 
         if (options.IncludeEnvironment && session.Environment is { } environment)
         {
@@ -69,7 +70,6 @@ public sealed class MarkdownBuilder
             }
         }
 
-        AppendRecordingSection(markdown, session, options, videoLinks);
         return markdown.ToString();
     }
 

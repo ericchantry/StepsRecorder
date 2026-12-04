@@ -260,6 +260,33 @@ public sealed class RecordingExportTests
     }
 
     [Fact]
+    public async Task ExportAsync_PutsRecordingSectionBeforeEnvironmentAndSteps()
+    {
+        var temp = Path.Combine(Path.GetTempPath(), "OpenStepsTests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(temp);
+        var video = Path.Combine(temp, "source.mp4");
+        await File.WriteAllBytesAsync(video, [1, 2, 3]);
+
+        var session = new RecordingSession { Title = "Repro" };
+        session.Segments.Add(new RecordingSegment { Number = 1, VideoPath = video, DurationSeconds = 20, TypedTextCaptured = true });
+        session.Environment = new EnvironmentInfo { OperatingSystem = "Windows 11 Pro 24H2" };
+        session.InputEvents.Add(new InputEvent { Segment = 1, OffsetSeconds = 5, Kind = InputEventKind.Shortcut, Key = "Ctrl+S", WindowTitle = "Notepad" });
+        session.Steps.Add(new RecordedStep { GeneratedTitle = "Press Ctrl+S", VideoSegment = 1, VideoOffsetSeconds = 5 });
+
+        var result = await new MarkdownExporter().ExportAsync(session, temp, GuideExportFormat.Markdown | GuideExportFormat.Html);
+
+        var markdown = await File.ReadAllTextAsync(result.MarkdownPath);
+        var recording = markdown.IndexOf("## Recording", StringComparison.Ordinal);
+        Assert.InRange(recording, 0, markdown.IndexOf("## Environment", StringComparison.Ordinal));
+        Assert.True(recording < markdown.IndexOf("## Step 1:", StringComparison.Ordinal));
+
+        var html = await File.ReadAllTextAsync(result.HtmlPath);
+        var htmlRecording = html.IndexOf("<h2>Recording</h2>", StringComparison.Ordinal);
+        Assert.InRange(htmlRecording, 0, html.IndexOf("<h2>Environment</h2>", StringComparison.Ordinal));
+        Assert.True(htmlRecording < html.IndexOf("<h2>Step 1:", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task ExportAsync_CanLeaveOutVideoAndInputLog()
     {
         var temp = Path.Combine(Path.GetTempPath(), "OpenStepsTests", Guid.NewGuid().ToString("N"));

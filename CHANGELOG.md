@@ -2,6 +2,14 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Changed
+- Exported guides (Markdown and HTML) now open with the **Recording** section — the video and the input timeline — followed by the environment details and then the screenshots and steps.
+
+### Fixed
+- The **All / Steps / Keyboard / Mouse** filter labels on the input timeline were black in the dark theme.
+
 ## [0.6.0] - 2026-11-12
 
 ### Added
