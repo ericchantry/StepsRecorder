@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [0.8.0] - 2026-12-04
 
 ### Added
 - **Scale the recorder bar.** Drag the grip in the bar's bottom-right corner to make the whole bar bigger or smaller (75% to 200%). The size is remembered.
