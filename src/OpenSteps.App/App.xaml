@@ -792,7 +792,7 @@
                                            Visibility="Collapsed" />
                                 <Popup x:Name="PART_Popup"
                                        Placement="Right"
-                                       HorizontalOffset="10"
+                                       HorizontalOffset="22"
                                        VerticalOffset="-9"
                                        IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                        AllowsTransparency="True"
