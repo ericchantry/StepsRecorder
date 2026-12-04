@@ -23,15 +23,23 @@ public static class ScreenTextPicker
     /// <summary>Words this close to the left or right edge of the area read were probably cut in half.</summary>
     private const double EdgeMargin = 3;
 
-    /// <param name="imageWidth">Width of the area read, so words cut off at its sides can be left out.</param>
-    public static string? Pick(IEnumerable<IReadOnlyList<ScreenTextWord>> lines, double clickX, double clickY, double imageWidth = double.PositiveInfinity)
+    /// <summary>The words of one OCR pass that are not cut off at the left or right side of the image it read.</summary>
+    public static IEnumerable<ScreenTextWord> LeaveOutCutWords(IEnumerable<ScreenTextWord> words, double imageWidth)
+    {
+        return words.Where(word => word.X >= EdgeMargin && word.X + word.Width <= imageWidth - EdgeMargin);
+    }
+
+    /// <summary>
+    /// The label nearest the click. Lines may come from several OCR passes over the same place; when two labels are
+    /// equally near, the longer one wins, so a whole row beats the part of it a tighter crop could see.
+    /// </summary>
+    public static string? Pick(IEnumerable<IReadOnlyList<ScreenTextWord>> lines, double clickX, double clickY)
     {
         string? best = null;
         var bestDistance = double.MaxValue;
         foreach (var line in lines)
         {
-            var whole = line.Where(word => word.X >= EdgeMargin && word.X + word.Width <= imageWidth - EdgeMargin).ToList();
-            foreach (var label in SplitIntoLabels(whole))
+            foreach (var label in SplitIntoLabels(line))
             {
                 var height = label.Max(word => word.Height);
                 var left = label[0].X;
@@ -46,7 +54,7 @@ public static class ScreenTextPicker
                 }
 
                 var distance = dx * dx + dy * dy;
-                if (distance < bestDistance && Clean(label) is { } text)
+                if (distance <= bestDistance && Clean(label) is { } text && (distance < bestDistance || text.Length > best!.Length))
                 {
                     best = text;
                     bestDistance = distance;

@@ -64,7 +64,18 @@ public sealed class ScreenTextPickerTests
     {
         IReadOnlyList<ScreenTextWord> line = [Word("sor", 0), Word("Governor", 38), Word("Requirements", 126)];
 
-        Assert.Equal("Governor Requirements", ScreenTextPicker.Pick([line], 150, 110, imageWidth: 600));
+        var whole = ScreenTextPicker.LeaveOutCutWords(line, imageWidth: 600).ToList();
+
+        Assert.Equal("Governor Requirements", ScreenTextPicker.Pick([whole], 150, 110));
+    }
+
+    [Fact]
+    public void Pick_PrefersTheLongerOfTwoReadingsOfTheSamePlace()
+    {
+        IReadOnlyList<ScreenTextWord> tight = [Word("Governor", 38), Word("Cut-in", 126)];
+        IReadOnlyList<ScreenTextWord> wide = [Word("Compressor", 0, width: 30), Word("Governor", 38), Word("Cut-in", 126)];
+
+        Assert.Equal("Compressor Governor Cut-in", ScreenTextPicker.Pick([tight, wide], 150, 110));
     }
 
     [Fact]

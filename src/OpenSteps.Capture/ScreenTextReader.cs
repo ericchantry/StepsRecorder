@@ -21,8 +21,12 @@ public sealed class ScreenTextReader
     private const int AreaWidth = 1200;
     private const int AreaHeight = 160;
 
-    /// <summary>UI text is small; OCR reads it far more reliably at twice the size.</summary>
-    private const int Scale = 2;
+    /// <summary>
+    /// The OCR in Windows finds text only within a range of sizes, and which labels it finds changes with the crop
+    /// and the scale, so the copy is read three ways and every word found is used: a tight crop around the pointer
+    /// at twice the size, then the whole strip at twice and at normal size.
+    /// </summary>
+    private static readonly (int Width, int Height, int Scale)[] Passes = [(400, 48, 2), (AreaWidth, AreaHeight, 2), (AreaWidth, AreaHeight, 1)];
 
     /// <summary>Presses remembered at once; older copies are thrown away.</summary>
     private const int RememberedPresses = 4;
@@ -89,17 +93,41 @@ public sealed class ScreenTextReader
             return null;
         }
 
-        using var png = Enlarge(snapshot.Image);
-        var decoder = await BitmapDecoder.CreateAsync(png.AsRandomAccessStream());
-        using var image = await decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied);
-        var result = await engine.RecognizeAsync(image);
+        var clickX = x - snapshot.Area.Left;
+        var clickY = y - snapshot.Area.Top;
+        var lines = new List<IReadOnlyList<ScreenTextWord>>();
+        foreach (var (width, height, scale) in Passes)
+        {
+            var crop = Rectangle.Intersect(
+                new Rectangle(clickX - width / 2, clickY - height / 2, width, height),
+                new Rectangle(Point.Empty, snapshot.Image.Size));
+            if (crop.Width < 16 || crop.Height < 16)
+            {
+                continue;
+            }
 
-        var lines = result.Lines
-            .Select(line => (IReadOnlyList<ScreenTextWord>)line.Words
-                .Select(word => new ScreenTextWord(word.Text, word.BoundingRect.X, word.BoundingRect.Y, word.BoundingRect.Width, word.BoundingRect.Height))
-                .ToList())
-            .ToList();
-        return ScreenTextPicker.Pick(lines, (x - snapshot.Area.Left) * Scale, (y - snapshot.Area.Top) * Scale, image.PixelWidth);
+            using var png = Prepare(snapshot.Image, crop, scale);
+            var decoder = await BitmapDecoder.CreateAsync(png.AsRandomAccessStream());
+            using var image = await decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied);
+            var result = await engine.RecognizeAsync(image);
+            foreach (var line in result.Lines)
+            {
+                // Back to the copy's own pixels, so words from every pass can be compared.
+                var words = line.Words
+                    .Select(word => new ScreenTextWord(word.Text, word.BoundingRect.X, word.BoundingRect.Y, word.BoundingRect.Width, word.BoundingRect.Height));
+                lines.Add(ScreenTextPicker.LeaveOutCutWords(words, image.PixelWidth)
+                    .Select(word => word with
+                    {
+                        X = crop.X + word.X / scale,
+                        Y = crop.Y + word.Y / scale,
+                        Width = word.Width / scale,
+                        Height = word.Height / scale
+                    })
+                    .ToList());
+            }
+        }
+
+        return ScreenTextPicker.Pick(lines, clickX, clickY);
     }
 
     /// <summary>A copy of the screen area around the point.</summary>
@@ -129,16 +157,16 @@ public sealed class ScreenTextReader
         }
     }
 
-    /// <summary>The copy at <see cref="Scale"/> times its size, as a PNG for the OCR engine.</summary>
-    private static MemoryStream Enlarge(Bitmap image)
+    /// <summary>Part of the copy at <paramref name="scale"/> times its size, as a PNG for the OCR engine.</summary>
+    private static MemoryStream Prepare(Bitmap image, Rectangle crop, int scale)
     {
         var png = new MemoryStream();
-        using (var scaled = new Bitmap(image.Width * Scale, image.Height * Scale, PixelFormat.Format32bppArgb))
+        using (var scaled = new Bitmap(crop.Width * scale, crop.Height * scale, PixelFormat.Format32bppArgb))
         {
             using (var graphics = Graphics.FromImage(scaled))
             {
                 graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                graphics.DrawImage(image, 0, 0, scaled.Width, scaled.Height);
+                graphics.DrawImage(image, new Rectangle(0, 0, scaled.Width, scaled.Height), crop, GraphicsUnit.Pixel);
             }
 
             scaled.Save(png, ImageFormat.Png);
