@@ -20,13 +20,18 @@ public static class ScreenTextPicker
     /// <summary>How far above or below a label, in text heights, a click still counts as on it.</summary>
     private const double EdgeTolerance = 0.8;
 
-    public static string? Pick(IEnumerable<IReadOnlyList<ScreenTextWord>> lines, double clickX, double clickY)
+    /// <summary>Words this close to the left or right edge of the area read were probably cut in half.</summary>
+    private const double EdgeMargin = 3;
+
+    /// <param name="imageWidth">Width of the area read, so words cut off at its sides can be left out.</param>
+    public static string? Pick(IEnumerable<IReadOnlyList<ScreenTextWord>> lines, double clickX, double clickY, double imageWidth = double.PositiveInfinity)
     {
         string? best = null;
         var bestDistance = double.MaxValue;
         foreach (var line in lines)
         {
-            foreach (var label in SplitIntoLabels(line))
+            var whole = line.Where(word => word.X >= EdgeMargin && word.X + word.Width <= imageWidth - EdgeMargin).ToList();
+            foreach (var label in SplitIntoLabels(whole))
             {
                 var height = label.Max(word => word.Height);
                 var left = label[0].X;
@@ -78,10 +83,26 @@ public static class ScreenTextPicker
         yield return current;
     }
 
-    /// <summary>The label as title text, or null when it is not words (stray marks, icons read as symbols).</summary>
+    /// <summary>
+    /// The label as title text, or null when it is not words (stray marks, icons read as symbols). Symbols at either
+    /// end, such as a favourite star or a "›" arrow read with the label, are dropped.
+    /// </summary>
     private static string? Clean(IReadOnlyList<ScreenTextWord> label)
     {
-        var text = StepTitleGenerator.CleanLabel(string.Join(' ', label.Select(word => word.Text.Trim())));
+        var joined = string.Join(' ', label.Select(word => word.Text.Trim()));
+        var start = 0;
+        var end = joined.Length;
+        while (start < end && !char.IsLetterOrDigit(joined[start]) && !"(\"'#$".Contains(joined[start]))
+        {
+            start++;
+        }
+
+        while (end > start && !char.IsLetterOrDigit(joined[end - 1]) && !")\"'%".Contains(joined[end - 1]))
+        {
+            end--;
+        }
+
+        var text = StepTitleGenerator.CleanLabel(joined[start..end]);
         if (text is null)
         {
             return null;

@@ -60,6 +60,22 @@ public sealed class ScreenTextPickerTests
     }
 
     [Fact]
+    public void Pick_LeavesOutWordsCutOffAtTheEdgeOfTheArea()
+    {
+        IReadOnlyList<ScreenTextWord> line = [Word("sor", 0), Word("Governor", 38), Word("Requirements", 126)];
+
+        Assert.Equal("Governor Requirements", ScreenTextPicker.Pick([line], 150, 110, imageWidth: 600));
+    }
+
+    [Fact]
+    public void Pick_DropsSymbolsAroundTheLabel()
+    {
+        IReadOnlyList<ScreenTextWord> line = [Word("☆Offenses", 100), Word("›", 196)];
+
+        Assert.Equal("Offenses", ScreenTextPicker.Pick([line], 130, 110));
+    }
+
+    [Fact]
     public void Pick_RemovesShortcutHint()
     {
         IReadOnlyList<ScreenTextWord> line = [Word("Save", 100), Word("(Ctrl+S)", 148)];
