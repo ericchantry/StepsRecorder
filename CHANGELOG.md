@@ -2,6 +2,18 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Changed
+- **Click steps are named after what you clicked, not the app.** "Click in Justice Portfolio" becomes `Click "Offenses"`, `Click "Save"`, `Click "Open case file"`.
+  - When the app says what its controls are called (UI Automation), the name of the button, link, menu item, list or tree item, column header, or labelled text or picture is used. A click on the text of a link or button now names the link or button.
+  - When the app does not say, or refuses to (Odyssey Navigator does), the label under the pointer is read off the screen with the text recognition built into Windows. The strip around the pointer is copied the moment the button goes down, before the app reacts, so a button that closes its window is still named correctly. Nothing is sent anywhere; only the label itself is kept, in the step.
+  - A click on empty space still says "Click in" the app. Step titles can be edited as before.
+- Exported guides (Markdown and HTML) now open with the **Recording** section — the video and the input timeline — followed by the environment details and then the screenshots and steps.
+
+### Fixed
+- The **All / Steps / Keyboard / Mouse** filter labels on the input timeline were black in the dark theme.
+
 ## [0.6.0] - 2026-11-12
 
 ### Added

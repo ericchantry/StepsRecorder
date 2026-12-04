@@ -204,6 +204,7 @@ public sealed class MarkdownExporter
         html.AppendLine("<body><main>");
         html.AppendLine($"<h1>{Encode(string.IsNullOrWhiteSpace(session.Title) ? "Untitled OpenSteps Guide" : session.Title.Trim())}</h1>");
         html.AppendLine("<p>Created with OpenSteps.</p>");
+        AppendHtmlRecordingSection(html, session, options, videoLinks);
 
         if (options.IncludeEnvironment && session.Environment is { } environment)
         {
@@ -245,7 +246,6 @@ public sealed class MarkdownExporter
             }
         }
 
-        AppendHtmlRecordingSection(html, session, options, videoLinks);
         html.AppendLine("</main>");
         if (videoLinks.Count > 0)
         {

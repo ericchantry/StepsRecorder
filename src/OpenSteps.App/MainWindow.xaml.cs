@@ -41,6 +41,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private readonly DpiAwarenessService _dpiAwarenessService = new();
     private readonly ScreenshotRedactionService _redactionService = new();
     private readonly StepTitleGenerator _titleGenerator = new();
+    private readonly ScreenTextReader _screenTextReader = new();
     private readonly MarkdownExporter _markdownExporter = new();
     private readonly SessionStore _sessionStore = new();
     private readonly SettingsService _settingsService = new();
@@ -398,11 +399,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 step.CaptureError = AppendError(step.CaptureError, $"UI Automation failed: {ex.Message}");
             }
 
-            var title = _titleGenerator.GenerateWithReason(step);
-            step.GeneratedTitle = title.Title;
-            step.GeneratedTitleReason = title.Reason;
-            step.UserTitle = step.GeneratedTitle;
-
             try
             {
                 var screenshot = await _screenshotService.CaptureAsync(
@@ -422,6 +418,13 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 step.ScreenshotCaptured = false;
                 step.CaptureError = AppendError(step.CaptureError, $"Screenshot failed: {ex.Message}");
             }
+
+            // After the screenshot, so reading the screen never delays it.
+            await ReadScreenTextAsync(step, x, y);
+            var title = _titleGenerator.GenerateWithReason(step);
+            step.GeneratedTitle = title.Title;
+            step.GeneratedTitleReason = title.Reason;
+            step.UserTitle = step.GeneratedTitle;
 
             Steps.Add(step);
             RenumberSteps();
@@ -1148,6 +1151,17 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         await SaveSessionAsync(showMessage: false);
     }
 
+    /// <summary>When the app does not say what was clicked, read the label under the pointer off the screen.</summary>
+    private async Task ReadScreenTextAsync(RecordedStep step, int x, int y)
+    {
+        if (step.UsefulElementFound || step.IsSensitiveInput)
+        {
+            return;
+        }
+
+        step.ScreenText = await _screenTextReader.ReadAtAsync(x, y);
+    }
+
     private async Task CaptureScreenshotForExistingStepAsync(RecordedStep step, int x, int y, CaptureTargetResolution resolution)
     {
         try
@@ -1200,6 +1214,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 step.CaptureError = AppendError(step.CaptureError, $"UI Automation failed: {ex.Message}");
             }
 
+            await ReadScreenTextAsync(step, x, y);
             var title = _titleGenerator.GenerateWithReason(step);
             step.GeneratedTitle = title.Title;
             step.GeneratedTitleReason = title.Reason;

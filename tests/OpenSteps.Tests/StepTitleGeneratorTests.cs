@@ -65,6 +65,33 @@ public sealed class StepTitleGeneratorTests
     }
 
     [Fact]
+    public void Generate_UsesTextUnderPointerWhenAppGivesNoElement()
+    {
+        var step = new RecordedStep { WindowTitle = "Justice Portfolio", ProcessName = "Unity", ScreenText = "Case Search" };
+
+        var result = _generator.GenerateWithReason(step);
+
+        Assert.Equal("Click \"Case Search\"", result.Title);
+        Assert.Equal("text under the pointer", result.Reason);
+    }
+
+    [Fact]
+    public void Generate_PrefersElementNameOverTextUnderPointer()
+    {
+        var step = new RecordedStep { ElementName = "Save", ControlType = "Button", UsefulElementFound = true, ScreenText = "Save changes" };
+
+        Assert.Equal("Click \"Save\"", _generator.Generate(step));
+    }
+
+    [Fact]
+    public void Generate_UsesTextUnderPointerWithDoubleClickVerb()
+    {
+        var step = new RecordedStep { ActionType = StepActionType.DoubleClick, WindowTitle = "Justice Portfolio", ScreenText = "Smith, John" };
+
+        Assert.Equal("Double-click \"Smith, John\"", _generator.Generate(step));
+    }
+
+    [Fact]
     public void Generate_FallsBackToProcessNameWhenWindowMissing()
     {
         var step = new RecordedStep { ProcessName = "Notepad", ClickX = 10, ClickY = 20 };

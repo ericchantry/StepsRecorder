@@ -14,10 +14,19 @@ public sealed class UiAutomationService
         "Edit",
         "Hyperlink",
         "ListItem",
+        "TreeItem",
+        "DataItem",
+        "HeaderItem",
         "ComboBox",
         "CheckBox",
         "RadioButton"
     ];
+
+    /// <summary>Named text and pictures: used only when nothing interactive is under the pointer.</summary>
+    private static readonly string[] LabelControlTypes = ["Text", "Image"];
+
+    /// <summary>How far outside the focused element's edges a click may land and still count as a click on it.</summary>
+    private const int FocusedElementTolerance = 8;
 
     public UiElementInfo GetElementAt(int x, int y)
     {
@@ -32,7 +41,15 @@ public sealed class UiAutomationService
             var rawElement = Snapshot(element);
             var parentChain = BuildParentChain(element);
             var candidates = CollectCandidates(element, x, y);
-            var chosen = ChooseElement(rawElement, candidates, x, y);
+            var chosen = ChooseElement(rawElement, candidates, parentChain, x, y);
+            var candidatesDebug = FormatCandidates(candidates, x, y);
+            if (!IsUseful(chosen) && GetFocusedSnapshot() is { } focused && IsUseful(focused) && Contains(Inflate(focused.Bounds, FocusedElementTolerance), x, y))
+            {
+                // The pointer landed in an unnamed area of a control that took focus, such as the padding of a text box.
+                chosen = focused;
+                candidatesDebug += $"{Environment.NewLine}focused element used: {FormatElement(focused)}";
+            }
+
             var quality = IsUseful(chosen)
                 ? UiAutomationQuality.UsefulElementFound
                 : UiAutomationQuality.GenericContainerOnly;
@@ -48,7 +65,7 @@ public sealed class UiAutomationService
                 quality == UiAutomationQuality.UsefulElementFound,
                 FormatElement(rawElement),
                 FormatParentChain(parentChain),
-                FormatCandidates(candidates, x, y),
+                candidatesDebug,
                 IsEditable(chosen),
                 chosen.IsPassword,
                 chosen.IsKeyboardFocusable);
@@ -97,20 +114,53 @@ public sealed class UiAutomationService
         }
     }
 
-    private static ElementSnapshot ChooseElement(ElementSnapshot rawElement, IReadOnlyList<ElementSnapshot> candidates, int x, int y)
+    /// <summary>
+    /// The element a reader would say was clicked. An interactive control wins: the element under the pointer, a
+    /// control inside it, or the control it sits in (the text of a link or a button is often its own element).
+    /// Named text or a named picture comes next, and the raw element is the last resort.
+    /// </summary>
+    private static ElementSnapshot ChooseElement(ElementSnapshot rawElement, IReadOnlyList<ElementSnapshot> candidates, IReadOnlyList<ElementSnapshot> parents, int x, int y)
     {
-        if (IsUseful(rawElement) && Contains(rawElement.Bounds, x, y))
+        var rawContainsClick = Contains(rawElement.Bounds, x, y);
+        if (IsInteractive(rawElement) && rawContainsClick)
         {
             return rawElement;
         }
 
-        var best = candidates
-            .Where(candidate => candidate.ContainsClick && IsUseful(candidate))
-            .OrderBy(candidate => Area(candidate.Bounds))
-            .ThenBy(candidate => DistanceFromCenter(candidate.Bounds, x, y))
-            .FirstOrDefault();
+        var underPointer = candidates.Where(candidate => candidate.ContainsClick).ToList();
+        var control = Smallest(underPointer.Where(IsInteractive), x, y)
+            ?? parents.FirstOrDefault(parent => IsInteractive(parent) && Contains(parent.Bounds, x, y));
+        if (control is not null)
+        {
+            return control;
+        }
 
-        return best ?? rawElement;
+        if (IsNamedLabel(rawElement) && rawContainsClick)
+        {
+            return rawElement;
+        }
+
+        return Smallest(underPointer.Where(IsNamedLabel), x, y) ?? rawElement;
+    }
+
+    private static ElementSnapshot? Smallest(IEnumerable<ElementSnapshot> elements, int x, int y)
+    {
+        return elements
+            .OrderBy(element => Area(element.Bounds))
+            .ThenBy(element => DistanceFromCenter(element.Bounds, x, y))
+            .FirstOrDefault();
+    }
+
+    private static ElementSnapshot? GetFocusedSnapshot()
+    {
+        try
+        {
+            return AutomationElement.FocusedElement is { } focused ? Snapshot(focused) : null;
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private static IReadOnlyList<ElementSnapshot> CollectCandidates(AutomationElement root, int x, int y)
@@ -237,6 +287,11 @@ public sealed class UiAutomationService
 
     private static bool IsUseful(ElementSnapshot element)
     {
+        return IsInteractive(element) || IsNamedLabel(element);
+    }
+
+    private static bool IsInteractive(ElementSnapshot element)
+    {
         var hasName = !string.IsNullOrWhiteSpace(element.Name);
         var hasAutomationId = !string.IsNullOrWhiteSpace(element.AutomationId);
         var usefulControl = UsefulControlTypes.Any(type => IsControlType(element.ControlType, type));
@@ -247,6 +302,12 @@ public sealed class UiAutomationService
         }
 
         return usefulControl && (hasName || hasAutomationId);
+    }
+
+    private static bool IsNamedLabel(ElementSnapshot element)
+    {
+        return !string.IsNullOrWhiteSpace(element.Name)
+            && LabelControlTypes.Any(type => string.Equals(element.ControlType, type, StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool IsGenericContainer(ElementSnapshot element)
@@ -285,6 +346,13 @@ public sealed class UiAutomationService
             && y >= value.Y
             && x <= value.X + value.Width
             && y <= value.Y + value.Height;
+    }
+
+    private static ScreenBounds? Inflate(ScreenBounds? bounds, int amount)
+    {
+        return bounds is { } value
+            ? new ScreenBounds(value.X - amount, value.Y - amount, value.Width + 2 * amount, value.Height + 2 * amount)
+            : null;
     }
 
     private static long Area(ScreenBounds? bounds)

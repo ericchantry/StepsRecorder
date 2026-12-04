@@ -343,6 +343,12 @@ public partial class MainWindow
             _videoRecorder?.MarkClick(x, y, ClickMarkers.FromButton(button));
             _focusInspector.Invalidate();
         }
+
+        if (_isRecording && !_isPaused && button != "Middle")
+        {
+            // Copied now, before the app reacts to the click, in case the step has to be named from the screen.
+            _screenTextReader.Remember(x, y);
+        }
     }
 
     private void MouseHook_PointerActivityCaptured(object? sender, PointerActivityEventArgs e)

@@ -168,6 +168,9 @@ public sealed class RecordedStep
 
     public string? ParentElementName { get; set; }
 
+    /// <summary>Text read off the screen under the pointer, used to name the step when the app does not say what was clicked.</summary>
+    public string? ScreenText { get; set; }
+
     public string GeneratedTitle { get; set; } = "Click";
 
     public string? UserTitle { get; set; }
@@ -290,6 +293,7 @@ public sealed class RecordedStep
                 $"AutomationId: {AutomationId ?? "(none)"}",
                 $"Class: {ClassName ?? "(none)"}",
                 $"Element bounds: {FormatBounds(ElementBounds)}",
+                $"Text under pointer: {ScreenText ?? "(none)"}",
                 $"Generated title reason: {GeneratedTitleReason ?? "(unknown)"}"
             };
 
