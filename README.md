@@ -27,6 +27,15 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 0.7
+
+Full release history: [CHANGELOG.md](CHANGELOG.md).
+
+- **Steps are named after what you clicked.** Instead of "Click in Justice Portfolio" you get `Click "Offenses"` or `Click "Save"`: the name of the button, link, menu item or row under the pointer.
+- **It works in apps that hide their controls.** When an app won't say what a control is called, OpenSteps reads the label under the pointer with the text recognition built into Windows, on your PC, from the moment you pressed the button.
+- **Guides open with the recording.** Exported guides start with the video and input timeline, then the environment, then the screenshots and steps.
+- The input-timeline filter labels are readable in the dark theme.
+
 ## What's new in 0.6
 
 Full release history: [CHANGELOG.md](CHANGELOG.md).
