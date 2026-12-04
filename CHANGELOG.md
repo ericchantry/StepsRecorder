@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [0.7.1] - 2026-12-04
 
 ### Fixed
 - In the dark theme, the selected value in the **Capture** list (and the other drop-down lists) was black.
