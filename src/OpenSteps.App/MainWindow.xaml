@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="OpenSteps" Height="76" Width="1250" MinHeight="76" MinWidth="1250"
+        Title="OpenSteps" SizeToContent="WidthAndHeight"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
         Background="Transparent" Topmost="True">
     <Window.Resources>
@@ -123,14 +123,47 @@
             <Setter Property="Margin" Value="10,0" />
         </Style>
 
-        <!--  Compact combo for the floating bar.  -->
-        <Style x:Key="PillComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-            <Setter Property="MinHeight" Value="34" />
+        <!--  The Capture button: looks like a drop-down list and opens the capture menu.  -->
+        <Style x:Key="PillDropDownButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource BorderEmphasisBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource FocusBorderBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </Window.Resources>
 
-    <Grid Margin="12">
+    <!--  BarScale makes the whole bar bigger or smaller; set by dragging the grip in its bottom-right corner.  -->
+    <Grid x:Name="BarRoot" Margin="12">
+        <Grid.LayoutTransform>
+            <ScaleTransform x:Name="BarScale" ScaleX="1" ScaleY="1" />
+        </Grid.LayoutTransform>
         <Border Background="{DynamicResource PanelBackgroundBrush}"
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="1"
@@ -140,145 +173,232 @@
                 <DropShadowEffect Color="#1F2937" BlurRadius="28" ShadowDepth="4" Opacity="0.18" />
             </Border.Effect>
 
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
 
-                <!--  Brand + drag handle  -->
-                <Button Content="&#xE700;"
-                        ToolTip="Drag to move"
-                        PreviewMouseLeftButtonDown="MoveControl_MouseLeftButtonDown"
-                        Style="{StaticResource PillIconButton}"
-                        Cursor="SizeAll" />
-                <TextBlock Text="OpenSteps"
-                           Foreground="{DynamicResource TextPrimaryBrush}"
-                           FontWeight="SemiBold"
-                           FontSize="13.5"
-                           VerticalAlignment="Center"
-                           Margin="4,0,0,0" />
+                    <!--  Brand + drag handle  -->
+                    <Button Content="&#xE700;"
+                            ToolTip="Drag to move"
+                            PreviewMouseLeftButtonDown="MoveControl_MouseLeftButtonDown"
+                            Style="{StaticResource PillIconButton}"
+                            Cursor="SizeAll" />
+                    <TextBlock Text="OpenSteps"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontWeight="SemiBold"
+                               FontSize="{DynamicResource Text.13.5}"
+                               VerticalAlignment="Center"
+                               Margin="4,0,0,0" />
 
-                <Rectangle Style="{StaticResource Divider}" Margin="14,0,12,0" />
+                    <Rectangle Style="{StaticResource Divider}" Margin="14,0,12,0" />
 
-                <!--  Capture mode  -->
-                <TextBlock Text="Capture"
-                           Foreground="{DynamicResource TextMutedBrush}"
-                           FontSize="12"
-                           VerticalAlignment="Center"
-                           Margin="0,0,8,0" />
-                <ComboBox x:Name="CaptureModeCombo"
-                          ItemsSource="{Binding ScreenshotModeOptions}"
-                          DisplayMemberPath="DisplayName"
-                          SelectedItem="{Binding SelectedCaptureOption, Mode=TwoWay}"
-                          DropDownOpened="CaptureModeCombo_DropDownOpened"
-                          MaxDropDownHeight="440"
-                          Width="208"
-                          Style="{StaticResource PillComboBox}"
-                          ToolTip="All monitors: screenshots and video show every monitor.&#x0a;A single monitor: only that monitor is recorded; clicks and typing on other monitors are ignored.&#x0a;Active window: screenshots show the window you are working in, and the video follows the monitor it is on.&#x0a;Window · …: screenshots and video show only that window, wherever it is moved. Use Pick a window to click the one you want.&#x0a;Region: screenshots and video show only a rectangle you draw. Use Select a region to draw a new one." />
+                    <!--  Capture mode  -->
+                    <TextBlock Text="Capture"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               FontSize="{DynamicResource Text.12}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <Button x:Name="CaptureButton"
+                            Click="CaptureButton_Click"
+                            MinWidth="208"
+                            MaxWidth="340"
+                            Style="{StaticResource PillDropDownButton}"
+                            AutomationProperties.Name="{Binding CaptureButtonAccessibleName}"
+                            ToolTip="All monitors: screenshots and video show every monitor.&#x0a;A single monitor: only that monitor is recorded; clicks and typing on other monitors are ignored.&#x0a;Region: screenshots and video show only a rectangle you draw (press Enter to keep the last one).&#x0a;Window: one window, wherever it is moved, or Active window, the one you are working in.">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding SelectedCaptureOption.DisplayName}"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1"
+                                       Text="&#xE70D;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="9"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="12,0,0,0" />
+                        </Grid>
+                    </Button>
 
-                <Rectangle Style="{StaticResource Divider}" />
+                    <Rectangle Style="{StaticResource Divider}" />
 
-                <!--  Video + keystroke options  -->
-                <CheckBox Content="Video"
-                          IsChecked="{Binding RecordVideo, Mode=TwoWay}"
-                          IsEnabled="{Binding IsVideoOptionEnabled}"
-                          ToolTip="{Binding VideoOptionToolTip}"
-                          ToolTipService.ShowOnDisabled="True"
-                          VerticalAlignment="Center"
-                          FontSize="12.5" />
-                <CheckBox Content="Keyboard"
-                          IsChecked="{Binding CaptureTypedText, Mode=TwoWay}"
-                          IsEnabled="{Binding IsTypedTextOptionEnabled}"
-                          ToolTip="{Binding TypedTextOptionToolTip}"
-                          ToolTipService.ShowOnDisabled="True"
-                          VerticalAlignment="Center"
-                          FontSize="12.5"
-                          Margin="12,0,0,0" />
-                <CheckBox Content="Highlight cursor"
-                          IsChecked="{Binding HighlightCursor, Mode=TwoWay}"
-                          IsEnabled="{Binding IsHighlightCursorOptionEnabled}"
-                          ToolTip="Show a yellow halo around the mouse pointer in the video so viewers can follow it.&#x0a;Clicks are always marked: red for a click, blue for a right-click, purple for a double-click, green for a middle-click."
-                          ToolTipService.ShowOnDisabled="True"
-                          VerticalAlignment="Center"
-                          FontSize="12.5"
-                          Margin="12,0,0,0" />
+                    <!--  Video + keystroke options  -->
+                    <CheckBox Content="Video"
+                              IsChecked="{Binding RecordVideo, Mode=TwoWay}"
+                              IsEnabled="{Binding IsVideoOptionEnabled}"
+                              ToolTip="{Binding VideoOptionToolTip}"
+                              ToolTipService.ShowOnDisabled="True"
+                              VerticalAlignment="Center"
+                              FontSize="{DynamicResource Text.12.5}" />
+                    <CheckBox Content="Keyboard"
+                              IsChecked="{Binding CaptureTypedText, Mode=TwoWay}"
+                              IsEnabled="{Binding IsTypedTextOptionEnabled}"
+                              ToolTip="{Binding TypedTextOptionToolTip}"
+                              ToolTipService.ShowOnDisabled="True"
+                              VerticalAlignment="Center"
+                              FontSize="{DynamicResource Text.12.5}"
+                              Margin="12,0,0,0" />
+                    <CheckBox Content="Highlight cursor"
+                              IsChecked="{Binding HighlightCursor, Mode=TwoWay}"
+                              IsEnabled="{Binding IsHighlightCursorOptionEnabled}"
+                              ToolTip="Show a yellow halo around the mouse pointer in the video so viewers can follow it.&#x0a;Clicks are always marked: red for a click, blue for a right-click, purple for a double-click, green for a middle-click."
+                              ToolTipService.ShowOnDisabled="True"
+                              VerticalAlignment="Center"
+                              FontSize="{DynamicResource Text.12.5}"
+                              Margin="12,0,0,0" />
 
-                <Rectangle Style="{StaticResource Divider}" />
+                    <Rectangle Style="{StaticResource Divider}" />
 
-                <!--  Record / Pause / Stop / Test  -->
-                <Button x:Name="StartRecordingButton"
-                        Content="&#xE7C8;"
-                        ToolTip="Start recording"
-                        Click="StartRecording_Click"
-                        Style="{StaticResource PrimaryPillIconButton}" />
-                <Button x:Name="PauseRecordingButton"
-                        Content="&#xE769;"
-                        ToolTip="Pause recording"
-                        Click="PauseRecording_Click"
-                        Style="{StaticResource PrimaryPillIconButton}"
-                        Margin="8,0,0,0"
-                        Visibility="Collapsed" />
-                <Button x:Name="StopRecordingButton"
-                        Content="&#xE71A;"
-                        ToolTip="Stop recording"
-                        Click="StopRecording_Click"
-                        Style="{StaticResource DangerPillIconButton}"
-                        Margin="8,0,0,0"
-                        Visibility="Collapsed" />
-                <Button Content="&#xE722;"
-                        ToolTip="Capture test step"
-                        Click="CaptureTestStep_Click"
-                        Style="{StaticResource PillIconButton}"
-                        Margin="8,0,0,0" />
-                <Button Content="&#xE8B7;"
-                        ToolTip="Saved guides"
-                        Click="OpenPreviousSession_Click"
-                        Style="{StaticResource PillIconButton}"
-                        Margin="2,0,0,0" />
+                    <!--  Record / Pause / Stop / Test  -->
+                    <Button x:Name="StartRecordingButton"
+                            Content="&#xE7C8;"
+                            ToolTip="Start recording"
+                            Click="StartRecording_Click"
+                            Style="{StaticResource PrimaryPillIconButton}" />
+                    <Button x:Name="PauseRecordingButton"
+                            Content="&#xE769;"
+                            ToolTip="Pause recording"
+                            Click="PauseRecording_Click"
+                            Style="{StaticResource PrimaryPillIconButton}"
+                            Margin="8,0,0,0"
+                            Visibility="Collapsed" />
+                    <Button x:Name="StopRecordingButton"
+                            Content="&#xE71A;"
+                            ToolTip="Stop recording"
+                            Click="StopRecording_Click"
+                            Style="{StaticResource DangerPillIconButton}"
+                            Margin="8,0,0,0"
+                            Visibility="Collapsed" />
+                    <Button Content="&#xE722;"
+                            ToolTip="Capture test step"
+                            Click="CaptureTestStep_Click"
+                            Style="{StaticResource PillIconButton}"
+                            Margin="8,0,0,0" />
+                    <Button Content="&#xE8B7;"
+                            ToolTip="Saved guides"
+                            Click="OpenPreviousSession_Click"
+                            Style="{StaticResource PillIconButton}"
+                            Margin="2,0,0,0" />
 
-                <!--  Status  -->
-                <StackPanel x:Name="StatusPanel"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center"
-                            MinWidth="150"
-                            Margin="14,0,4,0">
-                    <Ellipse x:Name="RecordingDot"
-                             Width="9" Height="9"
-                             Fill="{DynamicResource RecordingBrush}"
-                             VerticalAlignment="Center"
-                             Margin="0,0,8,0"
-                             Visibility="Collapsed">
-                        <Ellipse.Triggers>
-                            <EventTrigger RoutedEvent="Ellipse.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard RepeatBehavior="Forever">
-                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                         From="1.0" To="0.35"
-                                                         Duration="0:0:0.9"
-                                                         AutoReverse="True" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Ellipse.Triggers>
-                    </Ellipse>
-                    <TextBlock x:Name="RecordingStatusText"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               FontSize="12.5"
-                               VerticalAlignment="Center" />
+                    <!--  Status  -->
+                    <StackPanel x:Name="StatusPanel"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                MinWidth="150"
+                                Margin="14,0,4,0">
+                        <Ellipse x:Name="RecordingDot"
+                                 Width="9" Height="9"
+                                 Fill="{DynamicResource RecordingBrush}"
+                                 VerticalAlignment="Center"
+                                 Margin="0,0,8,0"
+                                 Visibility="Collapsed">
+                            <Ellipse.Triggers>
+                                <EventTrigger RoutedEvent="Ellipse.Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                             From="1.0" To="0.35"
+                                                             Duration="0:0:0.9"
+                                                             AutoReverse="True" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Ellipse.Triggers>
+                        </Ellipse>
+                        <TextBlock x:Name="RecordingStatusText"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="{DynamicResource Text.12.5}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <Rectangle Style="{StaticResource Divider}" Margin="4,0,8,0" />
+
+                    <Button Content="{Binding UpdateGlyph}"
+                            ToolTip="{Binding UpdateToolTip}"
+                            Click="CheckForUpdates_Click"
+                            Style="{StaticResource UpdatePillIconButton}" />
+                    <Button Content="{Binding ThemeGlyph}"
+                            ToolTip="{Binding ThemeToolTip}"
+                            Click="CycleTheme_Click"
+                            Style="{StaticResource PillIconButton}" />
+                    <Button x:Name="SettingsButton"
+                            Content="&#xE713;"
+                            ToolTip="Settings"
+                            Click="Settings_Click"
+                            Style="{StaticResource PillIconButton}" />
+                    <Button Content="&#xE711;"
+                            ToolTip="Close"
+                            Click="Close_Click"
+                            Style="{StaticResource PillIconButton}" />
                 </StackPanel>
 
-                <Rectangle Style="{StaticResource Divider}" Margin="4,0,8,0" />
-
-                <Button Content="{Binding UpdateGlyph}"
-                        ToolTip="{Binding UpdateToolTip}"
-                        Click="CheckForUpdates_Click"
-                        Style="{StaticResource UpdatePillIconButton}" />
-                <Button Content="{Binding ThemeGlyph}"
-                        ToolTip="{Binding ThemeToolTip}"
-                        Click="CycleTheme_Click"
-                        Style="{StaticResource PillIconButton}" />
-                <Button Content="&#xE711;"
-                        ToolTip="Close"
-                        Click="Close_Click"
-                        Style="{StaticResource PillIconButton}" />
-            </StackPanel>
+                <!--  Drag to scale the whole bar.  -->
+                <Border x:Name="ScaleGrip"
+                        Width="14" Height="14"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,-7,-5"
+                        Background="Transparent"
+                        Cursor="SizeNWSE"
+                        ToolTip="Drag to make the bar bigger or smaller"
+                        MouseLeftButtonDown="ScaleGrip_MouseLeftButtonDown"
+                        MouseMove="ScaleGrip_MouseMove"
+                        MouseLeftButtonUp="ScaleGrip_MouseLeftButtonUp"
+                        LostMouseCapture="ScaleGrip_LostMouseCapture">
+                    <Path x:Name="ScaleGripLines"
+                          Data="M 11,3 L 3,11 M 11,7 L 7,11"
+                          Stroke="{DynamicResource TextMutedBrush}"
+                          StrokeThickness="1.3"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round" />
+                </Border>
+            </Grid>
         </Border>
+
+        <!--  Settings: opened from the cog.  -->
+        <Popup x:Name="SettingsPopup"
+               PlacementTarget="{Binding ElementName=SettingsButton}"
+               Placement="Top"
+               VerticalOffset="-4"
+               StaysOpen="False"
+               AllowsTransparency="True"
+               PopupAnimation="Fade">
+            <Border Background="{DynamicResource PanelBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="16,12,16,14"
+                    Margin="10"
+                    MinWidth="220">
+                <Border.Effect>
+                    <DropShadowEffect Color="#1F2937" BlurRadius="16" ShadowDepth="2" Opacity="0.18" />
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Text size"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <ItemsControl x:Name="TextSizeList" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton GroupName="TextSize"
+                                             Content="{Binding Label}"
+                                             IsChecked="{Binding IsCurrent, Mode=OneTime}"
+                                             Checked="TextSizeChoice_Checked"
+                                             Margin="0,6,0,0" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Changes the text in every OpenSteps window. To make this bar bigger or smaller, drag its bottom-right corner."
+                               TextWrapping="Wrap"
+                               MaxWidth="240"
+                               HorizontalAlignment="Left"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               FontSize="{DynamicResource Text.12}"
+                               Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </Popup>
     </Grid>
 </Window>

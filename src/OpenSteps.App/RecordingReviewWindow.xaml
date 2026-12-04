@@ -30,7 +30,7 @@
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="RECORDING" Style="{StaticResource CaptionText}" />
                         <TextBlock x:Name="SessionTitleText"
-                                   FontSize="16"
+                                   FontSize="{DynamicResource Text.16}"
                                    FontWeight="SemiBold"
                                    TextTrimming="CharacterEllipsis"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
@@ -49,7 +49,7 @@
                                       MediaFailed="Player_MediaFailed" />
                         <TextBlock x:Name="NoVideoText"
                                    Foreground="#C9D1DC"
-                                   FontSize="14"
+                                   FontSize="{DynamicResource Text.14}"
                                    TextWrapping="Wrap"
                                    TextAlignment="Center"
                                    HorizontalAlignment="Center"
@@ -120,7 +120,7 @@
 
                 <TextBlock Grid.Row="0"
                            Text="Input timeline"
-                           FontSize="16"
+                           FontSize="{DynamicResource Text.16}"
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
 
@@ -149,22 +149,22 @@
                                 <TextBlock Grid.Column="0"
                                            Text="{Binding TimeLabel}"
                                            FontFamily="Consolas"
-                                           FontSize="12"
+                                           FontSize="{DynamicResource Text.12}"
                                            Foreground="{DynamicResource TextMutedBrush}"
                                            Margin="0,1,0,0" />
                                 <StackPanel Grid.Column="1">
                                     <TextBlock x:Name="LabelText"
                                                Text="{Binding Label}"
                                                TextWrapping="Wrap"
-                                               FontSize="13"
+                                               FontSize="{DynamicResource Text.13}"
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Text="{Binding Detail}"
                                                TextWrapping="Wrap"
-                                               FontSize="11.5"
+                                               FontSize="{DynamicResource Text.11.5}"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                     <TextBlock Text="{Binding RawKeys, StringFormat=Keys: {0}}"
                                                TextWrapping="Wrap"
-                                               FontSize="11.5"
+                                               FontSize="{DynamicResource Text.11.5}"
                                                FontFamily="Consolas"
                                                Foreground="{DynamicResource TextMutedBrush}">
                                         <TextBlock.Style>
@@ -192,7 +192,7 @@
                 <TextBlock x:Name="TimelineFooter"
                            Grid.Row="3"
                            Style="{StaticResource SubtleText}"
-                           FontSize="11.5"
+                           FontSize="{DynamicResource Text.11.5}"
                            TextWrapping="Wrap"
                            Margin="0,10,0,0" />
             </Grid>

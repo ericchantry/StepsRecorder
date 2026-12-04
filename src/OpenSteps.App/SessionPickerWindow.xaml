@@ -23,7 +23,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Saved guides" Style="{StaticResource DisplayText}" FontSize="20" />
+                    <TextBlock Text="Saved guides" Style="{StaticResource DisplayText}" FontSize="{DynamicResource Text.20}" />
                     <TextBlock x:Name="CountText"
                                Text="Open a previous capture or browse the folder on disk."
                                Style="{StaticResource SubtleText}"
@@ -182,21 +182,21 @@
                                     <!--  Metadata  -->
                                     <StackPanel Grid.Row="1" Margin="16,14,16,16">
                                         <TextBlock Text="{Binding Title}"
-                                                   FontSize="14"
+                                                   FontSize="{DynamicResource Text.14}"
                                                    FontWeight="SemiBold"
                                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                                    TextTrimming="CharacterEllipsis" />
                                         <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                            <TextBlock Foreground="{DynamicResource TextMutedBrush}" FontSize="12">
+                                            <TextBlock Foreground="{DynamicResource TextMutedBrush}" FontSize="{DynamicResource Text.12}">
                                                 <Run Text="{Binding StepCount, Mode=OneWay}" />
                                                 <Run Text=" steps" />
                                             </TextBlock>
                                             <TextBlock Text=" · "
                                                        Foreground="{DynamicResource TextMutedBrush}"
-                                                       FontSize="12" />
+                                                       FontSize="{DynamicResource Text.12}" />
                                             <TextBlock Text="{Binding UpdatedAt, StringFormat={}{0:MMM d\, yyyy}}"
                                                        Foreground="{DynamicResource TextMutedBrush}"
-                                                       FontSize="12" />
+                                                       FontSize="{DynamicResource Text.12}" />
                                         </StackPanel>
                                         <ItemsControl ItemsSource="{Binding Tags}" Margin="0,8,0,0">
                                             <ItemsControl.Style>
@@ -218,7 +218,7 @@
                                                     <Button Content="{Binding}"
                                                             Click="Tag_Click"
                                                             ToolTip="Show guides with this tag"
-                                                            FontSize="11"
+                                                            FontSize="{DynamicResource Text.11}"
                                                             Padding="8,1"
                                                             MinHeight="0"
                                                             Height="22"

@@ -76,6 +76,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         {
             PositionControllerBottomCenter();
             await LoadSettingsAsync();
+
+            // The saved bar and text sizes change the bar's size; centre it again for the new size.
+            UpdateLayout();
+            PositionControllerBottomCenter();
             await OfferRecoveryAsync();
             await StartUpdateChecksAsync();
         };
@@ -135,6 +139,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             RefreshPolicy();
             ThemeManager.Apply(_settings.Theme);
             RaiseThemeChanged();
+            TextSize.Apply(_settings.TextScale);
+            ApplyBarScale(UiScale.ClampBarScale(_settings.RecorderBarScale));
         }
         finally
         {

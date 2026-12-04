@@ -150,12 +150,12 @@ public partial class UpdateWindow : Window
 
             if (line.Kind == ReleaseNoteLineKind.Heading)
             {
-                block.FontSize = 13.5;
+                block.SetResourceReference(WpfTextBlock.FontSizeProperty, "Text.13.5");
                 block.FontWeight = FontWeights.SemiBold;
             }
             else
             {
-                block.FontSize = 12.5;
+                block.SetResourceReference(WpfTextBlock.FontSizeProperty, "Text.12.5");
             }
 
             if (line.Kind == ReleaseNoteLineKind.Bullet)

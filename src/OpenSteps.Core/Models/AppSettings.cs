@@ -16,6 +16,12 @@ public sealed class AppSettings
     /// <summary>Light, dark, or whatever Windows is set to.</summary>
     public AppThemePreference Theme { get; set; } = AppThemePreference.System;
 
+    /// <summary>Size of the text in every OpenSteps window, as a multiple of the normal size (see <see cref="Services.UiScale"/>).</summary>
+    public double TextScale { get; set; } = 1.0;
+
+    /// <summary>Size of the recorder bar, set by dragging its corner, as a multiple of the normal size.</summary>
+    public double RecorderBarScale { get; set; } = 1.0;
+
     /// <summary>Screen area (physical pixels) to record when <see cref="ScreenshotMode"/> is Region.</summary>
     public ScreenBounds? CaptureRegion { get; set; }
 
