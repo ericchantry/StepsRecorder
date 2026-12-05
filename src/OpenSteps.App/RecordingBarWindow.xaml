@@ -110,6 +110,7 @@
             <Button x:Name="PauseButton"
                     MinWidth="92"
                     Click="Pause_Click"
+                    AutomationProperties.Name="Pause"
                     Style="{StaticResource BarButton}"
                     ToolTip="Pause recording. Nothing is recorded while paused.">
                 <StackPanel Orientation="Horizontal">
@@ -123,6 +124,7 @@
                 </StackPanel>
             </Button>
             <Button Click="Stop_Click"
+                    AutomationProperties.Name="Stop"
                     Style="{StaticResource StopBarButton}"
                     ToolTip="Stop recording and open the guide editor">
                 <StackPanel Orientation="Horizontal">
@@ -135,6 +137,7 @@
                 </StackPanel>
             </Button>
             <Button Click="Cancel_Click"
+                    AutomationProperties.Name="Cancel"
                     Style="{StaticResource BarButton}"
                     ToolTip="Stop and discard everything recorded since you pressed Record">
                 <StackPanel Orientation="Horizontal">

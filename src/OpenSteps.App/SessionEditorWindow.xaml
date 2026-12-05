@@ -95,6 +95,7 @@
                             Margin="14,0,0,0"
                             Padding="16,0"
                             Height="36"
+                            AutomationProperties.Name="Export guide"
                             Style="{StaticResource PrimaryActionButton}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xEDE1;"
