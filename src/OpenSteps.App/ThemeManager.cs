@@ -21,8 +21,8 @@ public enum AppTheme
 /// (every window uses them through DynamicResource, so open windows update at once). "Match Windows" follows the
 /// Windows app mode, and Windows high contrast always wins so the app respects the user's contrast theme.
 /// <para>
-/// The light and dark palettes follow Windows 11: neutral greys, the user's Windows accent colour for primary
-/// buttons, ticks and focus, and on Windows 11 the Mica material behind ordinary windows.
+/// The light and dark palettes follow Windows 11: neutral greys, the OpenSteps blue (<see cref="BrandColors"/>) for
+/// primary buttons, ticks and focus, and on Windows 11 the Mica material behind ordinary windows.
 /// </para>
 /// </summary>
 public static class ThemeManager
@@ -138,9 +138,9 @@ public static class ThemeManager
     {
         return theme switch
         {
-            AppTheme.Dark => BuildDark(ReadAccent()),
+            AppTheme.Dark => BuildDark(),
             AppTheme.HighContrast => BuildHighContrast(),
-            _ => BuildLight(ReadAccent())
+            _ => BuildLight()
         };
     }
 
@@ -172,9 +172,7 @@ public static class ThemeManager
                 System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
                 {
                     var next = Resolve(_preference, SystemParameters.HighContrast, WindowsUsesLightApps());
-
-                    // A new accent colour arrives as a colour or general change, so those always re-apply.
-                    if (next != Current || next == AppTheme.HighContrast || e.Category is UserPreferenceCategory.Color or UserPreferenceCategory.General)
+                    if (next != Current || next == AppTheme.HighContrast)
                     {
                         Apply(_preference);
                     }
@@ -183,38 +181,14 @@ public static class ThemeManager
         };
     }
 
-    /// <summary>The Windows accent colour in the shades Windows 11 uses; Windows' default blue if it can't be read.</summary>
-    private static Accent ReadAccent()
-    {
-        try
-        {
-            var settings = new global::Windows.UI.ViewManagement.UISettings();
-            Rgb Get(global::Windows.UI.ViewManagement.UIColorType type)
-            {
-                var color = settings.GetColorValue(type);
-                return new Rgb(color.R, color.G, color.B);
-            }
-
-            return new Accent(
-                Get(global::Windows.UI.ViewManagement.UIColorType.AccentDark1),
-                Get(global::Windows.UI.ViewManagement.UIColorType.AccentDark2),
-                Get(global::Windows.UI.ViewManagement.UIColorType.AccentLight2),
-                Get(global::Windows.UI.ViewManagement.UIColorType.AccentLight3));
-        }
-        catch
-        {
-            return new Accent(Rgb.FromHex("#005FB8"), Rgb.FromHex("#003E92"), Rgb.FromHex("#60CDFF"), Rgb.FromHex("#99EBFF"));
-        }
-    }
-
     private static WpfColor C(string hex) => (WpfColor)System.Windows.Media.ColorConverter.ConvertFromString(hex);
 
     private static WpfColor C(Rgb color) => WpfColor.FromRgb(color.R, color.G, color.B);
 
-    private static Dictionary<string, WpfColor> BuildLight(Accent accent)
+    private static Dictionary<string, WpfColor> BuildLight()
     {
         var card = Rgb.FromHex("#FFFFFF");
-        var fill = accent.Dark1;
+        var fill = BrandColors.LightAccent;
         return new Dictionary<string, WpfColor>
         {
             ["AppBackgroundBrush"] = MicaSupported ? Colors.Transparent : C("#F3F3F3"),
@@ -235,7 +209,7 @@ public static class ThemeManager
             ["AccentBrush"] = C(fill),
             ["AccentHoverBrush"] = C(ColorMath.Mix(fill, card, 0.1)),
             ["AccentPressedBrush"] = C(ColorMath.Mix(fill, card, 0.2)),
-            ["InfoBrush"] = C(accent.Dark2),
+            ["InfoBrush"] = C(BrandColors.LightInfo),
             ["SuccessBrush"] = C("#0F7B0F"),
             ["WarningBrush"] = C("#9D5D00"),
             ["DangerBrush"] = C("#C42B1C"),
@@ -265,10 +239,10 @@ public static class ThemeManager
         };
     }
 
-    private static Dictionary<string, WpfColor> BuildDark(Accent accent)
+    private static Dictionary<string, WpfColor> BuildDark()
     {
         var card = Rgb.FromHex("#2B2B2B");
-        var fill = accent.Light2;
+        var fill = BrandColors.DarkAccent;
         return new Dictionary<string, WpfColor>
         {
             ["AppBackgroundBrush"] = MicaSupported ? Colors.Transparent : C("#202020"),
@@ -289,7 +263,7 @@ public static class ThemeManager
             ["AccentBrush"] = C(fill),
             ["AccentHoverBrush"] = C(ColorMath.Mix(fill, card, 0.1)),
             ["AccentPressedBrush"] = C(ColorMath.Mix(fill, card, 0.2)),
-            ["InfoBrush"] = C(accent.Light3),
+            ["InfoBrush"] = C(BrandColors.DarkInfo),
             ["SuccessBrush"] = C("#6CCB5F"),
             ["WarningBrush"] = C("#FCE100"),
             ["DangerBrush"] = C("#FF99A4"),
@@ -329,7 +303,7 @@ public static class ThemeManager
         var gray = System.Windows.SystemColors.GrayTextColor;
         var hot = System.Windows.SystemColors.HotTrackColor;
         var palette = new Dictionary<string, WpfColor>();
-        foreach (var key in BuildLight(new Accent(default, default, default, default)).Keys)
+        foreach (var key in BuildLight().Keys)
         {
             palette[key] = key switch
             {
@@ -362,8 +336,6 @@ public static class ThemeManager
         brush.Freeze();
         return brush;
     }
-
-    private readonly record struct Accent(Rgb Dark1, Rgb Dark2, Rgb Light2, Rgb Light3);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct Margins
