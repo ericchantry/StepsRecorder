@@ -556,7 +556,12 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
-                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <!--  A grid, not a horizontal stack, so a long label wraps instead of being cut off.  -->
+                        <Grid Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Border x:Name="Box"
                                     Width="20" Height="20"
                                     Background="{DynamicResource SubtleSurfaceBrush}"
@@ -573,10 +578,11 @@
                                            VerticalAlignment="Center"
                                            Opacity="0" />
                             </Border>
-                            <ContentPresenter Margin="8,0,0,0"
+                            <ContentPresenter Grid.Column="1"
+                                              Margin="8,0,0,0"
                                               VerticalAlignment="Center"
                                               RecognizesAccessKey="True" />
-                        </StackPanel>
+                        </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Box" Property="Background" Value="{DynamicResource SoftSurfaceBrush}" />
@@ -615,7 +621,11 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Grid Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Grid Width="20" Height="20" VerticalAlignment="Center">
                                 <Ellipse x:Name="Ring"
                                          Fill="{DynamicResource SubtleSurfaceBrush}"
@@ -628,10 +638,11 @@
                                          VerticalAlignment="Center"
                                          Opacity="0" />
                             </Grid>
-                            <ContentPresenter Margin="8,0,0,0"
+                            <ContentPresenter Grid.Column="1"
+                                              Margin="8,0,0,0"
                                               VerticalAlignment="Center"
                                               RecognizesAccessKey="True" />
-                        </StackPanel>
+                        </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Ring" Property="Fill" Value="{DynamicResource SoftSurfaceBrush}" />
