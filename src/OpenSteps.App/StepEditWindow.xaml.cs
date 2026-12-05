@@ -143,8 +143,17 @@ public partial class StepEditWindow : Window
         foreach (var (button, buttonTool) in ToolButtons())
         {
             var selected = buttonTool == tool;
-            button.SetResourceReference(BackgroundProperty, selected ? "SelectedToolBrush" : "PanelBackgroundBrush");
-            button.SetResourceReference(BorderBrushProperty, selected ? "FocusBorderBrush" : "BorderBrush");
+            if (selected)
+            {
+                button.SetResourceReference(BackgroundProperty, "SelectedToolBrush");
+                button.SetResourceReference(BorderBrushProperty, "FocusBorderBrush");
+            }
+            else
+            {
+                // Back to the normal button look.
+                button.ClearValue(BackgroundProperty);
+                button.ClearValue(BorderBrushProperty);
+            }
             System.Windows.Automation.AutomationProperties.SetItemStatus(button, selected ? "Selected" : string.Empty);
             button.FontWeight = selected ? FontWeights.SemiBold : FontWeights.Normal;
         }

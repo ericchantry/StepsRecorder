@@ -9,10 +9,10 @@
         <local:AccessibleNameConverter x:Key="AccessibleNameConverter" />
 
         <!--  ─────────── Design tokens ─────────────────────────────────── -->
-        <!--  The look follows Windows 11 (Fluent): neutral greys, the Windows accent colour, 4 px corners on controls
-              and 8 px on cards and menus. The values here are the light theme; the theme (light, dark or high
-              contrast) and the Windows accent colour replace every brush at start-up and whenever they change (see
-              ThemeManager). That is why they are used with DynamicResource everywhere.  -->
+        <!--  The look follows Windows 11 (Fluent): neutral greys, the OpenSteps blue as the accent, 4 px corners on
+              controls and 8 px on cards and menus. The values here are the light theme; the theme (light, dark or
+              high contrast) replaces every brush at start-up and whenever it changes (see ThemeManager). That is why
+              they are used with DynamicResource everywhere.  -->
 
         <!--  Surfaces  -->
         <SolidColorBrush x:Key="AppBackgroundBrush"        Color="#F3F3F3" />
@@ -40,7 +40,7 @@
         <SolidColorBrush x:Key="BorderSoftBrush"           Color="#EBEBEB" />
         <SolidColorBrush x:Key="BorderBrush"               Color="#E0E0E0" />
         <SolidColorBrush x:Key="BorderEmphasisBrush"       Color="#8A8A8A" />
-        <SolidColorBrush x:Key="FocusBorderBrush"          Color="#005FB8" />
+        <SolidColorBrush x:Key="FocusBorderBrush"          Color="#1458E6" />
 
         <!--  Text  -->
         <SolidColorBrush x:Key="TextPrimaryBrush"          Color="#1A1A1A" />
@@ -50,10 +50,10 @@
         <SolidColorBrush x:Key="TextInverseBrush"          Color="#FFFFFF" />
 
         <!--  Accent + semantic  -->
-        <SolidColorBrush x:Key="AccentBrush"               Color="#005FB8" />
-        <SolidColorBrush x:Key="AccentHoverBrush"          Color="#1A6FBF" />
-        <SolidColorBrush x:Key="AccentPressedBrush"        Color="#337FC6" />
-        <SolidColorBrush x:Key="InfoBrush"                 Color="#003E92" />
+        <SolidColorBrush x:Key="AccentBrush"               Color="#1458E6" />
+        <SolidColorBrush x:Key="AccentHoverBrush"          Color="#2C69E8" />
+        <SolidColorBrush x:Key="AccentPressedBrush"        Color="#4379EB" />
+        <SolidColorBrush x:Key="InfoBrush"                 Color="#0F47C0" />
         <SolidColorBrush x:Key="SuccessBrush"              Color="#0F7B0F" />
         <SolidColorBrush x:Key="WarningBrush"              Color="#9D5D00" />
         <SolidColorBrush x:Key="DangerBrush"               Color="#C42B1C" />
@@ -72,7 +72,7 @@
         <SolidColorBrush x:Key="CanvasInnerBrush"          Color="#F9F9F9" />
         <SolidColorBrush x:Key="NoticeBackgroundBrush"     Color="#FFF4CE" />
         <SolidColorBrush x:Key="NoticeBorderBrush"         Color="#F0D78C" />
-        <SolidColorBrush x:Key="SelectedToolBrush"         Color="#DBE7F4" />
+        <SolidColorBrush x:Key="SelectedToolBrush"         Color="#DEE8FC" />
 
         <!--  Icons: Windows 11's icon font, falling back to Windows 10's.  -->
         <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
@@ -150,10 +150,11 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
+        <!--  A small section label, in sentence case.  -->
         <Style x:Key="CaptionText" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="{DynamicResource Text.11.5}" />
+            <Setter Property="FontSize" Value="{DynamicResource Text.12}" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         </Style>
 
         <Style x:Key="MonoText" TargetType="TextBlock">
@@ -212,7 +213,7 @@
             </Setter>
         </Style>
 
-        <!--  Accent button: the main action in a window, in the Windows accent colour.  -->
+        <!--  Accent button: the main action in a window, in the accent colour.  -->
         <Style x:Key="PrimaryActionButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
@@ -372,7 +373,8 @@
 
         <!--  ─────────── TextBox ───────────────────────────────────────── -->
 
-        <!--  A text field: a darker line along the bottom, which becomes a thicker accent line while typing.  -->
+        <!--  A text field: a darker line along the bottom, which becomes a thicker accent line while typing.
+              A string in Tag is shown as a placeholder while the field is empty.  -->
         <Style TargetType="TextBox">
             <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource AccessibleNameConverter}}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -395,9 +397,21 @@
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
                                     CornerRadius="4">
-                                <ScrollViewer x:Name="PART_ContentHost"
-                                              Margin="{TemplateBinding Padding}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <Grid>
+                                    <TextBlock x:Name="Placeholder"
+                                               Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               FontWeight="Normal"
+                                               Margin="{TemplateBinding Padding}"
+                                               Padding="2,0,0,0"
+                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                               TextTrimming="CharacterEllipsis"
+                                               IsHitTestVisible="False"
+                                               Visibility="Collapsed" />
+                                    <ScrollViewer x:Name="PART_ContentHost"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </Grid>
                             </Border>
                             <Border x:Name="FocusLine"
                                     Height="2"
@@ -407,6 +421,9 @@
                                     Visibility="Collapsed" />
                         </Grid>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
+                            </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource ControlFillHoverBrush}" />
                             </Trigger>
@@ -422,6 +439,14 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+
+        <!--  A field that reads as plain text until it is pointed at or clicked: no fill or border at rest, the
+              normal field look on hover and while typing. For text that is mostly read, such as step titles.  -->
+        <Style x:Key="QuietTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Padding" Value="8,5" />
         </Style>
 
         <!--  ─────────── ComboBox ──────────────────────────────────────── -->

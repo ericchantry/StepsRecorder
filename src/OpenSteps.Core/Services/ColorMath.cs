@@ -21,8 +21,8 @@ public readonly record struct Rgb(byte R, byte G, byte B)
 }
 
 /// <summary>
-/// Colour arithmetic for the theme: blending the Windows accent colour into backgrounds, and choosing text that
-/// stays readable on whatever accent colour the user has picked (WCAG contrast ratio).
+/// Colour arithmetic for the theme: blending the accent colour into backgrounds, and choosing text that stays
+/// readable on it (WCAG contrast ratio).
 /// </summary>
 public static class ColorMath
 {

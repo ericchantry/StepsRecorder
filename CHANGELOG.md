@@ -2,6 +2,24 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Changed
+- **OpenSteps has its own accent colour.** Buttons, ticks, focus and the chosen item use the blue of the OpenSteps icon in the light and dark themes, the same on every PC, instead of the Windows accent colour. Exported HTML guides use it for the steps in the input timeline.
+- **Guide editor**
+  - The guide title, step titles and descriptions read as text until you point at or click them. An empty description says *Add a description*.
+  - A step's buttons appear when you point at the step or reach it with the keyboard.
+  - The step number appears once, beside the step.
+- **Recorder bar:** the Record button is red, the handle for moving the bar looks like a gripper instead of a menu button, and the empty space after **Saved guides** is gone.
+- **Saved guides:** cards keep the same size however many guides there are. Rename, tags and delete appear when you point at a card or choose it with the keyboard.
+- Section labels are in sentence case instead of capitals.
+- In **Recording review**, the times in the input timeline no longer crowd the text at larger text sizes.
+- In the step editor, tools that are not chosen look like the other buttons.
+
+### Fixed
+- The **Edited** badge on a step was hard to read in the dark theme.
+- Saved guides cards showed a double space in "10 steps".
+
 ## [1.0.0] - 2026-12-04
 
 ### Changed
