@@ -27,6 +27,13 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.0
+
+- **A Windows 11 look.** OpenSteps uses your Windows accent colour, the Mica background on Windows 11 22H2 and later, and Windows 11 buttons, menus, check boxes, lists and scroll bars, in the light, dark and high-contrast themes.
+- **Saved guides:** press Enter to open the chosen guide.
+- Screen readers announce every button on the recorder bar by its name.
+- The descriptions in **Export options** wrap at larger text sizes instead of being cut off.
+
 ## What's new in 0.8
 
 - **A tidier Capture menu.** All monitors, each monitor, **Region…** and **Window**. Point at (or click) **Window** and a list of your open windows slides out, with *Active window* and *Pick a window by clicking it…*.
