@@ -16,6 +16,14 @@ public sealed class AccessibleNameConverter : IValueConverter
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         var content = (value as System.Windows.Controls.ContentControl)?.Content;
+
+        // Icon-plus-text buttons are named by their text, so the name matches what is on screen (and what voice
+        // control users say); the tooltip stays the help text.
+        if (content is DependencyObject tree && Accessibility.GetVisibleText(tree) is { Length: > 0 } label)
+        {
+            return label;
+        }
+
         var toolTip = (value as FrameworkElement)?.ToolTip;
         return Accessibility.GetNameFromToolTip(content, toolTip) ?? (object)DependencyProperty.UnsetValue;
     }
@@ -87,7 +95,8 @@ public static class Accessibility
         return text.Trim().All(c => c is >= '' and <= '');
     }
 
-    private static string GetVisibleText(DependencyObject root)
+    /// <summary>The text shown inside a control's content (icon characters left out), joined by spaces.</summary>
+    internal static string GetVisibleText(DependencyObject root)
     {
         var parts = new List<string>();
         Collect(root);

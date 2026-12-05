@@ -84,7 +84,7 @@
                             ToolTip="Watch the session video next to the keyboard and mouse timeline">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE714;"
-                                       FontFamily="Segoe MDL2 Assets"
+                                       FontFamily="{StaticResource IconFont}"
                                        FontSize="13"
                                        VerticalAlignment="Center"
                                        Margin="0,0,8,0" />
@@ -95,10 +95,11 @@
                             Margin="14,0,0,0"
                             Padding="16,0"
                             Height="36"
+                            AutomationProperties.Name="Export guide"
                             Style="{StaticResource PrimaryActionButton}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xEDE1;"
-                                       FontFamily="Segoe MDL2 Assets"
+                                       FontFamily="{StaticResource IconFont}"
                                        FontSize="13"
                                        VerticalAlignment="Center"
                                        Margin="0,0,8,0" />
@@ -153,10 +154,10 @@
                             Visibility="Collapsed">
                     <Border Width="56" Height="56"
                             Background="{DynamicResource SoftSurfaceBrush}"
-                            CornerRadius="14"
+                            CornerRadius="8"
                             HorizontalAlignment="Center">
                         <TextBlock Text="&#xE9F9;"
-                                   FontFamily="Segoe MDL2 Assets"
+                                   FontFamily="{StaticResource IconFont}"
                                    FontSize="22"
                                    Foreground="{DynamicResource TextMutedBrush}"
                                    HorizontalAlignment="Center"
@@ -211,9 +212,9 @@
                                         Background="{DynamicResource PanelBackgroundBrush}"
                                         BorderBrush="{DynamicResource BorderSoftBrush}"
                                         BorderThickness="1"
-                                        CornerRadius="12">
+                                        CornerRadius="8">
                                     <Border.Effect>
-                                        <DropShadowEffect Color="#1F2937" BlurRadius="14" ShadowDepth="2" Opacity="0.05" />
+                                        <DropShadowEffect Color="#000000" Direction="270" BlurRadius="14" ShadowDepth="2" Opacity="0.05" />
                                     </Border.Effect>
 
                                     <Grid Margin="18">
@@ -261,7 +262,7 @@
                                                     </Button.Style>
                                                     <StackPanel Orientation="Horizontal">
                                                         <TextBlock Text="&#xE768;"
-                                                                   FontFamily="Segoe MDL2 Assets"
+                                                                   FontFamily="{StaticResource IconFont}"
                                                                    FontSize="10"
                                                                    VerticalAlignment="Center"
                                                                    Margin="0,0,5,0" />
@@ -336,7 +337,7 @@
                                                     Background="{DynamicResource SoftSurfaceBrush}"
                                                     BorderBrush="{DynamicResource BorderSoftBrush}"
                                                     BorderThickness="1"
-                                                    CornerRadius="10"
+                                                    CornerRadius="8"
                                                     ClipToBounds="True"
                                                     HorizontalAlignment="Left"
                                                     VerticalAlignment="Top">
@@ -364,7 +365,7 @@
                                                         </Border.Style>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBlock Text="&#xE890;"
-                                                                       FontFamily="Segoe MDL2 Assets"
+                                                                       FontFamily="{StaticResource IconFont}"
                                                                        FontSize="10"
                                                                        Foreground="White"
                                                                        VerticalAlignment="Center"

@@ -2,6 +2,24 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Changed
+- **OpenSteps looks like a Windows 11 app.**
+  - Windows use the Mica background, tinted by your desktop, on Windows 11 22H2 and later. Earlier versions of Windows get a solid background.
+  - Buttons, ticks, the chosen option and progress use your Windows accent colour, and change when you change it. Text on accent-coloured buttons is black or white, whichever is easier to read.
+  - Greys, borders and shadows match Windows 11 in the light and dark themes. Corners are 4 px on controls and 8 px on cards, menus and pop-ups.
+  - Buttons, text boxes (an accent underline shows which one you are typing in), check boxes, option buttons, drop-down lists, menus, tooltips, sliders, progress bars and scroll bars (thin until you point at them) are drawn the Windows 11 way.
+  - Icons use Segoe Fluent Icons where Windows has them. Headings use Segoe UI Variable.
+  - The focus outline appears only when you move around with the keyboard, not when you click.
+  - The high-contrast themes keep the solid Windows system colours.
+- **Saved guides:** press Enter to open the chosen guide. The chosen guide's card is outlined in the accent colour.
+
+### Fixed
+- Screen readers announced the recorder bar's icon buttons as a symbol instead of their name.
+- Buttons with an icon and text (**Video & timeline**, **Export guide**, **Open folder**, **Pause**, **Stop**, **Cancel**) are announced by the text they show. **Pause** is announced as **Resume** while paused.
+- The descriptions in **Export options** were cut off at larger text sizes instead of wrapping.
+
 ## [0.8.0] - 2026-12-04
 
 ### Added

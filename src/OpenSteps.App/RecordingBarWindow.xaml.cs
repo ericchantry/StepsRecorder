@@ -36,6 +36,7 @@ public partial class RecordingBarWindow : Window
         PausedIcon.Visibility = isPaused ? Visibility.Visible : Visibility.Collapsed;
         PauseButtonIcon.Text = isPaused ? "" : "";
         PauseButtonText.Text = isPaused ? "Resume" : "Pause";
+        System.Windows.Automation.AutomationProperties.SetName(PauseButton, PauseButtonText.Text);
         PauseButton.ToolTip = isPaused ? "Resume recording" : "Pause recording. Nothing is recorded while paused.";
         PauseButton.Visibility = canPause ? Visibility.Visible : Visibility.Collapsed;
     }
