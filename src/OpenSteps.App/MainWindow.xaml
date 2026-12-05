@@ -318,10 +318,12 @@
 
                     <Button Content="{Binding UpdateGlyph}"
                             ToolTip="{Binding UpdateToolTip}"
+                            AutomationProperties.Name="Check for updates"
                             Click="CheckForUpdates_Click"
                             Style="{StaticResource UpdatePillIconButton}" />
                     <Button Content="{Binding ThemeGlyph}"
                             ToolTip="{Binding ThemeToolTip}"
+                            AutomationProperties.Name="Theme"
                             Click="CycleTheme_Click"
                             Style="{StaticResource PillIconButton}" />
                     <Button x:Name="SettingsButton"
