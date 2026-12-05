@@ -54,7 +54,7 @@
                                 </StackPanel>
                             </CheckBox>
 
-                            <TextBlock Text="ALSO INCLUDE"
+                            <TextBlock Text="Also include"
                                        Style="{StaticResource CaptionText}"
                                        Margin="0,20,0,8" />
                             <CheckBox x:Name="VideoCheckBox" IsChecked="True">

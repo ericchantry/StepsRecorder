@@ -150,10 +150,11 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
+        <!--  A small section label, in sentence case.  -->
         <Style x:Key="CaptionText" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="{DynamicResource Text.11.5}" />
+            <Setter Property="FontSize" Value="{DynamicResource Text.12}" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         </Style>
 
         <Style x:Key="MonoText" TargetType="TextBlock">
@@ -372,7 +373,8 @@
 
         <!--  ─────────── TextBox ───────────────────────────────────────── -->
 
-        <!--  A text field: a darker line along the bottom, which becomes a thicker accent line while typing.  -->
+        <!--  A text field: a darker line along the bottom, which becomes a thicker accent line while typing.
+              A string in Tag is shown as a placeholder while the field is empty.  -->
         <Style TargetType="TextBox">
             <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource AccessibleNameConverter}}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -395,9 +397,21 @@
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
                                     CornerRadius="4">
-                                <ScrollViewer x:Name="PART_ContentHost"
-                                              Margin="{TemplateBinding Padding}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <Grid>
+                                    <TextBlock x:Name="Placeholder"
+                                               Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               FontWeight="Normal"
+                                               Margin="{TemplateBinding Padding}"
+                                               Padding="2,0,0,0"
+                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                               TextTrimming="CharacterEllipsis"
+                                               IsHitTestVisible="False"
+                                               Visibility="Collapsed" />
+                                    <ScrollViewer x:Name="PART_ContentHost"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </Grid>
                             </Border>
                             <Border x:Name="FocusLine"
                                     Height="2"
@@ -407,6 +421,9 @@
                                     Visibility="Collapsed" />
                         </Grid>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
+                            </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource ControlFillHoverBrush}" />
                             </Trigger>
@@ -422,6 +439,14 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+
+        <!--  A field that reads as plain text until it is pointed at or clicked: no fill or border at rest, the
+              normal field look on hover and while typing. For text that is mostly read, such as step titles.  -->
+        <Style x:Key="QuietTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Padding" Value="8,5" />
         </Style>
 
         <!--  ─────────── ComboBox ──────────────────────────────────────── -->

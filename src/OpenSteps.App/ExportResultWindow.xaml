@@ -74,7 +74,7 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0">
-                    <TextBlock Text="CREATED FILES" Style="{StaticResource CaptionText}" Margin="0,0,0,6" />
+                    <TextBlock Text="Created files" Style="{StaticResource CaptionText}" Margin="0,0,0,6" />
                     <Border Background="{DynamicResource SubtleSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderSoftBrush}"
                             BorderThickness="1"
@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="1" Margin="0,16,0,0">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                        <TextBlock Text="WARNINGS" Style="{StaticResource CaptionText}" />
+                        <TextBlock Text="Warnings" Style="{StaticResource CaptionText}" />
                         <TextBlock x:Name="WarningsCount"
                                    Style="{StaticResource CaptionText}"
                                    Foreground="{DynamicResource WarningBrush}"

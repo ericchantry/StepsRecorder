@@ -55,7 +55,7 @@
                         Click="OpenFolder_Click"
                         ToolTip="Open sessions folder"
                         Padding="14,0" Height="34"
-                        VerticalAlignment="Center">
+                        VerticalAlignment="Top">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE838;"
                                    FontFamily="{StaticResource IconFont}"
@@ -107,7 +107,7 @@
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <UniformGrid Columns="{Binding SessionGridColumns}" />
+                            <UniformGrid Columns="3" VerticalAlignment="Top" />
                         </ItemsPanelTemplate>
                     </ListBox.ItemsPanel>
                     <ListBox.ItemContainerStyle>
@@ -122,7 +122,6 @@
                                     Background="{DynamicResource PanelBackgroundBrush}"
                                     CornerRadius="8"
                                     Margin="0,0,12,12"
-                                    Cursor="Hand"
                                     MouseLeftButtonUp="SessionCard_MouseLeftButtonUp">
                                 <Border.Effect>
                                     <DropShadowEffect x:Name="SessionCardShadow"
@@ -163,10 +162,12 @@
                                         <Grid>
                                             <Image Source="{Binding ThumbnailPath, Converter={StaticResource FileImageConverter}}"
                                                    Stretch="UniformToFill" />
-                                            <StackPanel Orientation="Horizontal"
+                                            <StackPanel x:Name="CardActions"
+                                                        Orientation="Horizontal"
                                                         HorizontalAlignment="Right"
                                                         VerticalAlignment="Top"
-                                                        Margin="8">
+                                                        Margin="8"
+                                                        Opacity="0">
                                                 <Button Content="&#xE8AC;"
                                                         ToolTip="Rename guide"
                                                         Click="Rename_Click"
@@ -196,10 +197,9 @@
                                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                                    TextTrimming="CharacterEllipsis" />
                                         <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                            <TextBlock Foreground="{DynamicResource TextMutedBrush}" FontSize="{DynamicResource Text.12}">
-                                                <Run Text="{Binding StepCount, Mode=OneWay}" />
-                                                <Run Text=" steps" />
-                                            </TextBlock>
+                                            <TextBlock Text="{Binding StepCount, StringFormat={}{0} steps}"
+                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                       FontSize="{DynamicResource Text.12}" />
                                             <TextBlock Text=" · "
                                                        Foreground="{DynamicResource TextMutedBrush}"
                                                        FontSize="{DynamicResource Text.12}" />
@@ -238,6 +238,15 @@
                                     </StackPanel>
                                 </Grid>
                             </Border>
+                            <DataTemplate.Triggers>
+                                <!--  Rename, tags and delete appear when the card is pointed at or chosen with the keyboard.  -->
+                                <Trigger SourceName="SessionCard" Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="CardActions" Property="Opacity" Value="1" />
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                    <Setter TargetName="CardActions" Property="Opacity" Value="1" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>

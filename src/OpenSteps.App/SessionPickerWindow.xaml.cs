@@ -1,8 +1,6 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -12,10 +10,9 @@ using WinForms = System.Windows.Forms;
 
 namespace OpenSteps.App;
 
-public partial class SessionPickerWindow : Window, INotifyPropertyChanged
+public partial class SessionPickerWindow : Window
 {
     private readonly MainWindow _controller;
-    private int _sessionGridColumns = 1;
     private IReadOnlyList<SessionSummary> _allSessions = [];
 
     public SessionPickerWindow(MainWindow controller)
@@ -29,23 +26,6 @@ public partial class SessionPickerWindow : Window, INotifyPropertyChanged
     }
 
     public ObservableCollection<SessionSummary> Sessions { get; }
-
-    public int SessionGridColumns
-    {
-        get => _sessionGridColumns;
-        private set
-        {
-            if (_sessionGridColumns == value)
-            {
-                return;
-            }
-
-            _sessionGridColumns = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public event PropertyChangedEventHandler? PropertyChanged;
 
     public async Task RefreshSessionsAsync()
     {
@@ -64,7 +44,6 @@ public partial class SessionPickerWindow : Window, INotifyPropertyChanged
             Sessions.Add(session);
         }
 
-        SessionGridColumns = Math.Clamp(Math.Max(Sessions.Count, Math.Min(_allSessions.Count, 3)), 1, 3);
         var searching = !string.IsNullOrWhiteSpace(query);
         SearchPlaceholder.Visibility = string.IsNullOrEmpty(query) ? Visibility.Visible : Visibility.Collapsed;
         EmptyText.Visibility = Sessions.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -73,8 +52,8 @@ public partial class SessionPickerWindow : Window, INotifyPropertyChanged
         CountText.Text = _allSessions.Count == 0
             ? "Open a previous capture or browse the folder on disk."
             : searching
-                ? $"Showing {Sessions.Count} of {_allSessions.Count} guides."
-                : _allSessions.Count == 1 ? "1 guide." : $"{_allSessions.Count} guides.";
+                ? $"Showing {Sessions.Count} of {_allSessions.Count} guides"
+                : _allSessions.Count == 1 ? "1 guide" : $"{_allSessions.Count} guides";
     }
 
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -199,11 +178,6 @@ public partial class SessionPickerWindow : Window, INotifyPropertyChanged
 
         await _controller.DeleteSavedSessionAsync(summary.Id);
         await RefreshSessionsAsync();
-    }
-
-    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 
     private static T? FindAncestor<T>(DependencyObject? current) where T : DependencyObject
