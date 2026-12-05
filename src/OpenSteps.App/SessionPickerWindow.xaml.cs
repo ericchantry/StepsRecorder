@@ -155,6 +155,20 @@ public partial class SessionPickerWindow : Window, INotifyPropertyChanged
         await OpenSessionFromElementAsync(sender as FrameworkElement);
     }
 
+    /// <summary>Enter opens the guide chosen with the arrow keys, so guides can be opened without a mouse.</summary>
+    private async void SessionsList_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key != System.Windows.Input.Key.Enter || SessionsList.SelectedItem is not SessionSummary summary
+            || FindAncestor<System.Windows.Controls.Button>(e.OriginalSource as DependencyObject) is not null)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        await _controller.OpenSavedSessionAsync(summary.Id);
+        Close();
+    }
+
     private async Task OpenSessionFromElementAsync(FrameworkElement? element)
     {
         if (element?.DataContext is not SessionSummary summary)

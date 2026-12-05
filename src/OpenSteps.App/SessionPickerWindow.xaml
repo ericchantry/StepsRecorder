@@ -102,6 +102,8 @@
                          ItemsSource="{Binding Sessions}"
                          BorderThickness="0"
                          Background="Transparent"
+                         KeyDown="SessionsList_KeyDown"
+                         AutomationProperties.Name="Saved guides"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -111,14 +113,13 @@
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                             <Setter Property="Margin" Value="0" />
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
                         </Style>
                     </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Border x:Name="SessionCard"
                                     Background="{DynamicResource PanelBackgroundBrush}"
-                                    BorderBrush="{DynamicResource BorderSoftBrush}"
-                                    BorderThickness="1"
                                     CornerRadius="8"
                                     Margin="0,0,12,12"
                                     Cursor="Hand"
@@ -131,11 +132,19 @@
                                                       Opacity="0.05" />
                                 </Border.Effect>
                                 <Border.Style>
+                                    <!--  The border is set here, not on the element, so the triggers can change it.
+                                          A guide chosen with the keyboard gets an accent border (Enter opens it).  -->
                                     <Style TargetType="Border">
+                                        <Setter Property="BorderBrush" Value="{DynamicResource BorderSoftBrush}" />
+                                        <Setter Property="BorderThickness" Value="1" />
                                         <Style.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter Property="BorderBrush" Value="{DynamicResource BorderEmphasisBrush}" />
+                                                <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeSecondaryBrush}" />
                                             </Trigger>
+                                            <DataTrigger Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                                <Setter Property="BorderThickness" Value="2" />
+                                            </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </Border.Style>
