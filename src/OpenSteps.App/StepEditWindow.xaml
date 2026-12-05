@@ -70,7 +70,7 @@
 
         <!--  Screenshot  -->
         <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource CanvasBackgroundBrush}" BorderBrush="{DynamicResource BorderSoftBrush}"
-                BorderThickness="1" CornerRadius="12" Padding="10">
+                BorderThickness="1" CornerRadius="8" Padding="10">
             <Grid x:Name="ImageHost" Background="{DynamicResource CanvasInnerBrush}" ClipToBounds="True">
                 <Image x:Name="ScreenshotImage" Stretch="Uniform" />
                 <Canvas x:Name="OverlayCanvas"

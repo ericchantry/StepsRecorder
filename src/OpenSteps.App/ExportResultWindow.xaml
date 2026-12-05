@@ -20,7 +20,7 @@
                         Padding="16,0" Height="34">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE8C8;"
-                                   FontFamily="Segoe MDL2 Assets"
+                                   FontFamily="{StaticResource IconFont}"
                                    FontSize="13"
                                    VerticalAlignment="Center"
                                    Margin="0,0,8,0" />
@@ -33,7 +33,7 @@
                         Style="{StaticResource PrimaryActionButton}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE838;"
-                                   FontFamily="Segoe MDL2 Assets"
+                                   FontFamily="{StaticResource IconFont}"
                                    FontSize="13"
                                    VerticalAlignment="Center"
                                    Margin="0,0,8,0" />
@@ -47,10 +47,10 @@
                 <StackPanel Orientation="Horizontal">
                     <Border Width="36" Height="36"
                             Background="{DynamicResource SuccessSurfaceBrush}"
-                            CornerRadius="10"
+                            CornerRadius="8"
                             VerticalAlignment="Center">
                         <TextBlock Text="&#xE73E;"
-                                   FontFamily="Segoe MDL2 Assets"
+                                   FontFamily="{StaticResource IconFont}"
                                    FontSize="16"
                                    Foreground="{DynamicResource SuccessBrush}"
                                    HorizontalAlignment="Center"
