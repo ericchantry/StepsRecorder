@@ -2,6 +2,16 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Find and replace across steps.** Press Ctrl+F (or Ctrl+H, or the magnifier at the top of the guide editor) to search every step's title and description.
+  - Steps that contain the text are outlined, and the count shows how many matches there are.
+  - Enter, F3 and the arrows go to the next match and select it in its step, ready to read or type over. Shift goes back.
+  - **Replace** changes the match shown and moves on, and Enter keeps replacing. **Replace all** changes every match at once.
+  - **Match case** is optional, and Esc closes the bar.
+  - Replacing can be undone with Ctrl+Z.
+
 ## [1.6.0] - 2026-12-07
 
 ### Added
