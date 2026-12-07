@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.9.0] - 2026-12-07
 
 ### Added
 - **A settings window.** The cog (⚙) on the recorder bar now opens **Settings**, with every option in one place and a line on what each does:
