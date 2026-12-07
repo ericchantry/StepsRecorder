@@ -380,6 +380,7 @@
                                                             Click="ViewScreenshot_Click"
                                                             Style="{StaticResource IconButton}"
                                                             Background="{DynamicResource OverlayButtonBrush}"
+                                                            BorderBrush="{DynamicResource ControlStrokeSecondaryBrush}"
                                                             HorizontalAlignment="Right"
                                                             VerticalAlignment="Bottom"
                                                             Margin="0,0,10,10" />
