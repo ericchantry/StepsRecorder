@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.10.0] - 2026-12-07
 
 ### Added
 - **Start with Windows.** Turn on **Start OpenSteps when you sign in to Windows** in Settings, and the recorder bar is ready when you sign in, without taking the keyboard from whatever you open first.

@@ -27,6 +27,10 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.10
+
+- **Start with Windows.** Turn on **Start OpenSteps when you sign in to Windows** in Settings, and the recorder bar is ready when you sign in. It's a per-user setting, so no administrator rights are needed.
+
 ## What's new in 1.9
 
 - **A settings window.** The cog (⚙) on the recorder bar opens Settings, with the theme, text size, recording options, wait steps and update checks in one place, each with a line on what it does.
