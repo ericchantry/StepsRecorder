@@ -21,6 +21,9 @@ public sealed class BrowserAddressReader
         new PropertyCondition(AutomationElement.ClassNameProperty, "OmniboxViewViews"),
         new PropertyCondition(AutomationElement.AutomationIdProperty, "urlbar-input"));
 
+    /// <summary>The page itself, whose value is its full address, in Chromium browsers that share it.</summary>
+    private static readonly Condition Page = new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Document);
+
     private readonly object _sync = new();
     private readonly List<(int X, int Y, Task<string?> Read)> _presses = [];
 
@@ -83,20 +86,35 @@ public sealed class BrowserAddressReader
     {
         try
         {
-            if (window == IntPtr.Zero || !PageAddress.IsBrowser(ProcessNameOf(window)))
+            var processName = window == IntPtr.Zero ? null : ProcessNameOf(window);
+            if (!PageAddress.IsBrowser(processName))
             {
                 return null;
             }
 
-            var bar = AutomationElement.FromHandle(window).FindFirst(TreeScope.Descendants, AddressBar);
-            return bar?.TryGetCurrentPattern(ValuePattern.Pattern, out var pattern) == true
-                ? PageAddress.Clean(((ValuePattern)pattern).Current.Value)
-                : null;
+            var root = AutomationElement.FromHandle(window);
+            var shown = ValueOf(root.FindFirst(TreeScope.Descendants, AddressBar));
+            if (shown is not null && !shown.Contains("://", StringComparison.Ordinal)
+                && ValueOf(root.FindFirst(TreeScope.Descendants, Page)) is { } full
+                && PageAddress.IsSamePage(full, shown))
+            {
+                // The address bar hides "https://" or "http://"; the page itself, when the browser shares it, says which.
+                shown = full;
+            }
+
+            return PageAddress.Clean(shown, processName);
         }
         catch
         {
             return null;
         }
+    }
+
+    private static string? ValueOf(AutomationElement? element)
+    {
+        return element?.TryGetCurrentPattern(ValuePattern.Pattern, out var pattern) == true
+            ? ((ValuePattern)pattern).Current.Value
+            : null;
     }
 
     private static string? ProcessNameOf(IntPtr window)
