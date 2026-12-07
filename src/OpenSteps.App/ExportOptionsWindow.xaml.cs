@@ -5,8 +5,13 @@ namespace OpenSteps.App;
 
 public partial class ExportOptionsWindow : Window
 {
-    public ExportOptionsWindow(bool hasVideo = false, bool hasInputLog = false, bool hasEnvironment = false)
+    private readonly long _screenshotBytes;
+    private readonly long _videoBytes;
+
+    public ExportOptionsWindow(bool hasVideo = false, bool hasInputLog = false, bool hasEnvironment = false, long screenshotBytes = 0, long videoBytes = 0)
     {
+        _screenshotBytes = screenshotBytes;
+        _videoBytes = videoBytes;
         InitializeComponent();
         VideoCheckBox.IsEnabled = hasVideo;
         VideoCheckBox.IsChecked = hasVideo;
@@ -19,15 +24,46 @@ public partial class ExportOptionsWindow : Window
         InputLogCheckBox.IsChecked = hasInputLog;
         EnvironmentCheckBox.IsEnabled = hasEnvironment;
         EnvironmentCheckBox.IsChecked = hasEnvironment;
+
+        foreach (var box in new[] { VideoCheckBox, MarkdownCheckBox, HtmlCheckBox })
+        {
+            box.Checked += (_, _) => UpdateChoices();
+            box.Unchecked += (_, _) => UpdateChoices();
+        }
+
+        UpdateChoices();
     }
 
-    public GuideExportFormat SelectedFormats { get; private set; } = GuideExportFormat.Markdown | GuideExportFormat.Html;
+    /// <summary>Shows how big the single file will be with the current choices, and offers the zip only when there is a folder to zip.</summary>
+    private void UpdateChoices()
+    {
+        var size = SingleFileSize.Estimate(_screenshotBytes + (VideoCheckBox.IsChecked == true ? _videoBytes : 0));
+        var tooBigToEmail = size > SingleFileSize.EmailLimitBytes;
+        SingleFileSizeText.Text = tooBigToEmail
+            ? $"{SingleFileSize.Describe(size)}: too big for most email. Share it from OneDrive, SharePoint or Teams."
+            : $"{SingleFileSize.Describe(size)}.";
+        SingleFileSizeText.SetResourceReference(ForegroundProperty, tooBigToEmail ? "WarningBrush" : "TextSecondaryBrush");
+
+        var hasFolder = MarkdownCheckBox.IsChecked == true || HtmlCheckBox.IsChecked == true;
+        ZipCheckBox.IsEnabled = hasFolder;
+        if (!hasFolder)
+        {
+            ZipCheckBox.IsChecked = false;
+        }
+    }
+
+    public GuideExportFormat SelectedFormats { get; private set; } = GuideExportFormat.SingleHtml;
 
     public GuideExportOptions SelectedOptions { get; private set; } = GuideExportOptions.Default;
 
     private void Continue_Click(object sender, RoutedEventArgs e)
     {
         var formats = 0;
+        if (SingleFileCheckBox.IsChecked == true)
+        {
+            formats |= (int)GuideExportFormat.SingleHtml;
+        }
+
         if (MarkdownCheckBox.IsChecked == true)
         {
             formats |= (int)GuideExportFormat.Markdown;

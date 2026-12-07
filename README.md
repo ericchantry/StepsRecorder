@@ -5,7 +5,7 @@
 
 <p align="center"><strong>A local Windows recorder that turns what you do into step-by-step guides and exact repro steps — with screenshots, a full video and a keystroke timeline.</strong></p>
 
-OpenSteps is a modern replacement for Windows Steps Recorder. Press Record, do the task, press Stop, and you get an editable guide: one step per click or key press, each with a screenshot, plus a video of the whole session and a timestamped log of every click, key, shortcut and the text you typed. Export it as Markdown or HTML, or zip it up and attach it to a ticket.
+OpenSteps is a modern replacement for Windows Steps Recorder. Press Record, do the task, press Stop, and you get an editable guide: one step per click or key press, each with a screenshot, plus a video of the whole session and a timestamped log of every click, key, shortcut and the text you typed. Export it as one HTML file with the screenshots and video inside, or as Markdown or HTML in a folder you can zip up and attach to a ticket.
 
 Everything stays on your computer. No account, no cloud, no telemetry, and no administrator rights needed to install or run it.
 
@@ -147,11 +147,13 @@ OpenSteps is not code-signed yet. SmartScreen may warn on first launch, and secu
    - Edit the title and description beside the screenshot, or click **Suggested** to use OpenSteps' title.
 
    Edits are kept separately from the original capture, so steps can be re-edited at any time. Click **Video & timeline** to review the recording.
-5. **Export** as Markdown and/or HTML, optionally with the video, the input timeline, system details and a .zip.
+5. **Export** as a single HTML file, or as Markdown and/or HTML in a folder, optionally with the video, the input timeline, system details and a .zip.
 
 ## Export
 
-An export is a portable folder that does not link back to your local session:
+**Single HTML file** (the default) – one `.html` with the screenshots and the video inside it. Double-click it to open it in any browser; there is nothing else to keep beside it. Export options shows how big it will be, and warns when it is too big to email (over 20 MB); share bigger ones from OneDrive, SharePoint or Teams. The video is part of the page itself, with no script needed to show it, so the file takes a moment longer to open than a page without one: in testing, a 5-minute video made a 200 MB file that opened in about 3 seconds.
+
+The other formats make a portable folder that does not link back to your local session:
 
 ```text
 My Guide/

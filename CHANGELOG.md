@@ -2,6 +2,15 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Export a guide as one HTML file.** The screenshots and the video are inside the file, so it opens in any browser with a double-click and there is nothing else to keep beside it. The video player, the clickable keyboard and mouse timeline and the "Watch at" links work as before.
+  - It is the default in **Export options**. Markdown and HTML in a folder, and the .zip, are still there.
+  - Export options shows how big the file will be, and warns when it is too big for most email (over 20 MB), so it can be shared from OneDrive, SharePoint or Teams instead.
+  - The video is part of the page itself, with no script needed to show it.
+  - **Open folder** on the export window shows the file selected, and **Copy path** copies the file's path.
+
 ## [1.1.0] - 2026-12-07
 
 ### Changed

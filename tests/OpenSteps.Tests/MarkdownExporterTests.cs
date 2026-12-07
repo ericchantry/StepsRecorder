@@ -120,6 +120,81 @@ public sealed class MarkdownExporterTests
     }
 
     [Fact]
+    public async Task ExportAsync_SingleHtmlIsOneFileWithScreenshotsAndVideoInside()
+    {
+        var temp = Path.Combine(Path.GetTempPath(), "OpenSteps.Tests", Guid.NewGuid().ToString("N"));
+        var source = Path.Combine(temp, "source");
+        Directory.CreateDirectory(source);
+        var image = Path.Combine(source, "capture.png");
+        await File.WriteAllBytesAsync(image, [1, 2, 3, 4, 5]);
+        // Bigger than one 196,608-byte encoding chunk and not a multiple of 3, so the chunks must join correctly.
+        var videoBytes = Enumerable.Range(0, 200_003).Select(i => (byte)(i * 7)).ToArray();
+        var video = Path.Combine(source, "recording.mp4");
+        await File.WriteAllBytesAsync(video, videoBytes);
+
+        var session = new RecordingSession { Title = "Single Test" };
+        session.Segments.Add(new RecordingSegment { Number = 1, VideoPath = video });
+        session.Steps.Add(new RecordedStep { GeneratedTitle = "Click", ScreenshotPath = image, VideoSegment = 1, VideoOffsetSeconds = 1.5 });
+
+        var result = await new MarkdownExporter().ExportAsync(session, temp, GuideExportFormat.SingleHtml);
+
+        Assert.Equal(Path.Combine(temp, "Single Test.html"), result.SingleHtmlPath);
+        Assert.Equal(result.SingleHtmlPath, Assert.Single(result.OutputPaths));
+        Assert.Equal(temp, result.ExportFolder);
+        Assert.False(Directory.Exists(Path.Combine(temp, "Single Test")));
+        var html = await File.ReadAllTextAsync(result.SingleHtmlPath);
+        Assert.Contains("<img src=\"data:image/png;base64," + Convert.ToBase64String([1, 2, 3, 4, 5]) + "\"", html);
+        Assert.Contains("src=\"data:video/mp4;base64," + Convert.ToBase64String(videoBytes) + "\"", html);
+        Assert.DoesNotContain("images/step-001.png", html);
+        Assert.DoesNotContain("videos/recording-1.mp4", html);
+        Assert.Contains("Watch at", html);
+    }
+
+    [Fact]
+    public async Task ExportAsync_SingleHtmlGoesNextToTheFolderExportAndDoesNotChangeIt()
+    {
+        var temp = Path.Combine(Path.GetTempPath(), "OpenSteps.Tests", Guid.NewGuid().ToString("N"));
+        var source = Path.Combine(temp, "source");
+        Directory.CreateDirectory(source);
+        var image = Path.Combine(source, "capture.png");
+        await File.WriteAllBytesAsync(image, [7, 8, 9]);
+        await File.WriteAllTextAsync(Path.Combine(temp, "Both.html"), "an earlier export");
+
+        var session = new RecordingSession { Title = "Both" };
+        session.Steps.Add(new RecordedStep { GeneratedTitle = "Click", ScreenshotPath = image });
+
+        var result = await new MarkdownExporter().ExportAsync(
+            session,
+            temp,
+            GuideExportFormat.SingleHtml | GuideExportFormat.Html | GuideExportFormat.Markdown);
+
+        Assert.Equal(Path.Combine(temp, "Both (1).html"), result.SingleHtmlPath);
+        Assert.Equal(Path.Combine(temp, "Both"), result.ExportFolder);
+        Assert.Equal(3, result.OutputPaths.Count);
+        Assert.Contains("<img src=\"images/step-001.png\"", await File.ReadAllTextAsync(result.HtmlPath));
+        Assert.Contains("data:image/png;base64,", await File.ReadAllTextAsync(result.SingleHtmlPath));
+        Assert.Equal("an earlier export", await File.ReadAllTextAsync(Path.Combine(temp, "Both.html")));
+    }
+
+    [Fact]
+    public async Task MeasureMedia_CountsExistingScreenshotsAndVideos()
+    {
+        var temp = Path.Combine(Path.GetTempPath(), "OpenSteps.Tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(temp);
+        var image = Path.Combine(temp, "a.png");
+        var video = Path.Combine(temp, "v.mp4");
+        await File.WriteAllBytesAsync(image, new byte[10]);
+        await File.WriteAllBytesAsync(video, new byte[1000]);
+
+        var session = new RecordingSession();
+        session.Steps.Add(new RecordedStep { ScreenshotPath = image });
+        session.Steps.Add(new RecordedStep { ScreenshotPath = Path.Combine(temp, "missing.png") });
+        session.Segments.Add(new RecordingSegment { Number = 1, VideoPath = video });
+
+        Assert.Equal((10L, 1000L), MarkdownExporter.MeasureMedia(session));
+    }
+
+    [Fact]
     public async Task ExportAsync_CreatesUniqueFolderWhenTitleExists()
     {
         var temp = Path.Combine(Path.GetTempPath(), "OpenSteps.Tests", Guid.NewGuid().ToString("N"));
