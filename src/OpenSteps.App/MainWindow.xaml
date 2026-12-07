@@ -178,7 +178,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
 
                     <!--  Brand + drag handle  -->
-                    <Button Content="&#xE700;"
+                    <Button Content="&#xE76F;"
                             ToolTip="Drag to move"
                             PreviewMouseLeftButtonDown="MoveControl_MouseLeftButtonDown"
                             Style="{StaticResource PillIconButton}"
@@ -257,7 +257,7 @@
                             Content="&#xE7C8;"
                             ToolTip="Start recording"
                             Click="StartRecording_Click"
-                            Style="{StaticResource PrimaryPillIconButton}" />
+                            Style="{StaticResource DangerPillIconButton}" />
                     <Button x:Name="PauseRecordingButton"
                             Content="&#xE769;"
                             ToolTip="Pause recording"
@@ -284,11 +284,21 @@
                             Margin="2,0,0,0" />
 
                     <!--  Status  -->
+                    <!--  Shown only while there is something to say, so the idle bar has no empty gap.  -->
                     <StackPanel x:Name="StatusPanel"
                                 Orientation="Horizontal"
                                 VerticalAlignment="Center"
                                 MinWidth="150"
                                 Margin="14,0,4,0">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=RecordingStatusText}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
                         <Ellipse x:Name="RecordingDot"
                                  Width="9" Height="9"
                                  Fill="{DynamicResource RecordingBrush}"
@@ -314,7 +324,7 @@
                                    VerticalAlignment="Center" />
                     </StackPanel>
 
-                    <Rectangle Style="{StaticResource Divider}" Margin="4,0,8,0" />
+                    <Rectangle Style="{StaticResource Divider}" Margin="10,0,8,0" />
 
                     <Button Content="{Binding UpdateGlyph}"
                             ToolTip="{Binding UpdateToolTip}"
@@ -367,7 +377,9 @@
                VerticalOffset="-4"
                StaysOpen="False"
                AllowsTransparency="True"
-               PopupAnimation="Fade">
+               PopupAnimation="Fade"
+               Opened="SettingsPopup_Opened"
+               PreviewKeyDown="SettingsPopup_PreviewKeyDown">
             <Border Background="{DynamicResource FlyoutBackgroundBrush}"
                     BorderBrush="{DynamicResource FlyoutBorderBrush}"
                     BorderThickness="1"

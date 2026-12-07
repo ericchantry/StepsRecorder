@@ -2,6 +2,29 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Changed
+- **OpenSteps has its own accent colour.** Buttons, ticks, focus and the chosen item use the blue of the OpenSteps icon in the light and dark themes, the same on every PC, instead of the Windows accent colour. Exported HTML guides use it for the steps in the input timeline.
+- **Guide editor**
+  - The guide title, step titles and descriptions read as text until you point at or click them. An empty description says *Add a description*.
+  - A step's buttons appear when you point at the step or reach it with the keyboard.
+  - The step number appears once, beside the step.
+- **Recorder bar:** the Record button is red, the handle for moving the bar looks like a gripper instead of a menu button, and the empty space after **Saved guides** is gone.
+- **Saved guides:** cards keep the same size however many guides there are. Rename, tags and delete appear when you point at a card or choose it with the keyboard.
+- Section labels are in sentence case instead of capitals.
+- In **Recording review**, the times in the input timeline no longer crowd the text at larger text sizes.
+- In the step editor, tools that are not chosen look like the other buttons.
+
+### Fixed
+- Text in text boxes started twice as far in as intended, so typed search text in **Saved guides** didn't line up with the *Search by title or tag* hint. Single-line fields are now the usual Windows 11 height.
+- Tall text boxes, such as the step editor's description, drew the darker bottom-line colour down most of each side.
+- The text size panel on the recorder bar can be used from the keyboard: opening it moves to the current size, and Esc closes it.
+- The buttons on guide and step thumbnails (rename, tags, delete, view screenshot) disappeared against white screenshots in the light theme.
+- **Recording review** left an empty line under each step in the input timeline.
+- The **Edited** badge on a step was hard to read in the dark theme.
+- Saved guides cards showed a double space in "10 steps".
+
 ## [1.0.0] - 2026-12-04
 
 ### Changed

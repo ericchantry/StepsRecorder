@@ -27,14 +27,12 @@
                               DisplayMemberPath="Label"
                               SelectionChanged="SegmentPicker_SelectionChanged"
                               ToolTip="Each time you start recording, OpenSteps saves a separate video." />
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="RECORDING" Style="{StaticResource CaptionText}" />
-                        <TextBlock x:Name="SessionTitleText"
-                                   FontSize="{DynamicResource Text.16}"
-                                   FontWeight="SemiBold"
-                                   TextTrimming="CharacterEllipsis"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
-                    </StackPanel>
+                    <TextBlock x:Name="SessionTitleText"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0"
+                               Style="{StaticResource HeadingText}"
+                               FontSize="{DynamicResource Text.16}"
+                               TextTrimming="CharacterEllipsis" />
                 </DockPanel>
 
                 <Border Grid.Row="1" Background="Black" CornerRadius="8" ClipToBounds="True">
@@ -89,7 +87,7 @@
                             ValueChanged="PositionSlider_ValueChanged" />
                     <TextBlock x:Name="TimeText"
                                Grid.Column="3"
-                               FontFamily="Consolas"
+                               FontFamily="Cascadia Mono, Consolas"
                                VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondaryBrush}"
                                Margin="0,0,12,0" />
@@ -120,9 +118,8 @@
 
                 <TextBlock Grid.Row="0"
                            Text="Input timeline"
-                           FontSize="{DynamicResource Text.16}"
-                           FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                           Style="{StaticResource HeadingText}"
+                           FontSize="{DynamicResource Text.16}" />
 
                 <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,10">
                     <RadioButton Content="All" IsChecked="True" GroupName="Filter" Tag="All" Checked="Filter_Checked" Margin="0,0,14,0" />
@@ -133,6 +130,7 @@
 
                 <ListBox x:Name="TimelineList"
                          Grid.Row="2"
+                         Grid.IsSharedSizeScope="True"
                          BorderThickness="0"
                          Background="Transparent"
                          HorizontalContentAlignment="Stretch"
@@ -142,16 +140,17 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Grid Margin="0,4">
+                                <!--  The time column fits the widest time at any text size.  -->
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="62" />
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Time" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0"
                                            Text="{Binding TimeLabel}"
-                                           FontFamily="Consolas"
+                                           FontFamily="Cascadia Mono, Consolas"
                                            FontSize="{DynamicResource Text.12}"
                                            Foreground="{DynamicResource TextMutedBrush}"
-                                           Margin="0,1,0,0" />
+                                           Margin="0,2,12,0" />
                                 <StackPanel Grid.Column="1">
                                     <TextBlock x:Name="LabelText"
                                                Text="{Binding Label}"
@@ -161,11 +160,25 @@
                                     <TextBlock Text="{Binding Detail}"
                                                TextWrapping="Wrap"
                                                FontSize="{DynamicResource Text.11.5}"
-                                               Foreground="{DynamicResource TextMutedBrush}" />
+                                               Foreground="{DynamicResource TextMutedBrush}">
+                                        <!--  Steps have no detail line; an empty one left a gap under each step.  -->
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Detail}" Value="">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Detail}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                     <TextBlock Text="{Binding RawKeys, StringFormat=Keys: {0}}"
                                                TextWrapping="Wrap"
                                                FontSize="{DynamicResource Text.11.5}"
-                                               FontFamily="Consolas"
+                                               FontFamily="Cascadia Mono, Consolas"
                                                Foreground="{DynamicResource TextMutedBrush}">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">

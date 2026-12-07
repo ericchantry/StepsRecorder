@@ -197,7 +197,7 @@ public sealed class MarkdownExporter
         html.AppendLine(".timeline{max-height:520px;overflow:auto;border:1px solid #e6eef2;border-radius:10px}");
         html.AppendLine(".timeline tr[data-t]{cursor:pointer} .timeline tr[data-t]:hover{background:#f3f8fa}");
         html.AppendLine(".timeline tr.current{background:#fff4d6} .timeline .time{font-family:Consolas,monospace;color:#8a93a1;white-space:nowrap}");
-        html.AppendLine(".timeline .detail{display:block;color:#8a93a1;font-size:12px} .timeline tr.step td{font-weight:600;color:#3651c9}");
+        html.AppendLine(".timeline .detail{display:block;color:#8a93a1;font-size:12px} .timeline tr.step td{font-weight:600;color:#1458e6}");
         html.AppendLine(".note{color:#5a6573;font-size:13px}");
         html.AppendLine("</style>");
         html.AppendLine("</head>");
