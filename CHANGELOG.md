@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.8.0] - 2026-12-07
 
 ### Added
 - **Crop to click.** One click crops a step's screenshot to the window that was clicked. In a window bigger than about 1280 by 800 (more at higher display scaling), it crops to that much of the window around the click. A screenshot of two or three monitors becomes the part that matters.
