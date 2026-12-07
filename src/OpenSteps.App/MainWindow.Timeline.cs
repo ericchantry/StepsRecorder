@@ -456,8 +456,10 @@ public partial class MainWindow
 
         if (_isRecording && !_isPaused && button != "Middle")
         {
-            // Copied now, before the app reacts to the click, in case the step has to be named from the screen.
+            // Copied now, before the app reacts to the click, in case the step has to be named from the screen,
+            // and the page address read before a link takes the browser somewhere else.
             _screenTextReader.Remember(x, y);
+            _addressReader.Remember(x, y);
         }
     }
 

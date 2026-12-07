@@ -42,6 +42,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private readonly ScreenshotRedactionService _redactionService = new();
     private readonly StepTitleGenerator _titleGenerator = new();
     private readonly ScreenTextReader _screenTextReader = new();
+    private readonly BrowserAddressReader _addressReader = new();
     private readonly MarkdownExporter _markdownExporter = new();
     private readonly SessionStore _sessionStore = new();
     private readonly SettingsService _settingsService = new();
@@ -427,6 +428,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             // After the screenshot, so reading the screen never delays it.
             await ReadScreenTextAsync(step, x, y);
+            _ = ApplyPageAddressAsync(step, _addressReader.AddressAtClickAsync(x, y, step.ActiveWindowHandle));
             var title = _titleGenerator.GenerateWithReason(step);
             step.GeneratedTitle = title.Title;
             step.GeneratedTitleReason = title.Reason;
@@ -649,6 +651,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             step.ProcessName = activeWindow.ProcessName ?? step.ProcessName;
             step.ExecutablePath = activeWindow.ExecutablePath ?? step.ExecutablePath;
             step.WindowBounds = activeWindow.Bounds ?? step.WindowBounds;
+            _ = ApplyPageAddressAsync(step, _addressReader.AddressAsync(activeWindow.Handle));
         }
         catch (Exception ex)
         {
@@ -1162,6 +1165,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
 
     /// <summary>When the app does not say what was clicked, read the label under the pointer off the screen.</summary>
+    /// <summary>Fills in the address of the web page the step happened on once it has been read, without holding up the step.</summary>
+    private static async Task ApplyPageAddressAsync(RecordedStep step, Task<string?> reading)
+    {
+        if (await reading is { } address)
+        {
+            step.PageAddress = address;
+        }
+    }
+
     private async Task ReadScreenTextAsync(RecordedStep step, int x, int y)
     {
         if (step.UsefulElementFound || step.IsSensitiveInput)

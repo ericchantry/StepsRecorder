@@ -223,6 +223,9 @@ public sealed class RecordedStep
     /// <summary>Text typed during a text-entry step. Null when typed-text capture was off or the field was sensitive.</summary>
     public string? TypedText { get; set; }
 
+    /// <summary>The web page the step happened on, when it happened in a browser. Secrets are taken out.</summary>
+    public string? PageAddress { get; set; }
+
     /// <summary>Which way a scroll step went: "down", "up", "left" or "right".</summary>
     public string? ScrollDirection { get; set; }
 
@@ -283,6 +286,7 @@ public sealed class RecordedStep
                 $"Sensitive input: {(IsSensitiveInput ? "yes" : "no")}",
                 $"Typed characters stored: {(TypedCharactersStored ? "yes" : "no")}",
                 $"Video position: {(HasVideoOffset ? $"segment {VideoSegment}, {VideoOffsetLabel}" : "(none)")}",
+                $"Page address: {PageAddress ?? "(none)"}",
                 $"Virtual screen: {FormatBounds(VirtualScreenBounds)}",
                 $"Screenshot size: {FormatSize(ScreenshotWidth, ScreenshotHeight)}",
                 $"Active window bounds: {FormatBounds(WindowBounds)}",

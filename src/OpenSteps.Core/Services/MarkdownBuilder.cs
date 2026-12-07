@@ -44,6 +44,12 @@ public sealed class MarkdownBuilder
             markdown.AppendLine($"## Step {number}: {title}");
             markdown.AppendLine();
 
+            if (step.PageAddress is { } address)
+            {
+                markdown.AppendLine($"Page: <{address}>");
+                markdown.AppendLine();
+            }
+
             var screenshotPath = GetExportScreenshotPath(step);
             if (!string.IsNullOrWhiteSpace(screenshotPath) && File.Exists(screenshotPath))
             {

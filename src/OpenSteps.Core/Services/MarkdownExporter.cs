@@ -264,6 +264,7 @@ public sealed class MarkdownExporter
         html.WriteLine(".timeline tr.current{background:#fff4d6} .timeline .time{font-family:Consolas,monospace;color:#8a93a1;white-space:nowrap}");
         html.WriteLine(".timeline .detail{display:block;color:#8a93a1;font-size:12px} .timeline tr.step td{font-weight:600;color:#1458e6}");
         html.WriteLine(".note{color:#5a6573;font-size:13px}");
+        html.WriteLine(".page{color:#5a6573;font-size:13px;overflow-wrap:anywhere} .page a{color:#1458e6}");
         html.WriteLine("</style>");
         html.WriteLine("</head>");
         html.WriteLine("<body><main>");
@@ -289,6 +290,10 @@ public sealed class MarkdownExporter
             var number = i + 1;
             var title = string.IsNullOrWhiteSpace(step.DisplayTitle) ? $"Step {number}" : step.DisplayTitle;
             html.WriteLine($"<h2>Step {number}: {Encode(title)}</h2>");
+            if (step.PageAddress is { } address)
+            {
+                html.WriteLine($"<p class=\"page\">Page: <a href=\"{Encode(address)}\" target=\"_blank\" rel=\"noopener noreferrer\">{Encode(address)}</a></p>");
+            }
             if (step is { VideoSegment: { } segment, VideoOffsetSeconds: { } offset } && videos.ContainsKey(segment))
             {
                 html.WriteLine($"<p><a class=\"seek\" href=\"#video-{segment}\" {SeekAttributes(segment, offset)}>&#9654; Watch at {TimeFormat.Format(offset)}</a></p>");
