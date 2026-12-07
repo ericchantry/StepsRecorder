@@ -163,12 +163,12 @@
                          PreviewKeyDown="FindBox_PreviewKeyDown" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
                     <Button Content="&#xE70E;"
-                            ToolTip="Previous match (Shift+Enter)"
+                            ToolTip="Previous match (Shift+Enter or Shift+F3)"
                             AutomationProperties.Name="Previous match"
                             Click="FindPrevious_Click"
                             Style="{StaticResource IconButton}" />
                     <Button Content="&#xE70D;"
-                            ToolTip="Next match (Enter)"
+                            ToolTip="Next match (Enter or F3)"
                             AutomationProperties.Name="Next match"
                             Click="FindNext_Click"
                             Style="{StaticResource IconButton}"
@@ -508,7 +508,6 @@
                                                          LostFocus="TextEdit_LostFocus"
                                                          Style="{StaticResource QuietTextBox}"
                                                          Tag="Add a step title"
-                                                         IsInactiveSelectionHighlightEnabled="True"
                                                          AutomationProperties.Name="Step title"
                                                          TextWrapping="Wrap"
                                                          FontSize="{DynamicResource Text.16}"
@@ -521,7 +520,6 @@
                                                          LostFocus="TextEdit_LostFocus"
                                                          Style="{StaticResource QuietTextBox}"
                                                          Tag="Add a description"
-                                                         IsInactiveSelectionHighlightEnabled="True"
                                                          AutomationProperties.Name="Step description"
                                                          Margin="0,2,0,0"
                                                          MinHeight="64"

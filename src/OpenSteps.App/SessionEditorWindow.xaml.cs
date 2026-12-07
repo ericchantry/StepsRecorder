@@ -209,6 +209,16 @@ public partial class SessionEditorWindow : Window
             return;
         }
 
+        // F3 / Shift+F3 go through the matches; so does Enter while a match is selected in its step.
+        if (FindBar.Visibility == Visibility.Visible
+            && (e.Key == System.Windows.Input.Key.F3
+                || (e.Key == System.Windows.Input.Key.Enter && _shownMatchBox is { IsKeyboardFocused: true } && _shownMatchBox.SelectionLength > 0)))
+        {
+            e.Handled = true;
+            GoToMatch(modifiers == System.Windows.Input.ModifierKeys.Shift ? -1 : 1);
+            return;
+        }
+
         var undo = e.Key == System.Windows.Input.Key.Z && modifiers == System.Windows.Input.ModifierKeys.Control;
         var redo = (e.Key == System.Windows.Input.Key.Y && modifiers == System.Windows.Input.ModifierKeys.Control)
             || (e.Key == System.Windows.Input.Key.Z && modifiers == (System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift));
@@ -399,7 +409,7 @@ public partial class SessionEditorWindow : Window
         UpdateFindCount();
     }
 
-    /// <summary>Scrolls to the match and selects it in its box, leaving the keyboard in the find bar.</summary>
+    /// <summary>Scrolls to the match and selects it in its box, ready to read or to type over.</summary>
     private void ShowMatch(StepMatch match)
     {
         _shownMatchBox?.Select(0, 0);
@@ -413,6 +423,9 @@ public partial class SessionEditorWindow : Window
         var name = match.Field == StepTextField.Title ? "Step title" : "Step description";
         if (FindNamedTextBox(container, name) is { } box)
         {
+            // EXPERIMENT: show the selection without moving focus.
+            box.IsInactiveSelectionHighlightEnabled = true;
+            box.Resources[SystemColors.InactiveSelectionHighlightBrushKey] = TryFindResource("AccentBrush");
             box.Select(match.Start, match.Length);
             box.BringIntoView();
             _shownMatchBox = box;
