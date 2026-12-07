@@ -64,6 +64,13 @@
                          TextChanged="SessionTitleBox_TextChanged" />
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="&#xE721;"
+                            ToolTip="Find and replace in step titles and descriptions (Ctrl+F)"
+                            AutomationProperties.Name="Find and replace"
+                            Click="OpenFind_Click"
+                            Style="{StaticResource IconButton}"
+                            Width="36" Height="36"
+                            Margin="0,0,6,0" />
                     <Button Content="&#xE7A7;"
                             ToolTip="{Binding UndoToolTip}"
                             ToolTipService.ShowOnDisabled="True"
@@ -125,6 +132,83 @@
                             <TextBlock Text="Export guide" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--  ─────────── Find and replace bar (Ctrl+F / Ctrl+H) ────────── -->
+        <Border x:Name="FindBar"
+                DockPanel.Dock="Top"
+                Background="{DynamicResource PanelBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderSoftBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="24,10"
+                Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBox x:Name="FindBox"
+                         Width="300"
+                         Tag="Find in step titles and descriptions"
+                         AutomationProperties.Name="Find"
+                         TextChanged="FindBox_TextChanged"
+                         PreviewKeyDown="FindBox_PreviewKeyDown" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Button Content="&#xE70E;"
+                            ToolTip="Previous match (Shift+Enter)"
+                            AutomationProperties.Name="Previous match"
+                            Click="FindPrevious_Click"
+                            Style="{StaticResource IconButton}" />
+                    <Button Content="&#xE70D;"
+                            ToolTip="Next match (Enter)"
+                            AutomationProperties.Name="Next match"
+                            Click="FindNext_Click"
+                            Style="{StaticResource IconButton}"
+                            Margin="4,0,0,0" />
+                    <TextBlock x:Name="FindCount"
+                               Style="{StaticResource SubtleText}"
+                               VerticalAlignment="Center"
+                               Margin="12,0,0,0" />
+                    <CheckBox x:Name="MatchCaseBox"
+                              Content="Match case"
+                              VerticalAlignment="Center"
+                              Margin="18,0,0,0"
+                              Checked="MatchCase_Changed"
+                              Unchecked="MatchCase_Changed" />
+                </StackPanel>
+                <Button Grid.Column="2"
+                        Content="&#xE711;"
+                        ToolTip="Close (Esc)"
+                        AutomationProperties.Name="Close find"
+                        Click="CloseFind_Click"
+                        Style="{StaticResource IconButton}"
+                        VerticalAlignment="Top" />
+
+                <TextBox x:Name="ReplaceBox"
+                         Grid.Row="1"
+                         Width="300"
+                         Margin="0,8,0,0"
+                         Tag="Replace with"
+                         AutomationProperties.Name="Replace with"
+                         PreviewKeyDown="ReplaceBox_PreviewKeyDown" />
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,8,0,0">
+                    <Button Content="Replace"
+                            ToolTip="Replace this match and go to the next (Enter in the Replace box)"
+                            Click="ReplaceOne_Click"
+                            Padding="12,5" />
+                    <Button Content="Replace all"
+                            ToolTip="Replace every match in every step. You can undo it with Ctrl+Z."
+                            Click="ReplaceAll_Click"
+                            Padding="12,5"
+                            Margin="8,0,0,0" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -424,6 +508,7 @@
                                                          LostFocus="TextEdit_LostFocus"
                                                          Style="{StaticResource QuietTextBox}"
                                                          Tag="Add a step title"
+                                                         IsInactiveSelectionHighlightEnabled="True"
                                                          AutomationProperties.Name="Step title"
                                                          TextWrapping="Wrap"
                                                          FontSize="{DynamicResource Text.16}"
@@ -436,6 +521,7 @@
                                                          LostFocus="TextEdit_LostFocus"
                                                          Style="{StaticResource QuietTextBox}"
                                                          Tag="Add a description"
+                                                         IsInactiveSelectionHighlightEnabled="True"
                                                          AutomationProperties.Name="Step description"
                                                          Margin="0,2,0,0"
                                                          MinHeight="64"
@@ -502,6 +588,10 @@
                                     <Setter TargetName="StepActions" Property="Opacity" Value="1" />
                                     <Setter TargetName="RemovePageAddressButton" Property="Opacity" Value="1" />
                                 </Trigger>
+                                <!--  Steps holding what is being searched for are outlined.  -->
+                                <DataTrigger Binding="{Binding IsSearchMatch}" Value="True">
+                                    <Setter TargetName="StepCard" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                </DataTrigger>
                             </DataTemplate.Triggers>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

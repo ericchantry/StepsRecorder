@@ -47,6 +47,10 @@ public sealed class RecordedStep
     [JsonIgnore]
     public bool IsSelected { get; set; }
 
+    /// <summary>The step's title or description holds what is being searched for in the editor. Not saved.</summary>
+    [JsonIgnore]
+    public bool IsSearchMatch { get; set; }
+
     public bool HasRedactions => Redactions.Count > 0;
 
     /// <summary>True when the screenshot is shown with any edits (blur, annotations or crop).</summary>
