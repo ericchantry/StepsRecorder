@@ -2,6 +2,12 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Scroll steps.** Scrolling with the mouse wheel or touchpad becomes a step, such as *Scroll down in Excel*, with a screenshot of where the page stopped. Scrolling in one window without doing anything else in between makes one step.
+- **Wait steps.** When nothing happens for 10 seconds or more while recording, such as while something installs or loads, a *Wait about 20 seconds* step goes before the next step. Paused time doesn't count. Choose 5, 10 or 30 seconds, or turn wait steps off, under **Wait steps** in settings (⚙).
+
 ## [1.3.0] - 2026-12-07
 
 ### Added

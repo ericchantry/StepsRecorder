@@ -432,7 +432,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             step.GeneratedTitleReason = title.Reason;
             step.UserTitle = step.GeneratedTitle;
 
-            Steps.Add(step);
+            AddRecordedStep(step);
             RenumberSteps();
             RefreshRecordingStatus();
             UpdateSessionSummary();
@@ -483,7 +483,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         var actionType = input.Kind == KeyboardInputKind.Shortcut ? StepActionType.Shortcut : StepActionType.SpecialKey;
         var step = CreateKeyboardActionStep(actionType, input.KeyName, input.ShortcutName);
         StampStep(step, videoOffset);
-        Steps.Add(step);
+        AddRecordedStep(step);
         RenumberSteps();
         RefreshRecordingStatus();
         UpdateSessionSummary();
@@ -563,14 +563,14 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private RecordedStep CreateOrUpdateTextEntryStep()
     {
         var previous = Steps.LastOrDefault();
-        if (previous is not null && previous.ActionType == StepActionType.TextEntry)
+        if (previous is not null && previous.ActionType == StepActionType.TextEntry && _pendingWait is null)
         {
             ApplyFocusedInputTarget(previous);
             return previous;
         }
 
         var step = CreateKeyboardActionStep(StepActionType.TextEntry, null, null);
-        Steps.Add(step);
+        AddRecordedStep(step);
         RenumberSteps();
         RefreshRecordingStatus();
         return step;
@@ -1432,6 +1432,13 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             Steps.Remove(lastStep);
             _session.Steps.Remove(lastStep);
+            if (Steps.LastOrDefault() is { ActionType: StepActionType.Wait } wait)
+            {
+                // A wait only makes sense before a step.
+                Steps.Remove(wait);
+                _session.Steps.Remove(wait);
+            }
+
             RenumberSteps();
         }
         finally

@@ -185,6 +185,7 @@ public partial class MainWindow
         };
         _session.Segments.Add(segment);
         _currentSegment = segment;
+        ResetScrollAndWait();
         _clock = new RecordingClock();
 
         var captureTarget = CreateVideoCaptureTarget();
@@ -251,6 +252,7 @@ public partial class MainWindow
 
         _clock.Stop();
         _screenshotService.SecureFields?.Stop();
+        ResetScrollAndWait();
         segment.DurationSeconds = Math.Round(_clock.Elapsed.TotalSeconds, 2);
         if (_videoRecorder is { } recorder)
         {
@@ -319,6 +321,7 @@ public partial class MainWindow
 
         _clock.Stop();
         _screenshotService.SecureFields?.Stop();
+        ResetScrollAndWait();
         if (_videoRecorder is { } recorder)
         {
             _videoRecorder = null;
@@ -422,6 +425,7 @@ public partial class MainWindow
         inputEvent.WindowTitle = title;
         inputEvent.ProcessName = process;
         _session.InputEvents.Add(inputEvent);
+        NoteActivity(inputEvent.OffsetSeconds, inputEvent.Timestamp);
     }
 
     private void AddKeyboardEvent(InputEventKind kind, string? key, string? text, bool masked, double? offset)
@@ -483,6 +487,13 @@ public partial class MainWindow
                 new InputEvent { Kind = e.Kind, X = e.X, Y = e.Y, Delta = e.Delta, EndX = e.EndX, EndY = e.EndY },
                 offset,
                 window);
+            if (e.Kind is InputEventKind.Scroll or InputEventKind.HorizontalScroll
+                && IsTimelineActive
+                && offset is { } value
+                && target.Classification != ClickClassification.TaskbarOrShell)
+            {
+                AddScrollNotch(e, value, window);
+            }
         });
     }
 

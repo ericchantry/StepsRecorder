@@ -420,6 +420,29 @@
                                Foreground="{DynamicResource TextMutedBrush}"
                                FontSize="{DynamicResource Text.12}"
                                Margin="0,12,0,0" />
+
+                    <TextBlock Text="Wait steps"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,18,0,0" />
+                    <ItemsControl x:Name="WaitStepList" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton GroupName="WaitStep"
+                                             Content="{Binding Label}"
+                                             IsChecked="{Binding IsCurrent, Mode=OneTime}"
+                                             Checked="WaitStepChoice_Checked"
+                                             Margin="0,6,0,0" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="When nothing happens for this long while recording, such as while something installs or loads, the guide gets a step that says to wait."
+                               TextWrapping="Wrap"
+                               MaxWidth="240"
+                               HorizontalAlignment="Left"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               FontSize="{DynamicResource Text.12}"
+                               Margin="0,12,0,0" />
                 </StackPanel>
             </Border>
         </Popup>

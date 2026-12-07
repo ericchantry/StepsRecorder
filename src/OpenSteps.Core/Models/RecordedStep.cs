@@ -223,6 +223,15 @@ public sealed class RecordedStep
     /// <summary>Text typed during a text-entry step. Null when typed-text capture was off or the field was sensitive.</summary>
     public string? TypedText { get; set; }
 
+    /// <summary>Which way a scroll step went: "down", "up", "left" or "right".</summary>
+    public string? ScrollDirection { get; set; }
+
+    /// <summary>How many wheel notches a scroll step moved, in its direction.</summary>
+    public int? ScrollNotches { get; set; }
+
+    /// <summary>How long nothing happened, for a wait step.</summary>
+    public double? WaitSeconds { get; set; }
+
     /// <summary>Recording segment this step belongs to, for jumping to the video. Null for manual steps.</summary>
     public int? VideoSegment { get; set; }
 
