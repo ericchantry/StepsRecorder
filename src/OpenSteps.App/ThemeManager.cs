@@ -78,7 +78,6 @@ public static class ThemeManager
 
         // Windows 11 controls are a shade darker along the bottom edge; text fields have a stronger line there.
         resources["ControlElevationBorderBrush"] = BottomEdgeBrush(palette["ControlStrokeBrush"], palette["ControlStrokeSecondaryBrush"], 3, 0.33);
-        resources["TextControlElevationBorderBrush"] = BottomEdgeBrush(palette["ControlStrokeBrush"], palette["BorderEmphasisBrush"], 2, 1.0);
 
         foreach (Window window in System.Windows.Application.Current.Windows)
         {

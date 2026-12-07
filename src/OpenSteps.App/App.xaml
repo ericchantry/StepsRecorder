@@ -31,7 +31,6 @@
         <SolidColorBrush x:Key="ControlStrokeBrush"          Color="#E5E5E5" />
         <SolidColorBrush x:Key="ControlStrokeSecondaryBrush" Color="#CCCCCC" />
         <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#E5E5E5" />
-        <SolidColorBrush x:Key="TextControlElevationBorderBrush" Color="#E5E5E5" />
         <SolidColorBrush x:Key="InputActiveBrush"            Color="#FFFFFF" />
         <SolidColorBrush x:Key="FlyoutBackgroundBrush"       Color="#F9F9F9" />
         <SolidColorBrush x:Key="FlyoutBorderBrush"           Color="#DDDDDD" />
@@ -374,14 +373,15 @@
         <!--  ─────────── TextBox ───────────────────────────────────────── -->
 
         <!--  A text field: a darker line along the bottom, which becomes a thicker accent line while typing.
-              A string in Tag is shown as a placeholder while the field is empty.  -->
+              A string in Tag is shown as a placeholder while the field is empty. The bottom line is its own
+              border (BottomEdge) rather than a gradient border brush, which WPF drew partway up tall fields.  -->
         <Style TargetType="TextBox">
             <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource AccessibleNameConverter}}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
             <Setter Property="CaretBrush" Value="{DynamicResource TextPrimaryBrush}" />
             <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}" />
             <Setter Property="Background" Value="{DynamicResource ControlFillBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="10,6" />
             <Setter Property="MinHeight" Value="32" />
@@ -414,6 +414,11 @@
                                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                                 </Grid>
                             </Border>
+                            <Border x:Name="BottomEdge"
+                                    BorderBrush="{DynamicResource BorderEmphasisBrush}"
+                                    BorderThickness="0,0,0,1"
+                                    CornerRadius="4"
+                                    IsHitTestVisible="False" />
                             <Border x:Name="FocusLine"
                                     Height="2"
                                     VerticalAlignment="Bottom"
@@ -424,6 +429,13 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="Text" Value="">
                                 <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <!--  No bottom line on borderless fields, such as the quiet style at rest.  -->
+                            <Trigger Property="BorderBrush" Value="{x:Null}">
+                                <Setter TargetName="BottomEdge" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                            <Trigger Property="BorderThickness" Value="0">
+                                <Setter TargetName="BottomEdge" Property="Visibility" Value="Collapsed" />
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource ControlFillHoverBrush}" />
@@ -446,7 +458,7 @@
               normal field look on hover and while typing. For text that is mostly read, such as step titles.  -->
         <Style x:Key="QuietTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{x:Null}" />
             <Setter Property="Padding" Value="8,5" />
         </Style>
 
