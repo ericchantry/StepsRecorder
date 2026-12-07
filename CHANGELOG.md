@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.4.0] - 2026-12-07
 
 ### Added
 - **Scroll steps.** Scrolling with the mouse wheel or touchpad becomes a step, such as *Scroll down in Excel*, with a screenshot of where the page stopped. Scrolling in one window without doing anything else in between makes one step.

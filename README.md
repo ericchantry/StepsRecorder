@@ -27,6 +27,10 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.4
+
+- **Scroll and wait steps.** Scrolling becomes a *Scroll down in …* step with a screenshot of where the page stopped. When nothing happens for 10 seconds or more, a *Wait about 20 seconds* step goes before the next step. Change the length or turn it off under **Wait steps** in settings (⚙).
+
 ## What's new in 1.3
 
 - **Voice notes.** Turn on **Voice notes** and talk while you record: what you say becomes the description of the step you were about to take. Windows turns it into text on your PC, and no audio is kept.
