@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.5.0] - 2026-12-07
 
 ### Added
 - **Page address on web steps.** Steps in Edge, Chrome, Firefox and other Chromium browsers note the address of the page they happened on. For a click it's read as the button goes down, so a link that opens another page still gets the page it was clicked on.
