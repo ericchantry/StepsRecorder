@@ -1,4 +1,3 @@
-using System.Windows;
 using System.Windows.Threading;
 using OpenSteps.Capture;
 using OpenSteps.Core.Models;
@@ -161,18 +160,18 @@ public partial class MainWindow
         UpdateSessionSummary();
     }
 
-    private void WaitStepChoice_Checked(object sender, RoutedEventArgs e)
+    internal void SetWaitStepSeconds(int seconds)
     {
-        if (sender is not FrameworkElement { DataContext: WaitStepChoice choice } || choice.Seconds == _settings.WaitStepSeconds)
+        if (seconds == _settings.WaitStepSeconds)
         {
             return;
         }
 
-        _settings.WaitStepSeconds = choice.Seconds;
+        _settings.WaitStepSeconds = seconds;
         _ = SaveSettingsAsync();
     }
 
-    private IReadOnlyList<WaitStepChoice> GetWaitStepChoices()
+    internal IReadOnlyList<WaitStepChoice> GetWaitStepChoices()
     {
         return WaitSteps.Choices
             .Select(seconds => new WaitStepChoice(seconds == 0 ? "Off" : $"After {seconds} seconds", seconds, seconds == _settings.WaitStepSeconds))
