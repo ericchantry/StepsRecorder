@@ -27,6 +27,10 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.7
+
+- **Find and replace across steps.** Ctrl+F finds text in every step's title and description, outlines the steps that have it and selects each match in turn. Replace one at a time or all at once, and undo it with Ctrl+Z.
+
 ## What's new in 1.6
 
 - **Undo in the guide editor.** Ctrl+Z and Ctrl+Y, or the arrows at the top of the editor, undo and redo deleting, merging, moving, duplicating and adding steps, and changes to titles and descriptions.

@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.7.0] - 2026-12-07
 
 ### Added
 - **Find and replace across steps.** Press Ctrl+F (or Ctrl+H, or the magnifier at the top of the guide editor) to search every step's title and description.
