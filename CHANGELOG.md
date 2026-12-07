@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.6.0] - 2026-12-07
 
 ### Added
 - **Undo in the guide editor.** Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z), or the new undo and redo buttons at the top, take back and redo:
