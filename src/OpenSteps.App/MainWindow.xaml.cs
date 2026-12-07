@@ -724,6 +724,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         HideRecordingTray();
         await EndTimelineSegmentAsync();
         await RemoveTrailingStopNoiseStepAsync();
+        ApplySpokenNotes();
 
         ShowSessionEditor();
         await SaveSessionAsync(showMessage: false);

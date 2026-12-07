@@ -136,6 +136,7 @@ OpenSteps is not code-signed yet. SmartScreen may warn on first launch, and secu
    - **Video** – record a video of the session.
    - **Keyboard** – record what you type, plus keys and shortcuts (password fields are always masked). When it is off, OpenSteps does not listen to the keyboard at all.
    - **Highlight cursor** – show a yellow halo around the pointer in the video. Clicks are always marked, in screenshots and video, with a colour and label for each kind of click.
+   - **Voice notes** – talk through what you are doing, and what you say becomes the description of the step you were about to take ("now open the Options menu and pick Advanced"). Windows turns speech into text on your PC. Off by default.
 2. **Press Record** (●). The recorder bar hides and a small bar appears at the bottom of the screen:
    - **Pause / Resume** – nothing is recorded while paused, and the pause is cut from the video.
    - **Stop** – finish and open the guide editor.
@@ -191,6 +192,7 @@ Each session holds a `session.json` (steps, input timeline, system details), its
 - **The video records everything else visible on screen**, including text in ordinary fields. Pause before showing anything private, and review the video before you share an export.
 - **Screenshots** can contain private data too. Use crop and redaction, or Active Window mode, and review every step.
 - **System details** never include your user name, computer name or network details.
+- **Voice notes** use the microphone only while you are recording with **Voice notes** on, and not while paused. Windows' own speech recognizer turns what you say into text on your PC: nothing is sent anywhere and no audio is kept, only the words, which you can edit or delete in the guide editor. IT can turn it off.
 
 ## Build from source
 

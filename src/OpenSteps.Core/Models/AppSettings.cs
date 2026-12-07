@@ -34,6 +34,9 @@ public sealed class AppSettings
     /// <summary>Store the characters typed (password fields are always masked).</summary>
     public bool CaptureTypedText { get; set; } = true;
 
+    /// <summary>Turn what is said while recording into step descriptions (offline, text only).</summary>
+    public bool VoiceNotes { get; set; }
+
     public int VideoFramesPerSecond { get; set; } = 10;
 
     /// <summary>Look once a day for a newer OpenSteps on the project's releases page.</summary>

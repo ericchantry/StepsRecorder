@@ -112,6 +112,7 @@ write to either key, so users cannot override them.
 | `DisableTypedTextCapture` | Never record the keyboard. OpenSteps does not install its keyboard hook at all, so typed text, key presses and shortcuts are all left out. The "Keyboard" option is greyed out. |
 | `DisableVideoRecording` | Never record session video. Screenshots and the input timeline still work. |
 | `DisableUpdateChecks` | Never look for new versions. OpenSteps does not contact GitHub, the daily check does not run, and the user cannot update from inside the app. Set this where you deploy and upgrade OpenSteps centrally. |
+| `DisableVoiceNotes` | Never use the microphone. The "Voice notes" option is greyed out, so nothing said while recording is turned into step descriptions. |
 
 ```reg
 Windows Registry Editor Version 5.00
@@ -120,6 +121,7 @@ Windows Registry Editor Version 5.00
 "DisableTypedTextCapture"=dword:00000001
 "DisableVideoRecording"=dword:00000000
 "DisableUpdateChecks"=dword:00000001
+"DisableVoiceNotes"=dword:00000001
 ```
 
 ### Updates
