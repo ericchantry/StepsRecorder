@@ -83,6 +83,12 @@ try {
 
     if (Test-Path $UninstallKey) { Remove-Item -Path $UninstallKey -Recurse -Force }
 
+    # "Start OpenSteps when you sign in to Windows", if the user turned it on.
+    $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+    if ($null -ne (Get-ItemProperty -Path $runKey -Name 'OpenSteps' -ErrorAction SilentlyContinue)) {
+        Remove-ItemProperty -Path $runKey -Name 'OpenSteps' -Force
+    }
+
     if (Test-Path -LiteralPath $InstallDir) {
         # Only delete a folder that really is an OpenSteps install.
         if (-not (Test-Path -LiteralPath (Join-Path $InstallDir $ExeName))) {

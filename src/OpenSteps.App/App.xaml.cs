@@ -48,6 +48,9 @@ public partial class App : System.Windows.Application
 
         var window = new MainWindow();
         MainWindow = window;
+
+        // Started by Windows at sign-in: be ready without taking the keyboard from whatever the user opens first.
+        window.ShowActivated = !OpenSteps.Core.Services.StartWithWindows.IsStartupLaunch(e.Args);
         window.Show();
 
         _instance.Listen(

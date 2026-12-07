@@ -137,6 +137,18 @@
                     </StackPanel>
                 </Border>
 
+                <!--  Startup  -->
+                <TextBlock Text="Startup" Style="{StaticResource SectionHeading}" />
+                <Border Style="{StaticResource SectionCard}">
+                    <CheckBox IsChecked="{Binding StartWithWindowsEnabled, Mode=TwoWay}"
+                              AutomationProperties.Name="Start with Windows">
+                        <StackPanel>
+                            <TextBlock Text="Start OpenSteps when you sign in to Windows" FontWeight="SemiBold" />
+                            <TextBlock Text="The recorder bar is ready at the bottom of the screen, without taking the keyboard. This uses a setting in your own Windows account, so no administrator rights are needed." Style="{StaticResource OptionDescription}" />
+                        </StackPanel>
+                    </CheckBox>
+                </Border>
+
                 <!--  Updates  -->
                 <TextBlock Text="Updates" Style="{StaticResource SectionHeading}" />
                 <Border Style="{StaticResource SectionCard}">
