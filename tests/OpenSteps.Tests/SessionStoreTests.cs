@@ -93,20 +93,51 @@ public sealed class SessionStoreTests
     }
 
     [Fact]
-    public async Task ListSessionsAsync_ReturnsUpdatedDescending()
+    public async Task ListSessionsAsync_ReturnsNewestCreatedFirstHoweverRecentlyEdited()
     {
         var root = CreateRoot();
         var store = new SessionStore(root);
-        var older = new RecordingSession { Title = "Older" };
-        var newer = new RecordingSession { Title = "Newer" };
+        var older = new RecordingSession { Title = "Older", CreatedAt = DateTimeOffset.Now.AddDays(-3) };
+        var newer = new RecordingSession { Title = "Newer", CreatedAt = DateTimeOffset.Now.AddDays(-1) };
 
-        await store.SaveSessionAsync(older);
-        await Task.Delay(20);
         await store.SaveSessionAsync(newer);
+        await Task.Delay(20);
+        await store.SaveSessionAsync(older);
 
         var sessions = await store.ListSessionsAsync();
 
         Assert.Equal([newer.Id, older.Id], sessions.Select(session => session.Id).ToArray());
+        Assert.Equal(older.CreatedAt, sessions[1].CreatedAt);
+    }
+
+    [Fact]
+    public async Task SaveSessionAsync_LeavesTheDatesAloneWhenNothingChanged()
+    {
+        var root = CreateRoot();
+        var store = new SessionStore(root);
+        var created = DateTimeOffset.Now.AddDays(-10);
+        var session = new RecordingSession { Title = "Guide", CreatedAt = created };
+        await store.SaveSessionAsync(session);
+        var jsonPath = Path.Combine(root, session.Id.ToString("N"), "session.json");
+        var saved = (await store.LoadSessionAsync(session.Id))!;
+        var writtenAt = File.GetLastWriteTimeUtc(jsonPath);
+
+        // Opening a guide and saving it again without changes.
+        await Task.Delay(20);
+        await store.SaveSessionAsync(saved);
+        var reopened = (await store.LoadSessionAsync(session.Id))!;
+
+        Assert.Equal(created, reopened.CreatedAt);
+        Assert.Equal(saved.UpdatedAt, reopened.UpdatedAt);
+        Assert.Equal(writtenAt, File.GetLastWriteTimeUtc(jsonPath));
+
+        // A real change moves the edited date, never the created one.
+        reopened.Title = "Guide, edited";
+        await store.SaveSessionAsync(reopened);
+        var edited = (await store.LoadSessionAsync(session.Id))!;
+
+        Assert.Equal(created, edited.CreatedAt);
+        Assert.True(edited.UpdatedAt > saved.UpdatedAt);
     }
 
     [Fact]
