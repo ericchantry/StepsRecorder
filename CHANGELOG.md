@@ -2,6 +2,19 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **A settings window.** The cog (⚙) on the recorder bar now opens **Settings**, with every option in one place and a line on what each does:
+  - **Appearance**: theme (Match Windows, Light or Dark) and text size.
+  - **Recording**: video, keyboard, highlight cursor, voice notes and wait steps.
+  - **Updates**: look for new versions once a day, with **Check now** and the version you have.
+
+  Changes apply straight away and are saved. Options IT has turned off are greyed out and say why. The recorder bar keeps its quick switches.
+
+### Removed
+- The small settings panel that opened from the cog. Its text size and wait step choices are in the settings window.
+
 ## [1.8.0] - 2026-12-07
 
 ### Added

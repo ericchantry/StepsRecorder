@@ -48,6 +48,40 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>The "Look for new versions once a day" setting. IT can turn the checks off, which greys it out.</summary>
+    public bool AutomaticUpdateChecks
+    {
+        get => AutomaticUpdateChecksAllowed;
+        set
+        {
+            if (_policy.DisableUpdateChecks || _settings.CheckForUpdates == value)
+            {
+                return;
+            }
+
+            _settings.CheckForUpdates = value;
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(AutomaticUpdateChecks)));
+            _ = SaveSettingsAsync();
+        }
+    }
+
+    public bool IsUpdateChecksOptionEnabled => !_policy.DisableUpdateChecks;
+
+    public string? UpdateChecksToolTip => _policy.DisableUpdateChecks
+        ? "Your IT department looks after OpenSteps updates."
+        : null;
+
+    internal Task CheckForUpdatesFromSettingsAsync()
+    {
+        if (_knownUpdate?.HasUpdate == true)
+        {
+            ShowUpdateWindow(_knownUpdate);
+            return Task.CompletedTask;
+        }
+
+        return RunUpdateCheckAsync(askedByUser: true);
+    }
+
     /// <summary>An update waiting to be installed colours the button, so it is noticed without a popup.</summary>
     public bool UpdateAvailable => _knownUpdate?.HasUpdate == true;
 
@@ -186,6 +220,7 @@ public partial class MainWindow
         if (window.AutomaticChecksEnabled != _settings.CheckForUpdates && !_policy.DisableUpdateChecks)
         {
             _settings.CheckForUpdates = window.AutomaticChecksEnabled;
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(AutomaticUpdateChecks)));
             changed = true;
         }
 

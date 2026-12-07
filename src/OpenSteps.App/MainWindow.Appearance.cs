@@ -1,18 +1,17 @@
 using System.Windows;
 using System.Windows.Input;
 using OpenSteps.Core.Services;
-using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using MouseEventArgs = System.Windows.Input.MouseEventArgs;
 using Point = System.Windows.Point;
 using Size = System.Windows.Size;
 
 namespace OpenSteps.App;
 
-/// <summary>One text size offered in the settings panel.</summary>
+/// <summary>One text size offered in settings.</summary>
 public sealed record TextSizeChoice(string Label, double Scale, bool IsCurrent);
 
 /// <summary>
-/// How big things are: the text size chosen in the settings panel (every window), and the size of this bar,
+/// How big things are: the text size chosen in settings (every window), and the size of this bar,
 /// which the user sets by dragging the grip in its bottom-right corner.
 /// </summary>
 public partial class MainWindow
@@ -22,58 +21,40 @@ public partial class MainWindow
     private Size _scaleStartSize;
     private double _scaleStartValue = 1.0;
 
-    // ---- Settings panel and text size ---------------------------------------------------------------------------
+    // ---- Settings window and text size --------------------------------------------------------------------------
+
+    private SettingsWindow? _settingsWindow;
 
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
+        if (_settingsWindow is { IsLoaded: true })
+        {
+            _settingsWindow.Activate();
+            return;
+        }
+
+        _settingsWindow = new SettingsWindow(this) { Owner = this };
+        _settingsWindow.Closed += (_, _) => _settingsWindow = null;
+        _settingsWindow.Show();
+    }
+
+    internal IReadOnlyList<TextSizeChoice> GetTextSizeChoices()
+    {
         var current = UiScale.NormalizeTextScale(_settings.TextScale);
-        TextSizeList.ItemsSource = UiScale.TextSizes
+        return UiScale.TextSizes
             .Select(size => new TextSizeChoice($"{size.Label} · {size.Scale:P0}", size.Scale, size.Scale == current))
             .ToList();
-        WaitStepList.ItemsSource = GetWaitStepChoices();
-        SettingsPopup.IsOpen = true;
     }
 
-    /// <summary>Moves keyboard focus into the panel, onto the current text size, so it can be used without a mouse.</summary>
-    private void SettingsPopup_Opened(object? sender, EventArgs e)
+    internal void SetTextScale(double scale)
     {
-        foreach (var item in TextSizeList.Items)
-        {
-            if (item is TextSizeChoice { IsCurrent: true }
-                && TextSizeList.ItemContainerGenerator.ContainerFromItem(item) is System.Windows.Controls.ContentPresenter presenter
-                && System.Windows.Media.VisualTreeHelper.GetChildrenCount(presenter) > 0
-                && System.Windows.Media.VisualTreeHelper.GetChild(presenter, 0) is System.Windows.Controls.RadioButton radio)
-            {
-                radio.Focus();
-                return;
-            }
-        }
-
-        SettingsPopup.Child.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
-    }
-
-    /// <summary>Esc closes the panel and puts focus back on the settings button.</summary>
-    private void SettingsPopup_PreviewKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Escape)
+        if (scale == _settings.TextScale)
         {
             return;
         }
 
-        e.Handled = true;
-        SettingsPopup.IsOpen = false;
-        SettingsButton.Focus();
-    }
-
-    private void TextSizeChoice_Checked(object sender, RoutedEventArgs e)
-    {
-        if (sender is not FrameworkElement { DataContext: TextSizeChoice choice } || choice.Scale == _settings.TextScale)
-        {
-            return;
-        }
-
-        _settings.TextScale = choice.Scale;
-        TextSize.Apply(choice.Scale);
+        _settings.TextScale = scale;
+        TextSize.Apply(scale);
         KeepBarOnScreenAfterLayout();
         _ = SaveSettingsAsync();
     }

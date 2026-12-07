@@ -161,6 +161,8 @@ OpenSteps is not code-signed yet. SmartScreen may warn on first launch, and secu
    - **Keyboard** – record what you type, plus keys and shortcuts (password fields are always masked). When it is off, OpenSteps does not listen to the keyboard at all.
    - **Highlight cursor** – show a yellow halo around the pointer in the video. Clicks are always marked, in screenshots and video, with a colour and label for each kind of click.
    - **Voice notes** – talk through what you are doing, and what you say becomes the description of the step you were about to take ("now open the Options menu and pick Advanced"). Windows turns speech into text on your PC. Off by default.
+
+   **Settings** (⚙ on the recorder bar) has all of these in one window, with a description of each, plus the theme, the text size, wait steps and update checks.
 2. **Press Record** (●). The recorder bar hides and a small bar appears at the bottom of the screen:
    - **Pause / Resume** – nothing is recorded while paused, and the pause is cut from the video.
    - **Stop** – finish and open the guide editor.
