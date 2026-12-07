@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using OpenSteps.Core.Services;
+using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using MouseEventArgs = System.Windows.Input.MouseEventArgs;
 using Point = System.Windows.Point;
 using Size = System.Windows.Size;
@@ -30,6 +31,37 @@ public partial class MainWindow
             .Select(size => new TextSizeChoice($"{size.Label} · {size.Scale:P0}", size.Scale, size.Scale == current))
             .ToList();
         SettingsPopup.IsOpen = true;
+    }
+
+    /// <summary>Moves keyboard focus into the panel, onto the current text size, so it can be used without a mouse.</summary>
+    private void SettingsPopup_Opened(object? sender, EventArgs e)
+    {
+        foreach (var item in TextSizeList.Items)
+        {
+            if (item is TextSizeChoice { IsCurrent: true }
+                && TextSizeList.ItemContainerGenerator.ContainerFromItem(item) is System.Windows.Controls.ContentPresenter presenter
+                && System.Windows.Media.VisualTreeHelper.GetChildrenCount(presenter) > 0
+                && System.Windows.Media.VisualTreeHelper.GetChild(presenter, 0) is System.Windows.Controls.RadioButton radio)
+            {
+                radio.Focus();
+                return;
+            }
+        }
+
+        SettingsPopup.Child.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+    }
+
+    /// <summary>Esc closes the panel and puts focus back on the settings button.</summary>
+    private void SettingsPopup_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        SettingsPopup.IsOpen = false;
+        SettingsButton.Focus();
     }
 
     private void TextSizeChoice_Checked(object sender, RoutedEventArgs e)

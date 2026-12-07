@@ -377,7 +377,9 @@
                VerticalOffset="-4"
                StaysOpen="False"
                AllowsTransparency="True"
-               PopupAnimation="Fade">
+               PopupAnimation="Fade"
+               Opened="SettingsPopup_Opened"
+               PreviewKeyDown="SettingsPopup_PreviewKeyDown">
             <Border Background="{DynamicResource FlyoutBackgroundBrush}"
                     BorderBrush="{DynamicResource FlyoutBorderBrush}"
                     BorderThickness="1"
