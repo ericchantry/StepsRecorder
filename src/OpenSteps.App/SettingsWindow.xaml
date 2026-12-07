@@ -15,6 +15,10 @@
             <Setter Property="FontSize" Value="{DynamicResource Text.12}" />
             <Setter Property="Margin" Value="0,2,0,0" />
         </Style>
+        <Style x:Key="OptionHeading" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
         <Style x:Key="SectionHeading" TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
             <Setter Property="Margin" Value="2,20,0,8" />
         </Style>
@@ -39,7 +43,7 @@
                 <TextBlock Text="Appearance" Style="{StaticResource SectionHeading}" />
                 <Border Style="{StaticResource SectionCard}">
                     <StackPanel>
-                        <TextBlock Text="Theme" FontWeight="SemiBold" />
+                        <TextBlock Text="Theme" Style="{StaticResource OptionHeading}" />
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                             <RadioButton x:Name="ThemeSystem" GroupName="Theme" Content="Match Windows" Checked="Theme_Checked" />
                             <RadioButton x:Name="ThemeLight" GroupName="Theme" Content="Light" Checked="Theme_Checked" Margin="20,0,0,0" />
@@ -48,7 +52,7 @@
 
                         <Rectangle Height="1" Fill="{DynamicResource BorderSoftBrush}" Margin="0,14,0,14" />
 
-                        <TextBlock Text="Text size" FontWeight="SemiBold" />
+                        <TextBlock Text="Text size" Style="{StaticResource OptionHeading}" />
                         <ItemsControl x:Name="TextSizeList" Margin="0,2,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -115,7 +119,7 @@
 
                         <Rectangle Height="1" Fill="{DynamicResource BorderSoftBrush}" Margin="0,14,0,14" />
 
-                        <TextBlock Text="Wait steps" FontWeight="SemiBold" />
+                        <TextBlock Text="Wait steps" Style="{StaticResource OptionHeading}" />
                         <ItemsControl x:Name="WaitStepList" Margin="0,2,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
