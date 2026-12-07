@@ -151,7 +151,7 @@ OpenSteps is not code-signed yet. SmartScreen may warn on first launch, and secu
 
 ## Export
 
-**Single HTML file** (the default) – one `.html` with the screenshots and the video inside it. Double-click it to open it in any browser; there is nothing else to keep beside it. Export options shows how big it will be, and warns when it is too big to email (over 20 MB); share bigger ones from OneDrive, SharePoint or Teams. The video is part of the page itself, with no script needed to show it, so the file takes a moment longer to open than a page without one: in testing, a 5-minute video made a 200 MB file that opened in about 3 seconds.
+**Single HTML file** (the default) – one `.html` with the screenshots and the video inside it. Double-click it to open it in any browser; there is nothing else to keep beside it. Export options shows how big it will be, and warns when it is too big to email (over 20 MB); share bigger ones from OneDrive, SharePoint or Teams. The video is part of the page itself, with no script needed to show it, so a big file takes a moment to open: in testing, a 10 MB guide opened in under half a second in Edge, and a 200 MB one (a 5-minute video) in about 3 seconds in Chrome.
 
 The other formats make a portable folder that does not link back to your local session:
 
