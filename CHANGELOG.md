@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-07
 
 ### Changed
 - **OpenSteps has its own accent colour.** Buttons, ticks, focus and the chosen item use the blue of the OpenSteps icon in the light and dark themes, the same on every PC, instead of the Windows accent colour. Exported HTML guides use it for the steps in the input timeline.

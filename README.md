@@ -27,6 +27,13 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.1
+
+- **OpenSteps blue.** Buttons, ticks and focus use the blue of the OpenSteps icon, the same on every PC, instead of the Windows accent colour.
+- **A quieter guide editor.** Titles and descriptions read as text until you click them, and each step's buttons appear when you point at it.
+- **Tidier recorder bar and Saved guides:** a red Record button, no empty gap on the bar, and guide cards that keep their size.
+- Text boxes line up their text properly, and the text size panel works from the keyboard.
+
 ## What's new in 1.0
 
 - **A Windows 11 look.** OpenSteps uses your Windows accent colour, the Mica background on Windows 11 22H2 and later, and Windows 11 buttons, menus, check boxes, lists and scroll bars, in the light, dark and high-contrast themes.
