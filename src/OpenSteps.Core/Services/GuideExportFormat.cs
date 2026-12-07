@@ -4,5 +4,8 @@ namespace OpenSteps.Core.Services;
 public enum GuideExportFormat
 {
     Markdown = 1,
-    Html = 2
+    Html = 2,
+
+    /// <summary>One .html file with the screenshots and videos inside it, written next to any export folder.</summary>
+    SingleHtml = 4
 }

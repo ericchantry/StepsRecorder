@@ -731,10 +731,13 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     internal async Task ExportMarkdownFromEditorAsync()
     {
+        var (screenshotBytes, videoBytes) = MarkdownExporter.MeasureMedia(_session);
         var options = new ExportOptionsWindow(
             hasVideo: _session.Segments.Any(segment => segment.HasVideo),
             hasInputLog: _session.InputEvents.Count > 0,
-            hasEnvironment: _session.Environment is not null)
+            hasEnvironment: _session.Environment is not null,
+            screenshotBytes: screenshotBytes,
+            videoBytes: videoBytes)
         {
             Owner = _editorWindow
         };
@@ -746,7 +749,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         using var dialog = new WinForms.FolderBrowserDialog
         {
-            Description = "Choose where to create the exported guide folder",
+            Description = "Choose where to save the exported guide",
             UseDescriptionForTitle = true
         };
 

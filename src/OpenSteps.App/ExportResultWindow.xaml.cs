@@ -25,6 +25,13 @@ public partial class ExportResultWindow : Window
 
     private void OpenFolder_Click(object sender, RoutedEventArgs e)
     {
+        // A lone file (a single-file guide) is shown selected in its folder.
+        if (_result.OutputPaths.Count == 1 && System.IO.File.Exists(_result.OutputPaths[0]))
+        {
+            Process.Start("explorer.exe", $"/select,\"{_result.OutputPaths[0]}\"");
+            return;
+        }
+
         Process.Start(new ProcessStartInfo
         {
             FileName = _result.ExportFolder,
@@ -34,7 +41,7 @@ public partial class ExportResultWindow : Window
 
     private void CopyPath_Click(object sender, RoutedEventArgs e)
     {
-        System.Windows.Clipboard.SetText(_result.ExportFolder);
+        System.Windows.Clipboard.SetText(_result.OutputPaths.Count == 1 ? _result.OutputPaths[0] : _result.ExportFolder);
     }
 
     private void Close_Click(object sender, RoutedEventArgs e)
