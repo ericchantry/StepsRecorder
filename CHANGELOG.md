@@ -2,6 +2,16 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Crop to click.** One click crops a step's screenshot to the window that was clicked. In a window bigger than about 1280 by 800 (more at higher display scaling), it crops to that much of the window around the click. A screenshot of two or three monitors becomes the part that matters.
+  - Use the new crop button on a step, **Crop to click** in the bar that appears when steps are ticked (for many steps at once), or **Crop to click** in the step editor.
+  - Your boxes, arrows and blur are kept, and the whole screenshot is still there; **Remove crop** in the step editor brings it back.
+
+### Changed
+- **Undo covers crops too.** Crop to click and crops made in the step editor can be undone with Ctrl+Z in the guide editor. Replacing a step's screenshot (import or paste) starts a fresh undo history.
+
 ## [1.7.0] - 2026-12-07
 
 ### Added

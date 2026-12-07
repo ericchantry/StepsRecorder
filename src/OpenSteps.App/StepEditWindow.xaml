@@ -56,6 +56,9 @@
                     </ItemsControl>
                 </WrapPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="CropToClickButton" Content="Crop to click" Click="CropToClick_Click" Style="{StaticResource ToolButton}"
+                            ToolTip="Show just the window that was clicked, or the area around the click in a big window"
+                            ToolTipService.ShowOnDisabled="True" />
                     <Button x:Name="RemoveCropButton" Content="Remove crop" Click="RemoveCrop_Click" Style="{StaticResource ToolButton}"
                             ToolTip="Show the whole screenshot again" />
                     <Button x:Name="ResetButton" Content="Reset to original" Click="Reset_Click" Style="{StaticResource ToolButton}"

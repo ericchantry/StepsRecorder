@@ -98,6 +98,44 @@ public static class ScreenshotEditing
         return -1;
     }
 
+    /// <summary>Most of the screenshot "Crop to click" keeps, in pixels at 100% display scaling.</summary>
+    public const int ClickCropWidth = 1280;
+
+    public const int ClickCropHeight = 800;
+
+    /// <summary>
+    /// "Crop to click": the part of a screenshot around the click. That's the window that was clicked, or, when the
+    /// window is bigger than about 1280 by 800 (at 100% scaling), that much of it around the click, so the reader sees
+    /// what was clicked and enough around it to find it. Null when there is nothing to crop, or when the step doesn't
+    /// know where in this image the click was (a pasted or imported screenshot).
+    /// </summary>
+    public static ScreenBounds? CropAroundClick(RecordedStep step, int imageWidth, int imageHeight)
+    {
+        if (step.LocalClickX is not { } x || step.LocalClickY is not { } y
+            || x < 0 || y < 0 || x >= imageWidth || y >= imageHeight
+            || (step.ScreenshotWidth is { } width && width != imageWidth)
+            || (step.ScreenshotHeight is { } height && height != imageHeight))
+        {
+            return null;
+        }
+
+        var image = new ScreenBounds(0, 0, imageWidth, imageHeight);
+        var area = image;
+        if (step is { WindowBounds: { } window, CapturedBoundsLeft: { } left, CapturedBoundsTop: { } top }
+            && CaptureRegionMath.Intersect(window with { X = window.X - left, Y = window.Y - top }, image) is { } inImage
+            && x >= inImage.X && x < inImage.X + inImage.Width && y >= inImage.Y && y < inImage.Y + inImage.Height)
+        {
+            area = inImage;
+        }
+
+        var scale = (step.MonitorDpiX is { } dpi and > 0 ? dpi : 96) / 96.0;
+        var cropWidth = Math.Min(area.Width, (int)Math.Round(ClickCropWidth * scale));
+        var cropHeight = Math.Min(area.Height, (int)Math.Round(ClickCropHeight * scale));
+        var cropX = Math.Clamp(x - cropWidth / 2, area.X, area.X + area.Width - cropWidth);
+        var cropY = Math.Clamp(y - cropHeight / 2, area.Y, area.Y + area.Height - cropHeight);
+        return NormalizeCrop(new ScreenBounds(cropX, cropY, cropWidth, cropHeight), imageWidth, imageHeight);
+    }
+
     /// <summary>
     /// The crop clipped to the image, or null when it covers (almost) the whole image or is too small to be deliberate.
     /// </summary>

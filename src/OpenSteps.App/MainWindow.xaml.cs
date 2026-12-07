@@ -1072,7 +1072,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 step.UserDescription,
                 _titleGenerator.Generate(step),
                 legacy,
-                initialTool))
+                initialTool,
+                ClickCropFor(step)))
             {
                 Owner = _editorWindow,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -1084,9 +1085,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             }
 
             var description = string.IsNullOrWhiteSpace(editor.StepDescription) ? null : editor.StepDescription;
-            if (editor.StepTitle != step.DisplayTitle || description != (string.IsNullOrWhiteSpace(step.UserDescription) ? null : step.UserDescription))
+            if (editor.StepTitle != step.DisplayTitle
+                || description != (string.IsNullOrWhiteSpace(step.UserDescription) ? null : step.UserDescription)
+                || (editor.ScreenshotChanged && editor.Crop != step.ScreenshotCrop))
             {
-                // Only the text can be undone; the screenshot editor has its own "Reset to original".
+                // The text and the crop can be undone here; the step editor has its own undo for boxes, arrows and blur.
                 RecordEdit("edit step");
             }
 
@@ -1169,6 +1172,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         step.ScreenshotPath = outputPath;
         step.ScreenshotRelativePath = Path.Combine("images", Path.GetFileName(outputPath)).Replace('\\', '/');
         step.ClearScreenshotEdits();
+
+        // Where the click was in the old screenshot means nothing in this one, and an earlier crop can't be put back on it.
+        step.LocalClickX = null;
+        step.LocalClickY = null;
+        ClearEditHistory();
         step.ScreenshotCaptured = true;
         step.ScreenshotWidth = source.PixelWidth;
         step.ScreenshotHeight = source.PixelHeight;
@@ -1178,7 +1186,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         await SaveSessionAsync(showMessage: false);
     }
 
-    /// <summary>When the app does not say what was clicked, read the label under the pointer off the screen.</summary>
     /// <summary>Fills in the address of the web page the step happened on once it has been read, without holding up the step.</summary>
     private static async Task ApplyPageAddressAsync(RecordedStep step, Task<string?> reading)
     {
@@ -1188,6 +1195,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
+    /// <summary>When the app does not say what was clicked, read the label under the pointer off the screen.</summary>
     private async Task ReadScreenTextAsync(RecordedStep step, int x, int y)
     {
         if (step.UsefulElementFound || step.IsSensitiveInput)

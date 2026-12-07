@@ -33,7 +33,8 @@ public sealed record StepEditRequest(
     string? Description,
     string SuggestedTitle,
     bool HasLegacyEdits,
-    StepEditTool InitialTool = StepEditTool.Box);
+    StepEditTool InitialTool = StepEditTool.Box,
+    ScreenBounds? ClickCrop = null);
 
 public enum StepEditTool
 {
@@ -669,6 +670,14 @@ public partial class StepEditWindow : Window
         Restore(_redo.Pop());
     }
 
+    private void CropToClick_Click(object sender, RoutedEventArgs e)
+    {
+        if (_request.ClickCrop is { } crop && _crop != crop)
+        {
+            Change(() => _crop = crop);
+        }
+    }
+
     private void RemoveCrop_Click(object sender, RoutedEventArgs e)
     {
         if (_crop is not null)
@@ -842,6 +851,7 @@ public partial class StepEditWindow : Window
         UndoButton.IsEnabled = _undo.Count > 0;
         RedoButton.IsEnabled = _redo.Count > 0;
         RemoveCropButton.IsEnabled = _crop is not null;
+        CropToClickButton.IsEnabled = _request.ClickCrop is { } clickCrop && _crop != clickCrop;
         ResetButton.IsEnabled = _crop is not null || _redactions.Count > 0 || _annotations.Count > 0 || (_request.HasLegacyEdits && !ScreenshotChanged);
         if (_tool == StepEditTool.Callout)
         {

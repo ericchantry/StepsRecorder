@@ -78,7 +78,7 @@ public partial class MainWindow
             return;
         }
 
-        var title = snapshot.RestoreInto(Steps) ?? string.Empty;
+        var title = snapshot.RestoreInto(Steps, RestoreCrop) ?? string.Empty;
         _session.Title = title;
         SetEditorTitle(title);
         SyncSessionOrder();

@@ -233,6 +233,11 @@
                             ToolTip="Combine the ticked steps into the first of them. It keeps its screenshot and title; the others' text is added to its description."
                             Click="MergeSelected_Click"
                             Padding="12,5" />
+                    <Button Content="Crop to click"
+                            ToolTip="Crop each ticked step's screenshot to the area around its click"
+                            Click="CropSelectedToClick_Click"
+                            Padding="12,5"
+                            Margin="8,0,0,0" />
                     <Button Content="Delete"
                             ToolTip="Delete the ticked steps"
                             Click="DeleteSelected_Click"
@@ -393,6 +398,12 @@
                                                 <Button Content="&#xE77F;"
                                                         ToolTip="Paste replacement screenshot"
                                                         Click="PasteScreenshot_Click"
+                                                        Style="{StaticResource IconButton}"
+                                                        Margin="4,0,0,0" />
+                                                <Button Content="&#xE7A8;"
+                                                        ToolTip="Crop to click: show just the window that was clicked, or the area around the click in a big window. Ctrl+Z puts the whole screenshot back."
+                                                        AutomationProperties.Name="Crop to click"
+                                                        Click="CropToClick_Click"
                                                         Style="{StaticResource IconButton}"
                                                         Margin="4,0,0,0" />
                                                 <Rectangle Width="1" Height="20"
