@@ -27,6 +27,10 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.2
+
+- **Export a guide as one file.** The new default export is a single .html with the screenshots and video inside, so the person you send it to just double-clicks it. Export options shows how big it will be and warns when it's too big to email.
+
 ## What's new in 1.1
 
 - **OpenSteps blue.** Buttons, ticks and focus use the blue of the OpenSteps icon, the same on every PC, instead of the Windows accent colour.
