@@ -19,6 +19,9 @@ public partial class MainWindow
     private ScreenVideoRecorder? _videoRecorder;
     private RecordingSegment? _currentSegment;
     private RecordingPolicy _policy = RecordingPolicy.None;
+    private VoiceNoteRecorder? _voiceRecorder;
+    private string? _voiceNotesError;
+    private (int Segment, IReadOnlyList<SpokenNote> Notes)? _spokenNotes;
     private WinForms.ToolStripMenuItem? _trayTypedTextItem;
     private RecordingReviewWindow? _reviewWindow;
 
@@ -86,6 +89,36 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>Turn what is said while recording into step descriptions.</summary>
+    public bool VoiceNotes
+    {
+        get => _settings.VoiceNotes && !_policy.DisableVoiceNotes && VoiceNotesAvailable.Value;
+        set
+        {
+            if (_policy.DisableVoiceNotes || _settings.VoiceNotes == value)
+            {
+                return;
+            }
+
+            _settings.VoiceNotes = value;
+            RaiseRecordingOptionsChanged();
+            if (!_loadingSettings)
+            {
+                _ = SaveSettingsAsync();
+            }
+        }
+    }
+
+    private static readonly Lazy<bool> VoiceNotesAvailable = new(() => VoiceNoteRecorder.IsAvailable);
+
+    public bool IsVoiceNotesOptionEnabled => !_policy.DisableVoiceNotes && VoiceNotesAvailable.Value && !_isRecording;
+
+    public string VoiceNotesToolTip => _policy.DisableVoiceNotes
+        ? "Voice notes have been turned off by your IT department."
+        : !VoiceNotesAvailable.Value
+            ? "Windows speech recognition is not installed on this PC."
+            : "Talk through what you are doing while you record, and your words become the step descriptions.\nWindows turns your speech into text on this PC. No audio is kept, and the microphone is only used while recording.";
+
     public bool IsHighlightCursorOptionEnabled => RecordVideo && !_isRecording;
 
     public bool IsVideoOptionEnabled => !_policy.DisableVideoRecording && !_isRecording;
@@ -110,7 +143,8 @@ public partial class MainWindow
                  {
                      nameof(RecordVideo), nameof(CaptureTypedText), nameof(IsVideoOptionEnabled),
                      nameof(HighlightCursor), nameof(IsHighlightCursorOptionEnabled),
-                     nameof(IsTypedTextOptionEnabled), nameof(VideoOptionToolTip), nameof(TypedTextOptionToolTip)
+                     nameof(IsTypedTextOptionEnabled), nameof(VideoOptionToolTip), nameof(TypedTextOptionToolTip),
+                     nameof(VoiceNotes), nameof(IsVoiceNotesOptionEnabled), nameof(VoiceNotesToolTip)
                  })
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
@@ -186,6 +220,23 @@ public partial class MainWindow
             }
         }
 
+        _voiceNotesError = null;
+        _spokenNotes = null;
+        if (VoiceNotes)
+        {
+            var voiceRecorder = new VoiceNoteRecorder();
+            try
+            {
+                voiceRecorder.Start();
+                _voiceRecorder = voiceRecorder;
+            }
+            catch (Exception ex)
+            {
+                _voiceNotesError = ex.Message;
+                voiceRecorder.Dispose();
+            }
+        }
+
         _clock.Start();
         RaiseRecordingOptionsChanged();
     }
@@ -216,6 +267,12 @@ public partial class MainWindow
             }
         }
 
+        if (_voiceRecorder is { } voiceRecorder)
+        {
+            _voiceRecorder = null;
+            _spokenNotes = (segment.Number, await voiceRecorder.StopAsync());
+        }
+
         _currentSegment = null;
         RaiseRecordingOptionsChanged();
 
@@ -227,6 +284,29 @@ public partial class MainWindow
                 WinForms.MessageBoxButtons.OK,
                 WinForms.MessageBoxIcon.Warning);
         }
+
+        if (_voiceNotesError is { } voiceError)
+        {
+            _voiceNotesError = null;
+            WinForms.MessageBox.Show(
+                $"The steps were saved, but voice notes could not be recorded:\n{voiceError}",
+                "OpenSteps",
+                WinForms.MessageBoxButtons.OK,
+                WinForms.MessageBoxIcon.Warning);
+        }
+    }
+
+    /// <summary>Adds what was said during the last segment to the descriptions of the steps it was said around.</summary>
+    private void ApplySpokenNotes()
+    {
+        if (_spokenNotes is not { } spoken)
+        {
+            return;
+        }
+
+        _spokenNotes = null;
+        var steps = _session.Steps.Where(step => step.VideoSegment == spoken.Segment).ToList();
+        OpenSteps.Core.Services.VoiceNotes.AssignToSteps(steps, spoken.Notes);
     }
 
     /// <summary>Throws away the current segment: stops the encoder, deletes its video and its input events.</summary>
@@ -245,6 +325,10 @@ public partial class MainWindow
             await recorder.StopAsync();
         }
 
+        _voiceRecorder?.Dispose();
+        _voiceRecorder = null;
+        _voiceNotesError = null;
+        _spokenNotes = null;
         TryDeleteFile(segment.VideoPath);
         _session.Segments.Remove(segment);
         _session.InputEvents.RemoveAll(inputEvent => inputEvent.Segment == segment.Number);
@@ -255,6 +339,8 @@ public partial class MainWindow
     /// <summary>Finalises an in-progress video synchronously so the MP4 is not left unreadable when the app closes.</summary>
     private void StopVideoForShutdown()
     {
+        _voiceRecorder?.Dispose();
+        _voiceRecorder = null;
         if (_videoRecorder is not { } recorder)
         {
             return;
@@ -283,6 +369,26 @@ public partial class MainWindow
         else
         {
             _clock.Resume();
+        }
+
+        // Nor to the microphone.
+        if (_voiceRecorder is { } voiceRecorder)
+        {
+            if (_isPaused)
+            {
+                voiceRecorder.Pause();
+            }
+            else
+            {
+                try
+                {
+                    voiceRecorder.Start();
+                }
+                catch (Exception ex)
+                {
+                    _voiceNotesError = ex.Message;
+                }
+            }
         }
     }
 

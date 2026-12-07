@@ -249,6 +249,14 @@
                               VerticalAlignment="Center"
                               FontSize="{DynamicResource Text.12.5}"
                               Margin="12,0,0,0" />
+                    <CheckBox Content="Voice notes"
+                              IsChecked="{Binding VoiceNotes, Mode=TwoWay}"
+                              IsEnabled="{Binding IsVoiceNotesOptionEnabled}"
+                              ToolTip="{Binding VoiceNotesToolTip}"
+                              ToolTipService.ShowOnDisabled="True"
+                              VerticalAlignment="Center"
+                              FontSize="{DynamicResource Text.12.5}"
+                              Margin="12,0,0,0" />
 
                     <Rectangle Style="{StaticResource Divider}" />
 

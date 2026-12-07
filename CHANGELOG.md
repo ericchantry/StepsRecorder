@@ -2,6 +2,14 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Voice notes.** Turn on **Voice notes** on the recorder bar and talk through what you are doing while you record. What you say becomes the description of the step you were about to take, ready to edit in the guide editor.
+  - Windows' own speech recognizer turns speech into text on the PC. Nothing is sent anywhere and no audio is kept.
+  - The microphone is only used while recording, and not while paused.
+  - IT can turn it off with the new `DisableVoiceNotes` policy.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
