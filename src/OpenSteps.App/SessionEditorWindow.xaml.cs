@@ -80,6 +80,19 @@ public partial class SessionEditorWindow : Window
         UpdateSelectionBar();
     }
 
+    private async void CropToClick_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: OpenSteps.Core.Models.RecordedStep step })
+        {
+            await _controller.CropToClickFromEditorAsync([step]);
+        }
+    }
+
+    private async void CropSelectedToClick_Click(object sender, RoutedEventArgs e)
+    {
+        await _controller.CropToClickFromEditorAsync(_controller.SelectedSteps);
+    }
+
     private async void DeleteSelected_Click(object sender, RoutedEventArgs e)
     {
         await _controller.DeleteSelectedStepsFromEditorAsync();

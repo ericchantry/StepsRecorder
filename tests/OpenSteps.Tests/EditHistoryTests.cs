@@ -97,4 +97,19 @@ public sealed class EditHistoryTests
         Assert.False(before.IsSameAs(EditHistory.Snapshot.Of("Guide", steps)));
         Assert.False(EditHistory.Snapshot.Of("Guide", steps).IsSameAs(EditHistory.Snapshot.Of("Other", steps)));
     }
+
+    [Fact]
+    public void UndoPutsTheCropBackThroughTheRedraw()
+    {
+        var steps = Steps("Open");
+        var history = new EditHistory();
+        history.Record("crop to click", EditHistory.Snapshot.Of("Guide", steps));
+        steps[0].ScreenshotCrop = new ScreenBounds(10, 10, 400, 300);
+
+        var redrawn = new List<(RecordedStep, ScreenBounds?)>();
+        history.Undo(EditHistory.Snapshot.Of("Guide", steps))!.RestoreInto(steps, (step, crop) => redrawn.Add((step, crop)));
+
+        Assert.Equal([(steps[0], (ScreenBounds?)null)], redrawn);
+        Assert.True(history.CanRedo);
+    }
 }
