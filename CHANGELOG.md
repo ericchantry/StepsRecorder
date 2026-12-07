@@ -11,6 +11,9 @@ All notable changes to OpenSteps. Versions follow [semantic versioning](https://
   - The video is part of the page itself, with no script needed to show it.
   - **Open folder** on the export window shows the file selected, and **Copy path** copies the file's path.
 
+### Fixed
+- At larger text sizes the **Export complete** window cut off its Warnings box.
+
 ## [1.1.0] - 2026-12-07
 
 ### Changed
