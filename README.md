@@ -27,6 +27,10 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.6
+
+- **Undo in the guide editor.** Ctrl+Z and Ctrl+Y, or the arrows at the top of the editor, undo and redo deleting, merging, moving, duplicating and adding steps, and changes to titles and descriptions.
+
 ## What's new in 1.5
 
 - **Page address on web steps.** Steps in Edge, Chrome, Firefox and other Chromium browsers note the page they happened on. The editor shows it under the step as a link, exports include it, and parts that are usually secret, such as sign-in codes and tokens, are left out.
