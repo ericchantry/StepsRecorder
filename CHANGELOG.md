@@ -2,6 +2,13 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Start with Windows.** Turn on **Start OpenSteps when you sign in to Windows** in Settings, and the recorder bar is ready when you sign in, without taking the keyboard from whatever you open first.
+  - It's a value in your own Windows account (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`), so no administrator rights are needed.
+  - Uninstalling OpenSteps removes it.
+
 ## [1.9.0] - 2026-12-07
 
 ### Added

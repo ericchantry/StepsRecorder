@@ -8,6 +8,7 @@ profile and `HKCU`, and the package is self-contained, so no .NET runtime has to
 | Install folder | `%LOCALAPPDATA%\Programs\OpenSteps` |
 | Start Menu shortcut | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\OpenSteps.lnk` |
 | Settings > Apps entry | `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenSteps` |
+| Start with Windows (only if the user turns it on in Settings) | `OpenSteps` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, removed on uninstall |
 | Recordings and settings | `%LOCALAPPDATA%\OpenSteps` (kept on upgrade and uninstall) |
 | Install log | `%LOCALAPPDATA%\OpenSteps\install.log` |
 | Requirements | Windows 10 1809 or later, x64. Video needs Media Foundation (install the Media Feature Pack on Windows "N" editions). |
