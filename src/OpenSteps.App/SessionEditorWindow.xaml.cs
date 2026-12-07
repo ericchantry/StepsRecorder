@@ -425,7 +425,7 @@ public partial class SessionEditorWindow : Window
         {
             // EXPERIMENT: show the selection without moving focus.
             box.IsInactiveSelectionHighlightEnabled = true;
-            box.Resources[SystemColors.InactiveSelectionHighlightBrushKey] = TryFindResource("AccentBrush");
+            box.Resources[System.Windows.SystemColors.InactiveSelectionHighlightBrushKey] = TryFindResource("AccentBrush");
             box.Select(match.Start, match.Length);
             box.BringIntoView();
             _shownMatchBox = box;
