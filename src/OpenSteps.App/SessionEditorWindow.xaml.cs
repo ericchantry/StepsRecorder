@@ -173,10 +173,50 @@ public partial class SessionEditorWindow : Window
     {
         if (sender is FrameworkElement { DataContext: OpenSteps.Core.Models.RecordedStep step })
         {
-            step.PageAddress = null;
-            RefreshSteps();
-            await _controller.AutosaveSessionFromEditorAsync();
+            await _controller.RemovePageAddressFromEditorAsync(step);
         }
+    }
+
+    /// <summary>
+    /// Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z) undo and redo changes to the guide. In a text box they first undo its own
+    /// typing, as usual, and reach the guide's history when the box has nothing left to undo.
+    /// </summary>
+    private async void Window_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        var modifiers = System.Windows.Input.Keyboard.Modifiers;
+        var undo = e.Key == System.Windows.Input.Key.Z && modifiers == System.Windows.Input.ModifierKeys.Control;
+        var redo = (e.Key == System.Windows.Input.Key.Y && modifiers == System.Windows.Input.ModifierKeys.Control)
+            || (e.Key == System.Windows.Input.Key.Z && modifiers == (System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift));
+        if (!undo && !redo)
+        {
+            return;
+        }
+
+        if (System.Windows.Input.Keyboard.FocusedElement is TextBox box && (undo ? box.CanUndo : box.CanRedo))
+        {
+            return;
+        }
+
+        e.Handled = true;
+        await (undo ? _controller.UndoFromEditorAsync() : _controller.RedoFromEditorAsync());
+        UpdateSelectionBar();
+    }
+
+    private async void Undo_Click(object sender, RoutedEventArgs e)
+    {
+        await _controller.UndoFromEditorAsync();
+        UpdateSelectionBar();
+    }
+
+    private async void Redo_Click(object sender, RoutedEventArgs e)
+    {
+        await _controller.RedoFromEditorAsync();
+        UpdateSelectionBar();
+    }
+
+    private void TextEdit_GotFocus(object sender, RoutedEventArgs e)
+    {
+        _controller.BeginTextEditFromEditor();
     }
 
     private void SessionTitleBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -204,6 +244,7 @@ public partial class SessionEditorWindow : Window
 
     private async void TextEdit_LostFocus(object sender, RoutedEventArgs e)
     {
+        _controller.EndTextEditFromEditor();
         _autosaveTimer.Stop();
         await _controller.AutosaveSessionFromEditorAsync();
     }

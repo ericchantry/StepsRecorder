@@ -19,6 +19,7 @@ public partial class MainWindow
 
         try
         {
+            RecordEdit("duplicate step");
             StepEditorOperations.Duplicate(Steps, step, CopyStepImage);
             SyncSessionOrder();
             await SaveSessionAsync(showMessage: false);
@@ -43,6 +44,7 @@ public partial class MainWindow
             return;
         }
 
+        RecordEdit(selected.Count == 1 ? "delete step" : "delete steps");
         StepEditorOperations.RemoveMany(Steps, selected);
         SyncSessionOrder();
         UpdateSessionSummary();
@@ -71,6 +73,7 @@ public partial class MainWindow
             return;
         }
 
+        RecordEdit("merge steps");
         StepEditorOperations.Merge(Steps, selected);
         SyncSessionOrder();
         UpdateSessionSummary();

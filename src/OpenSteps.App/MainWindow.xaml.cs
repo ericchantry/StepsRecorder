@@ -208,6 +208,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private async Task StartRecordingAsync()
     {
+        // Undo works on the steps as they are; new steps start a fresh history.
+        ClearEditHistory();
         await LoadSettingsAsync();
         if (!PrepareCaptureWindow() || !PrepareCaptureRegion())
         {
@@ -859,6 +861,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     internal async Task AddManualStepFromEditorAsync()
     {
+        RecordEdit("add step");
         StepEditorOperations.AddManualStepAtEnd(Steps);
         SyncSessionOrder();
         await SaveSessionAsync(showMessage: false);
@@ -871,6 +874,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return;
         }
 
+        RecordEdit("add step");
         StepEditorOperations.InsertManualStepBelow(Steps, step);
         SyncSessionOrder();
         await SaveSessionAsync(showMessage: false);
@@ -954,6 +958,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         if ((sender as FrameworkElement)?.DataContext is RecordedStep step)
         {
+            RecordEdit("delete step");
             Steps.Remove(step);
             _session.Steps.Remove(step);
             RenumberSteps();
@@ -972,6 +977,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         var index = Steps.IndexOf(step);
         if (index > 0)
         {
+            RecordEdit("move step");
             Steps.Move(index, index - 1);
             SyncSessionOrder();
             _ = SaveSessionAsync(showMessage: false);
@@ -988,6 +994,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         var index = Steps.IndexOf(step);
         if (index >= 0 && index < Steps.Count - 1)
         {
+            RecordEdit("move step");
             Steps.Move(index, index + 1);
             SyncSessionOrder();
             _ = SaveSessionAsync(showMessage: false);
@@ -1074,6 +1081,13 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             if (editor.ShowDialog() != true)
             {
                 return;
+            }
+
+            var description = string.IsNullOrWhiteSpace(editor.StepDescription) ? null : editor.StepDescription;
+            if (editor.StepTitle != step.DisplayTitle || description != (string.IsNullOrWhiteSpace(step.UserDescription) ? null : step.UserDescription))
+            {
+                // Only the text can be undone; the screenshot editor has its own "Reset to original".
+                RecordEdit("edit step");
             }
 
             step.UserTitle = editor.StepTitle;
@@ -1269,6 +1283,14 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _session.Title = title;
     }
 
+    internal async Task RemovePageAddressFromEditorAsync(RecordedStep step)
+    {
+        RecordEdit("remove page address");
+        step.PageAddress = null;
+        RefreshStepViews();
+        await SaveSessionAsync(showMessage: false);
+    }
+
     internal async Task ReturnToRecorderFromEditorAsync()
     {
         await SaveSessionAsync(showMessage: false);
@@ -1346,6 +1368,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         Directory.CreateDirectory(GetSessionImagesDirectory());
         Steps.Clear();
+        ClearEditHistory();
         SetEditorTitle(_session.Title);
         UpdateSessionSummary();
     }
@@ -1357,6 +1380,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _isPaused = false;
         _session = session;
         Steps.Clear();
+        ClearEditHistory();
         foreach (var step in _session.Steps.OrderBy(step => step.Index))
         {
             Steps.Add(step);
