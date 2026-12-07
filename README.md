@@ -151,7 +151,7 @@ OpenSteps is not code-signed yet. SmartScreen may warn on first launch, and secu
    - **Cancel** – discard this recording (asks first).
 
    The tray icon has the same controls, plus **Record keyboard** so you can switch it off before typing something private.
-3. **Do the task.** Each click, double-click, right-click, Enter/Tab/Escape, function key and shortcut becomes a step with a screenshot. Typing is grouped into one step per field, and scrolling into one *Scroll down in …* step, with a screenshot of where the page stopped. When nothing happens for 10 seconds or more, while something installs or loads, a *Wait about 20 seconds* step goes before the next step. Change that length, or turn wait steps off, under **Wait steps** in settings (⚙).
+3. **Do the task.** Each click, double-click, right-click, Enter/Tab/Escape, function key and shortcut becomes a step with a screenshot. Typing is grouped into one step per field, and scrolling into one *Scroll down in …* step, with a screenshot of where the page stopped. When nothing happens for 10 seconds or more, while something installs or loads, a *Wait about 20 seconds* step goes before the next step. Change that length, or turn wait steps off, under **Wait steps** in settings (⚙). Steps in Edge, Chrome, Firefox and other Chromium browsers also note the address of the page they happened on.
 4. **Edit the guide.** Rename it, edit step titles and descriptions, reorder, delete or insert steps, and replace screenshots by capturing, importing or pasting. Click the pencil on a step to open the step editor:
    - **Crop** – drag over the part to keep. The rest is dimmed, not deleted; **Remove crop** brings it back.
    - **Callout** – click to drop a numbered circle (1, 2, 3…). Removing one renumbers the rest.
@@ -200,6 +200,7 @@ Each session holds a `session.json` (steps, input timeline, system details), its
 - **The video records everything else visible on screen**, including text in ordinary fields. Pause before showing anything private, and review the video before you share an export.
 - **Screenshots** can contain private data too. Use crop and redaction, or Active Window mode, and review every step.
 - **System details** never include your user name, computer name or network details.
+- **Page addresses** of web steps are read from the browser's address bar. Parts that are usually secret, such as sign-in codes, tokens, passwords and signatures, are left out. Remove an address from a step in the guide editor with the × beside it.
 - **Voice notes** use the microphone only while you are recording with **Voice notes** on, and not while paused. Windows' own speech recognizer turns what you say into text on your PC: nothing is sent anywhere and no audio is kept, only the words, which you can edit or delete in the guide editor. IT can turn it off.
 
 ## Build from source

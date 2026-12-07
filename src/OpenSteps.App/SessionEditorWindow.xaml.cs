@@ -159,6 +159,26 @@ public partial class SessionEditorWindow : Window
         _controller.DeleteStepFromEditor(sender);
     }
 
+    private void OpenPageAddress_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkContentElement { DataContext: OpenSteps.Core.Models.RecordedStep { PageAddress: { } address } }
+            && Uri.TryCreate(address, UriKind.Absolute, out var uri)
+            && uri.Scheme is "http" or "https" or "file")
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
+        }
+    }
+
+    private async void RemovePageAddress_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: OpenSteps.Core.Models.RecordedStep step })
+        {
+            step.PageAddress = null;
+            RefreshSteps();
+            await _controller.AutosaveSessionFromEditorAsync();
+        }
+    }
+
     private void SessionTitleBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         if (!_updatingTitle)

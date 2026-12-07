@@ -391,6 +391,7 @@
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="Auto" />
                                                     <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
                                                 </Grid.RowDefinitions>
 
                                                 <TextBox Grid.Row="0"
@@ -417,6 +418,50 @@
                                                          AcceptsReturn="True"
                                                          VerticalContentAlignment="Top"
                                                          VerticalScrollBarVisibility="Auto" />
+
+                                                <!--  The web page the step happened on  -->
+                                                <Grid Grid.Row="2" Margin="6,6,0,0">
+                                                    <Grid.Style>
+                                                        <Style TargetType="Grid">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding PageAddress}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Grid.Style>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="&#xE774;"
+                                                               FontFamily="{StaticResource IconFont}"
+                                                               FontSize="{DynamicResource Text.12}"
+                                                               Foreground="{DynamicResource TextMutedBrush}"
+                                                               VerticalAlignment="Center"
+                                                               Margin="0,0,8,0" />
+                                                    <TextBlock Grid.Column="1"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               VerticalAlignment="Center"
+                                                               FontSize="{DynamicResource Text.12.5}"
+                                                               ToolTip="{Binding PageAddress}">
+                                                        <Hyperlink Click="OpenPageAddress_Click"
+                                                                   Foreground="{DynamicResource InfoBrush}"
+                                                                   AutomationProperties.Name="Open the page this step was on">
+                                                            <Run Text="{Binding PageAddress, Mode=OneWay}" />
+                                                        </Hyperlink>
+                                                    </TextBlock>
+                                                    <Button x:Name="RemovePageAddressButton"
+                                                            Grid.Column="2"
+                                                            Content="&#xE711;"
+                                                            ToolTip="Remove the page address from this step"
+                                                            AutomationProperties.Name="Remove page address"
+                                                            Click="RemovePageAddress_Click"
+                                                            Style="{StaticResource IconButton}"
+                                                            Opacity="0"
+                                                            Margin="6,0,0,0" />
+                                                </Grid>
                                             </Grid>
                                         </Grid>
                                     </Grid>
@@ -426,9 +471,11 @@
                                 <!--  The step's buttons appear when the step is pointed at or reached with the keyboard.  -->
                                 <Trigger SourceName="StepCard" Property="IsMouseOver" Value="True">
                                     <Setter TargetName="StepActions" Property="Opacity" Value="1" />
+                                    <Setter TargetName="RemovePageAddressButton" Property="Opacity" Value="1" />
                                 </Trigger>
                                 <Trigger SourceName="StepCard" Property="IsKeyboardFocusWithin" Value="True">
                                     <Setter TargetName="StepActions" Property="Opacity" Value="1" />
+                                    <Setter TargetName="RemovePageAddressButton" Property="Opacity" Value="1" />
                                 </Trigger>
                             </DataTemplate.Triggers>
                         </DataTemplate>

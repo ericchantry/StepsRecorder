@@ -116,6 +116,7 @@ public partial class MainWindow
                 current.CaptureError = AppendError(current.CaptureError, $"Window metadata failed: {ex.Message}");
             }
 
+            _ = ApplyPageAddressAsync(current, _addressReader.AddressAsync(window));
             _scrollStep = current;
             _scrollWindow = window;
             _scrollTotalDelta = delta;

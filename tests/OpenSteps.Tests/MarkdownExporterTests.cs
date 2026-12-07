@@ -96,6 +96,23 @@ public sealed class MarkdownExporterTests
     }
 
     [Fact]
+    public async Task ExportAsync_ShowsThePageAStepWasOn()
+    {
+        var temp = Path.Combine(Path.GetTempPath(), "OpenSteps.Tests", Guid.NewGuid().ToString("N"));
+        var session = new RecordingSession { Title = "Pages" };
+        session.Steps.Add(new RecordedStep { UserTitle = "Click \"Releases\"", PageAddress = "https://github.com/ericchantry/StepsRecorder?tab=readme&x=1" });
+        session.Steps.Add(new RecordedStep { UserTitle = "Click in Excel" });
+
+        var result = await new MarkdownExporter().ExportAsync(session, temp, GuideExportFormat.Markdown | GuideExportFormat.Html);
+
+        var markdown = await File.ReadAllTextAsync(result.MarkdownPath);
+        Assert.Contains("Page: <https://github.com/ericchantry/StepsRecorder?tab=readme&x=1>", markdown);
+        Assert.Single(markdown.Split("Page: ").Skip(1));
+        var html = await File.ReadAllTextAsync(result.HtmlPath);
+        Assert.Contains("<p class=\"page\">Page: <a href=\"https://github.com/ericchantry/StepsRecorder?tab=readme&amp;x=1\"", html);
+    }
+
+    [Fact]
     public async Task ExportAsync_CanWriteMarkdownAndHtmlFiles()
     {
         var temp = Path.Combine(Path.GetTempPath(), "OpenSteps.Tests", Guid.NewGuid().ToString("N"));
