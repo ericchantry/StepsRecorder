@@ -192,7 +192,7 @@ public partial class SessionEditorWindow : Window
             return;
         }
 
-        if (System.Windows.Input.Keyboard.FocusedElement is TextBox box && (undo ? box.CanUndo : box.CanRedo))
+        if (System.Windows.Input.Keyboard.FocusedElement is System.Windows.Controls.TextBox box && (undo ? box.CanUndo : box.CanRedo))
         {
             return;
         }
