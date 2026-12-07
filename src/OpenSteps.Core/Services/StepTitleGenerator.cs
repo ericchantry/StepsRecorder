@@ -43,6 +43,19 @@ public sealed partial class StepTitleGenerator
             return TextEntryTitle(step);
         }
 
+        if (step.ActionType == StepActionType.Scroll)
+        {
+            var direction = step.ScrollDirection ?? "down";
+            return GetAppName(step.ProcessName, step.WindowTitle) is { } app
+                ? new StepTitleResult($"Scroll {direction} in {app}", "scroll with app name")
+                : new StepTitleResult($"Scroll {direction}", "scroll");
+        }
+
+        if (step.ActionType == StepActionType.Wait)
+        {
+            return new StepTitleResult(WaitSteps.Title(step.WaitSeconds ?? WaitSteps.DefaultSeconds), "nothing happened for a while");
+        }
+
         return PointerTitle(step);
     }
 

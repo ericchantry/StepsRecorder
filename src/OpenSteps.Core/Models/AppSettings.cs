@@ -34,6 +34,9 @@ public sealed class AppSettings
     /// <summary>Store the characters typed (password fields are always masked).</summary>
     public bool CaptureTypedText { get; set; } = true;
 
+    /// <summary>Add a "Wait" step when nothing happens for this many seconds between steps. 0 turns it off.</summary>
+    public int WaitStepSeconds { get; set; } = Services.WaitSteps.DefaultSeconds;
+
     /// <summary>Turn what is said while recording into step descriptions (offline, text only).</summary>
     public bool VoiceNotes { get; set; }
 

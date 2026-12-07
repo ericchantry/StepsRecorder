@@ -30,6 +30,7 @@ public partial class MainWindow
         TextSizeList.ItemsSource = UiScale.TextSizes
             .Select(size => new TextSizeChoice($"{size.Label} · {size.Scale:P0}", size.Scale, size.Scale == current))
             .ToList();
+        WaitStepList.ItemsSource = GetWaitStepChoices();
         SettingsPopup.IsOpen = true;
     }
 
