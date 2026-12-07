@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.10.1] - 2026-12-07
 
 ### Fixed
 - **A guide keeps the date it was created.** **Saved guides** now shows each guide's created date and lists the newest first by that date. Point at the date to see when it was last changed.

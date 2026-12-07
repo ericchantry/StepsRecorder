@@ -27,6 +27,10 @@ Everything stays on your computer. No account, no cloud, no telemetry, and no ad
 - **Bug reports and QA** – exact steps to reproduce an issue, with the video and every keystroke to prove it.
 - **Support** – customer and internal walkthroughs.
 
+## What's new in 1.10.1
+
+- **Guides keep the date they were created.** Saved guides shows and sorts by each guide's created date, and opening a guide no longer makes it look recently edited.
+
 ## What's new in 1.10
 
 - **Start with Windows.** Turn on **Start OpenSteps when you sign in to Windows** in Settings, and the recorder bar is ready when you sign in. It's a per-user setting, so no administrator rights are needed.
