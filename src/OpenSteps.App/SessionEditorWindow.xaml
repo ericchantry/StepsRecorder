@@ -4,6 +4,7 @@
         xmlns:local="clr-namespace:OpenSteps.App"
         Title="OpenSteps" Width="1160" Height="780" MinWidth="940" MinHeight="620"
         WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown"
         Background="{DynamicResource AppBackgroundBrush}">
     <Window.Resources>
         <local:FileImageConverter x:Key="FileImageConverter" />
@@ -58,10 +59,32 @@
                          Tag="Name this guide"
                          ToolTip="Guide title"
                          AutomationProperties.Name="Guide title"
+                         GotFocus="TextEdit_GotFocus"
                          LostFocus="TextEdit_LostFocus"
                          TextChanged="SessionTitleBox_TextChanged" />
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="&#xE7A7;"
+                            ToolTip="{Binding UndoToolTip}"
+                            ToolTipService.ShowOnDisabled="True"
+                            AutomationProperties.Name="Undo"
+                            IsEnabled="{Binding CanUndo}"
+                            Click="Undo_Click"
+                            Style="{StaticResource IconButton}"
+                            Width="36" Height="36" />
+                    <Button Content="&#xE7A6;"
+                            ToolTip="{Binding RedoToolTip}"
+                            ToolTipService.ShowOnDisabled="True"
+                            AutomationProperties.Name="Redo"
+                            IsEnabled="{Binding CanRedo}"
+                            Click="Redo_Click"
+                            Style="{StaticResource IconButton}"
+                            Width="36" Height="36"
+                            Margin="6,0,0,0" />
+                    <Rectangle Width="1" Height="20"
+                               Fill="{DynamicResource BorderSoftBrush}"
+                               VerticalAlignment="Center"
+                               Margin="10,0" />
                     <Button Content="&#xE7C8;"
                             ToolTip="Record more steps"
                             Click="RecordMore_Click"
@@ -397,6 +420,7 @@
                                                 <TextBox Grid.Row="0"
                                                          Text="{Binding UserTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                          TextChanged="StepTextChanged"
+                                                         GotFocus="TextEdit_GotFocus"
                                                          LostFocus="TextEdit_LostFocus"
                                                          Style="{StaticResource QuietTextBox}"
                                                          Tag="Add a step title"
@@ -408,6 +432,7 @@
                                                 <TextBox Grid.Row="1"
                                                          Text="{Binding UserDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                          TextChanged="StepTextChanged"
+                                                         GotFocus="TextEdit_GotFocus"
                                                          LostFocus="TextEdit_LostFocus"
                                                          Style="{StaticResource QuietTextBox}"
                                                          Tag="Add a description"

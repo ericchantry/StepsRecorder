@@ -2,6 +2,16 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Added
+- **Undo in the guide editor.** Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z), or the new undo and redo buttons at the top, take back and redo:
+  - deleting, merging, moving, duplicating and adding steps;
+  - changes to the guide title and to step titles and descriptions, including those made in the step editor;
+  - removing a page address.
+
+  In a title or description box, Ctrl+Z first undoes your typing there, as usual. The buttons' tooltips say what will be undone. Screenshots and their edits aren't part of it (the step editor has its own undo and **Reset to original**), and recording more steps or opening another guide starts a fresh history. The last 100 changes are kept.
+
 ## [1.5.0] - 2026-12-07
 
 ### Added
