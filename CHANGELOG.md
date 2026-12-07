@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-07
 
 ### Added
 - **Voice notes.** Turn on **Voice notes** on the recorder bar and talk through what you are doing while you record. What you say becomes the description of the step you were about to take, ready to edit in the guide editor.
