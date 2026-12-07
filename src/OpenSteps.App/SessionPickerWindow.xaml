@@ -206,7 +206,8 @@
                                             <TextBlock Text=" · "
                                                        Foreground="{DynamicResource TextMutedBrush}"
                                                        FontSize="{DynamicResource Text.12}" />
-                                            <TextBlock Text="{Binding UpdatedAt, StringFormat={}{0:MMM d\, yyyy}}"
+                                            <TextBlock Text="{Binding CreatedAt, StringFormat={}{0:MMM d\, yyyy}}"
+                                                       ToolTip="{Binding DatesToolTip}"
                                                        Foreground="{DynamicResource TextMutedBrush}"
                                                        FontSize="{DynamicResource Text.12}" />
                                         </StackPanel>

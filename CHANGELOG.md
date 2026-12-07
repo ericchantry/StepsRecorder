@@ -2,6 +2,14 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
+## [Unreleased]
+
+### Fixed
+- **A guide keeps the date it was created.** **Saved guides** now shows each guide's created date and lists the newest first by that date. Point at the date to see when it was last changed.
+- **Opening a guide no longer re-dates it.** A guide's last-changed date only moves when something in it changes, and its saved file isn't rewritten when nothing has.
+- **A new guide is dated when you first record it**, not when OpenSteps was opened, and so is its default title ("OpenSteps Guide 2026-12-07 14.30").
+- **Opening OpenSteps without recording no longer leaves an empty folder** in `%LOCALAPPDATA%\OpenSteps\Sessions`.
+
 ## [1.10.0] - 2026-12-07
 
 ### Added

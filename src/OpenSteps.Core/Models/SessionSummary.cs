@@ -17,4 +17,9 @@ public sealed class SessionSummary
     public List<string> Tags { get; set; } = [];
 
     public bool HasTags => Tags.Count > 0;
+
+    /// <summary>"Created Dec 7, 2026 at 11:03 AM", and when it was last changed if that was later.</summary>
+    public string DatesToolTip => UpdatedAt - CreatedAt < TimeSpan.FromMinutes(1)
+        ? $"Created {CreatedAt:MMM d, yyyy} at {CreatedAt:h:mm tt}"
+        : $"Created {CreatedAt:MMM d, yyyy} at {CreatedAt:h:mm tt}\nLast changed {UpdatedAt:MMM d, yyyy} at {UpdatedAt:h:mm tt}";
 }

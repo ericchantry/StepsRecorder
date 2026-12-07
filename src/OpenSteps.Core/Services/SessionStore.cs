@@ -36,7 +36,6 @@ public sealed class SessionStore : ISessionStorageService
         session.SchemaVersion = CurrentSchemaVersion;
         session.SessionDirectory = sessionDirectory;
         session.OutputDirectory = sessionDirectory;
-        session.UpdatedAt = DateTimeOffset.Now;
 
         for (var i = 0; i < session.Steps.Count; i++)
         {
@@ -52,9 +51,17 @@ public sealed class SessionStore : ISessionStorageService
             PersistSegmentVideo(segment, sessionDirectory);
         }
 
+        // A guide is only re-dated when something in it changed, so opening one, or an autosave with nothing new,
+        // doesn't make it look recently edited.
         var jsonPath = GetSessionJsonPath(session.Id);
-        await using var stream = File.Create(jsonPath);
-        await JsonSerializer.SerializeAsync(stream, session, JsonOptions, cancellationToken);
+        var json = JsonSerializer.Serialize(session, JsonOptions);
+        if (File.Exists(jsonPath) && await File.ReadAllTextAsync(jsonPath, cancellationToken) == json)
+        {
+            return jsonPath;
+        }
+
+        session.UpdatedAt = DateTimeOffset.Now;
+        await File.WriteAllTextAsync(jsonPath, JsonSerializer.Serialize(session, JsonOptions), cancellationToken);
         return jsonPath;
     }
 
@@ -129,7 +136,7 @@ public sealed class SessionStore : ISessionStorageService
             });
         }
 
-        return summaries.OrderByDescending(summary => summary.UpdatedAt).ToList();
+        return summaries.OrderByDescending(summary => summary.CreatedAt).ToList();
     }
 
     public Task DeleteSessionAsync(Guid sessionId, CancellationToken cancellationToken = default)

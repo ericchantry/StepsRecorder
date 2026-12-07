@@ -217,6 +217,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         EnsureSession();
+        GetSessionImagesDirectory();
         StopHooks();
         _isRecording = true;
         _isPaused = false;
@@ -1374,7 +1375,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             OutputDirectory = sessionDirectory
         };
 
-        Directory.CreateDirectory(GetSessionImagesDirectory());
+        // The folder is made when recording starts, so a guide is created (and dated) when it is first recorded,
+        // and opening OpenSteps without recording leaves nothing behind.
         Steps.Clear();
         ClearEditHistory();
         SetEditorTitle(_session.Title);
