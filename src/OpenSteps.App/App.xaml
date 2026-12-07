@@ -408,8 +408,9 @@
                                                TextTrimming="CharacterEllipsis"
                                                IsHitTestVisible="False"
                                                Visibility="Collapsed" />
+                                    <!--  No Margin from Padding here: the text box applies its Padding inside this host
+                                          itself, so binding it again put the text twice as far in as asked.  -->
                                     <ScrollViewer x:Name="PART_ContentHost"
-                                                  Margin="{TemplateBinding Padding}"
                                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                                 </Grid>
                             </Border>
