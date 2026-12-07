@@ -15,6 +15,7 @@ public partial class SessionEditorWindow : Window
     private IReadOnlyList<StepMatch> _matches = [];
     private int _matchIndex = -1;
     private System.Windows.Controls.TextBox? _shownMatchBox;
+    private bool _enterReplaces;
 
     public SessionEditorWindow(MainWindow controller)
     {
@@ -209,13 +210,30 @@ public partial class SessionEditorWindow : Window
             return;
         }
 
-        // F3 / Shift+F3 go through the matches; so does Enter while a match is selected in its step.
-        if (FindBar.Visibility == Visibility.Visible
-            && (e.Key == System.Windows.Input.Key.F3
-                || (e.Key == System.Windows.Input.Key.Enter && _shownMatchBox is { IsKeyboardFocused: true } && _shownMatchBox.SelectionLength > 0)))
+        // F3 / Shift+F3 go through the matches. Enter, while a match is selected in its step, goes on to the next one,
+        // or after Replace, replaces it too.
+        if (FindBar.Visibility == Visibility.Visible && e.Key == System.Windows.Input.Key.F3)
         {
             e.Handled = true;
+            _enterReplaces = false;
             GoToMatch(modifiers == System.Windows.Input.ModifierKeys.Shift ? -1 : 1);
+            return;
+        }
+
+        if (FindBar.Visibility == Visibility.Visible
+            && e.Key == System.Windows.Input.Key.Enter
+            && _shownMatchBox is { IsKeyboardFocused: true, SelectionLength: > 0 })
+        {
+            e.Handled = true;
+            if (_enterReplaces)
+            {
+                await ReplaceOneAsync();
+            }
+            else
+            {
+                GoToMatch(modifiers == System.Windows.Input.ModifierKeys.Shift ? -1 : 1);
+            }
+
             return;
         }
 
@@ -312,6 +330,7 @@ public partial class SessionEditorWindow : Window
         if (e.Key == System.Windows.Input.Key.Enter)
         {
             e.Handled = true;
+            _enterReplaces = false;
             var direction = System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.Shift ? -1 : 1;
             if (_findTimer.IsEnabled)
             {
@@ -331,22 +350,26 @@ public partial class SessionEditorWindow : Window
         if (e.Key == System.Windows.Input.Key.Enter)
         {
             e.Handled = true;
+            _enterReplaces = true;
             await ReplaceOneAsync();
         }
     }
 
     private void FindNext_Click(object sender, RoutedEventArgs e)
     {
+        _enterReplaces = false;
         GoToMatch(1);
     }
 
     private void FindPrevious_Click(object sender, RoutedEventArgs e)
     {
+        _enterReplaces = false;
         GoToMatch(-1);
     }
 
     private async void ReplaceOne_Click(object sender, RoutedEventArgs e)
     {
+        _enterReplaces = true;
         await ReplaceOneAsync();
     }
 
@@ -423,9 +446,7 @@ public partial class SessionEditorWindow : Window
         var name = match.Field == StepTextField.Title ? "Step title" : "Step description";
         if (FindNamedTextBox(container, name) is { } box)
         {
-            // EXPERIMENT: show the selection without moving focus.
-            box.IsInactiveSelectionHighlightEnabled = true;
-            box.Resources[System.Windows.SystemColors.InactiveSelectionHighlightBrushKey] = TryFindResource("AccentBrush");
+            box.Focus();
             box.Select(match.Start, match.Length);
             box.BringIntoView();
             _shownMatchBox = box;

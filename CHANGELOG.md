@@ -7,8 +7,8 @@ All notable changes to OpenSteps. Versions follow [semantic versioning](https://
 ### Added
 - **Find and replace across steps.** Press Ctrl+F (or Ctrl+H, or the magnifier at the top of the guide editor) to search every step's title and description.
   - Steps that contain the text are outlined, and the count shows how many matches there are.
-  - Enter and Shift+Enter (or the arrows) go to the next and previous match and select it.
-  - **Replace** changes the match shown and moves on. **Replace all** changes every match at once.
+  - Enter, F3 and the arrows go to the next match and select it in its step, ready to read or type over. Shift goes back.
+  - **Replace** changes the match shown and moves on, and Enter keeps replacing. **Replace all** changes every match at once.
   - **Match case** is optional, and Esc closes the bar.
   - Replacing can be undone with Ctrl+Z.
 
