@@ -160,7 +160,21 @@
                                     <TextBlock Text="{Binding Detail}"
                                                TextWrapping="Wrap"
                                                FontSize="{DynamicResource Text.11.5}"
-                                               Foreground="{DynamicResource TextMutedBrush}" />
+                                               Foreground="{DynamicResource TextMutedBrush}">
+                                        <!--  Steps have no detail line; an empty one left a gap under each step.  -->
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Detail}" Value="">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Detail}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                     <TextBlock Text="{Binding RawKeys, StringFormat=Keys: {0}}"
                                                TextWrapping="Wrap"
                                                FontSize="{DynamicResource Text.11.5}"
