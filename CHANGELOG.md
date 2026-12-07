@@ -2,7 +2,7 @@
 
 All notable changes to OpenSteps. Versions follow [semantic versioning](https://semver.org/); each release's zip is on the [Releases](https://github.com/ericchantry/StepsRecorder/releases) page.
 
-## [Unreleased]
+## [1.2.0] - 2026-12-07
 
 ### Added
 - **Export a guide as one HTML file.** The screenshots and the video are inside the file, so it opens in any browser with a double-click and there is nothing else to keep beside it. The video player, the clickable keyboard and mouse timeline and the "Watch at" links work as before.
